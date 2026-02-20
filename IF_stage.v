@@ -15,6 +15,8 @@ module IF_stage(
 	//////ctrl
 	input ctrl_branch,
 	input [63:0] branch_addr);
+	
+
 ////////////////PC+4
 wire [10:0] pc_reg_next;
 assign pc_reg_next = (ctrl_branch) ? (branch_addr[10:0]) : pc_reg + 4;
@@ -31,7 +33,7 @@ end
 /////////////////
 // module
 inst_mem m_imem (
-    .clk   (clk),
+	.clk (clk),
     .addr  (pc_reg[10:2]),   
     .wen   (intf_wen_imem),
     .addrb (intf_addr_imem),

@@ -1,6 +1,7 @@
 module idex_reg(
     input clk,
     input rst,
+	input flush,
 ///////////////////////data
     input  [63:0] i_R1,
     input  [63:0] i_R2,
@@ -27,7 +28,7 @@ module idex_reg(
 );
 
 always @(posedge clk) begin
-    if (rst) begin
+    if (rst || flush) begin
         o_R1            <= 64'd0;
         o_R2            <= 64'd0;
         o_sign_extended <= 64'd0;

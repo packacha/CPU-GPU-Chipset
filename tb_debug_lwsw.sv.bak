@@ -1,0 +1,179 @@
+`timescale 1ns / 1ps
+
+module tb_branch;
+
+logic clk, rst;
+logic        intf_wen_imem;
+logic  [8:0] intf_addr_imem;
+logic [31:0] intf_data_imem;
+logic        web;
+logic [63:0] dinb;
+logic  [7:0] addrb;
+
+pipeline_top dut(
+    .clk(clk), .rst(rst),
+    .intf_wen_imem(intf_wen_imem),
+    .intf_addr_imem(intf_addr_imem),
+    .intf_data_imem(intf_data_imem),
+    .web(web), .dinb(dinb), .addrb(addrb)
+);
+
+always #5 clk = ~clk;
+
+task automatic load_imem(input logic [8:0] addr, input logic [31:0] data);
+    @(negedge clk); intf_wen_imem=1; intf_addr_imem=addr; intf_data_imem=data;
+    @(negedge clk); intf_wen_imem=0;
+endtask
+
+// branch offset: imm = (target_byte - (branch_byte+4)) / 4
+
+initial begin
+    clk=0; rst=1;
+    intf_wen_imem=0; web=0; dinb=0; addrb=0;
+    @(negedge clk);
+
+    // === 初始化 ===
+    load_imem(9'h000, 32'h30010000); // ADDI r1=0   (BEQZ用)
+    load_imem(9'h001, 32'h30020005); // ADDI r2=5   (BNEZ用)
+    load_imem(9'h002, 32'h3007006F); // ADDI r7=111 (TEST1初始)
+    load_imem(9'h003, 32'h300800DE); // ADDI r8=222 (TEST2初始)
+    load_imem(9'h004, 32'h3009014D); // ADDI r9=333 (TEST3初始)
+    load_imem(9'h005, 32'h300A01BC); // ADDI r10=444(TEST4初始)
+    load_imem(9'h006, 32'h3005022B); // ADDI r5=555 (TEST5初始)
+    load_imem(9'h007, 32'h00000000); // NOP x7 (pipeline flush)
+    load_imem(9'h008, 32'h00000000);
+    load_imem(9'h009, 32'h00000000);
+    load_imem(9'h00A, 32'h00000000);
+    load_imem(9'h00B, 32'h00000000);
+    load_imem(9'h00C, 32'h00000000);
+    load_imem(9'h00D, 32'h00000000);
+
+    // === TEST1: BEQZ taken (r1=0) → r7 should=11, not 99 ===
+    load_imem(9'h00E, 32'h3007006F); // r7=111 (reset)
+    load_imem(9'h00F, 32'h00000000);
+    load_imem(9'h010, 32'h00000000);
+    load_imem(9'h011, 32'h00000000);
+    // 012: BEQZ r1, 015  imm=(0x054-(0x048+4))/4=2
+    load_imem(9'h012, 32'h88000002);
+    load_imem(9'h013, 32'h30070063); // ADDI r7=99 (SKIP)
+    load_imem(9'h014, 32'h00000000);
+    load_imem(9'h015, 32'h3007000B); // ADDI r7=11 (target)
+    load_imem(9'h016, 32'h00000000);
+    load_imem(9'h017, 32'h00000000);
+    load_imem(9'h018, 32'h00000000);
+    load_imem(9'h019, 32'h00000000);
+    load_imem(9'h01A, 32'h00000000);
+
+    // === TEST2: BEQZ not taken (r2=5) → r8 should=44 (22 then 44 both run) ===
+    load_imem(9'h01B, 32'h300800DE); // r8=222 (reset)
+    load_imem(9'h01C, 32'h00000000);
+    load_imem(9'h01D, 32'h00000000);
+    load_imem(9'h01E, 32'h00000000);
+    // 01F: BEQZ r2, 022  imm=2 (NOT taken, r2=5)
+    load_imem(9'h01F, 32'h88200002);
+    load_imem(9'h020, 32'h30080016); // ADDI r8=22 (executes)
+    load_imem(9'h021, 32'h00000000);
+    load_imem(9'h022, 32'h3008002C); // ADDI r8=44 (always runs)
+    load_imem(9'h023, 32'h00000000);
+    load_imem(9'h024, 32'h00000000);
+    load_imem(9'h025, 32'h00000000);
+    load_imem(9'h026, 32'h00000000);
+    load_imem(9'h027, 32'h00000000);
+
+    // === TEST3: BNEZ taken (r2=5) → r9 should=33, not 99 ===
+    load_imem(9'h028, 32'h3009014D); // r9=333 (reset)
+    load_imem(9'h029, 32'h00000000);
+    load_imem(9'h02A, 32'h00000000);
+    load_imem(9'h02B, 32'h00000000);
+    // 02C: BNEZ r2, 02F  imm=2
+    load_imem(9'h02C, 32'h92000002);
+    load_imem(9'h02D, 32'h30090063); // ADDI r9=99 (SKIP)
+    load_imem(9'h02E, 32'h00000000);
+    load_imem(9'h02F, 32'h30090021); // ADDI r9=33 (target)
+    load_imem(9'h030, 32'h00000000);
+    load_imem(9'h031, 32'h00000000);
+    load_imem(9'h032, 32'h00000000);
+    load_imem(9'h033, 32'h00000000);
+    load_imem(9'h034, 32'h00000000);
+
+    // === TEST4: BNEZ not taken (r1=0) → r10 should=77 (55 then 77 both run) ===
+    load_imem(9'h035, 32'h300A01BC); // r10=444 (reset)
+    load_imem(9'h036, 32'h00000000);
+    load_imem(9'h037, 32'h00000000);
+    load_imem(9'h038, 32'h00000000);
+    // 039: BNEZ r1, 03C  imm=2 (NOT taken, r1=0)
+    load_imem(9'h039, 32'h91000002);
+    load_imem(9'h03A, 32'h300A0037); // ADDI r10=55 (executes)
+    load_imem(9'h03B, 32'h00000000);
+    load_imem(9'h03C, 32'h300A004D); // ADDI r10=77 (always runs)
+    load_imem(9'h03D, 32'h00000000);
+    load_imem(9'h03E, 32'h00000000);
+    load_imem(9'h03F, 32'h00000000);
+    load_imem(9'h040, 32'h00000000);
+    load_imem(9'h041, 32'h00000000);
+
+    // === TEST5: Loop r5 counts 0→3 ===
+    load_imem(9'h042, 32'h30050000); // ADDI r5=0 (reset counter)
+    load_imem(9'h043, 32'h30060003); // ADDI r6=3 (limit)
+    load_imem(9'h044, 32'h00000000);
+    load_imem(9'h045, 32'h00000000);
+    load_imem(9'h046, 32'h00000000);
+    // loop_start: 047
+    // 047: SLT r5,r6,r11  r11=(r5<r6)?1:0
+    load_imem(9'h047, 32'hA56B0000);
+    load_imem(9'h048, 32'h00000000);
+    load_imem(9'h049, 32'h00000000);
+    load_imem(9'h04A, 32'h00000000);
+    load_imem(9'h04B, 32'h00000000);
+    load_imem(9'h04C, 32'h00000000);
+    // 04D: BEQZ r11, loop_done(053)  imm=(0x14C-(0x134+4))/4=5
+    load_imem(9'h04D, 32'h8B000005);
+    // 04E: ADDI r5=r5+1
+    load_imem(9'h04E, 32'h30050001);
+    load_imem(9'h04F, 32'h00000000);
+    load_imem(9'h050, 32'h00000000);
+    load_imem(9'h051, 32'h00000000);
+    // 052: BNEZ r11, loop_start(047)  imm=(0x11C-(0x148+4))/4=-12=0xFFF4
+    load_imem(9'h052, 32'h9B00FFF4);
+    // loop_done: 053
+    load_imem(9'h053, 32'h00000000);
+    load_imem(9'h054, 32'h00000000);
+    load_imem(9'h055, 32'h00000000);
+    load_imem(9'h056, 32'h00000000);
+    load_imem(9'h057, 32'h00000000);
+
+    @(negedge clk);
+    rst = 0;
+
+    repeat(5000) @(posedge clk);
+
+    $display("=================================");
+    $display("  Branch Test Results");
+    $display("=================================");
+    $display("  (init: r7=111, r8=222, r9=333, r10=444, r5=555)");
+    $display("TEST1 BEQZ taken   : r7  expect  11  got %0d  %s",
+        $signed(dut.u_id.register[7]),
+        ($signed(dut.u_id.register[7])===11)  ? "PASS" : "FAIL");
+    $display("TEST2 BEQZ !taken  : r8  expect  44  got %0d  %s",
+        $signed(dut.u_id.register[8]),
+        ($signed(dut.u_id.register[8])===44)  ? "PASS" : "FAIL");
+    $display("TEST3 BNEZ taken   : r9  expect  33  got %0d  %s",
+        $signed(dut.u_id.register[9]),
+        ($signed(dut.u_id.register[9])===33)  ? "PASS" : "FAIL");
+    $display("TEST4 BNEZ !taken  : r10 expect  77  got %0d  %s",
+        $signed(dut.u_id.register[10]),
+        ($signed(dut.u_id.register[10])===77) ? "PASS" : "FAIL");
+    $display("TEST5 Loop 0→3     : r5  expect   3  got %0d  %s",
+        $signed(dut.u_id.register[5]),
+        ($signed(dut.u_id.register[5])===3)   ? "PASS" : "FAIL");
+    $display("=================================");
+    $finish;
+end
+
+initial begin
+    #500000;
+    $display("TIMEOUT");
+    $finish;
+end
+
+endmodule

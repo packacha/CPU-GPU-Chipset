@@ -28,11 +28,11 @@ module ID(input  clk,rst,
   
   reg [63:0] register[0:15];
   integer i;
-
+wire equal;
   	wire [3:0] r0addr;
 	wire [3:0] r1addr;
-	assign r0data = (r0addr == 4'd0) ? 64'd0 : register[r0addr];
-	assign r1data = (r1addr == 4'd0) ? 64'd0 : register[r1addr];
+	assign r0data = (r0addr == 4'd0) ? 64'd0 : register[r0addr];//////////////
+	assign r1data = (r1addr == 4'd0) ? 64'd0 : register[r1addr];///////////////////
 
   ////////////////////////// regfile
   
@@ -65,7 +65,8 @@ assign o_WReg1= WReg1;
  assign i_sign_extended=i_inst[15:0];
  assign o_sign_extended=sign_extended;
  ///////////////////branch
-  assign branch_addr =   {53'd0, ifid_pc} + (sign_extended << 2);
+ assign equal = (r0data == r1data);
+  assign branch_addr =   {53'd0, ifid_pc} + (sign_extended /*<< 2*/);
  assign zero = (r0data == 64'd0);
  assign sign_extended={{48{i_sign_extended[15]}},i_sign_extended[15:0]};
  ///////////////control unit
@@ -81,6 +82,7 @@ assign o_WReg1= WReg1;
  parameter BNEZ=4'd9;
  parameter SLT =4'd10;
  parameter SLL = 4'd11;
+  parameter BEQ = 4'd12;
 
  //////////ctrl_mem2reg
  /////////ctrl_branch
@@ -152,6 +154,9 @@ assign o_WReg1= WReg1;
 	BNEZ: begin
         ctrl_branch = ~zero;  ///branch
     end
+	BEQ: begin                   
+        ctrl_branch = equal;      
+    end
 	SLL:begin
     o_WRegEn = 1;
     alusrc   = 1;
@@ -160,7 +165,30 @@ end
 	default: ;
  endcase
 end
+ 
+ always @(posedge clk) begin
+    if(op == BEQZ)
+        $display("BEQZ: ifid_pc=%0d, imm=%0d, branch_addr=%0d",
+                 ifid_pc, sign_extended, branch_addr);
+end
+
+
+
+
+ always @(posedge clk) begin
+    if(op == BEQZ)
+        $display("BEQZ: ifid_pc=%0d, imm=%0d, branch_addr=%0d",
+                 ifid_pc, sign_extended, branch_addr);
+end
+always @(posedge clk) begin
+    if(op == BEQZ)
+        $display("BEQZ r%0d value=%0d", r0addr, r0data);
+end
+always @(posedge clk) begin
+    if(op == BEQ)
+        $display("BEQ: ifid_pc=%0d, r%0d=%0d, r%0d=%0d, equal=%0d, branch_addr=%0d",
+                 ifid_pc, r0addr, r0data, r1addr, r1data, equal, branch_addr);
+end
  endmodule 
  
  
-

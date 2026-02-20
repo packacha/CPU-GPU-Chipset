@@ -1,3 +1,16 @@
+// =============================================================================
+//  BUBBLE SORT FOR 5-STAGE PIPELINE
+//
+//  Author:
+//      ██╗███████╗██████╗ ███████╗███╗   ███╗██╗   ██╗
+//      ██║██╔════╝██╔══██╗██╔════╝████╗ ████║╚██╗ ██╔╝
+//      ██║█████╗  ██████╔╝█████╗  ██╔████╔██║ ╚████╔╝ 
+//  ██╗ ██║██╔══╝  ██╔══██╗██╔══╝  ██║╚██╔╝██║  ╚██╔╝  
+//  ╚█████╔╝███████╗██║  ██║███████╗██║ ╚═╝ ██║   ██║   
+//   ╚════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝   ╚═╝   
+//                                   
+// =============================================================================
+
 `timescale 1ns / 1ps
 
 module pipeline_top(
@@ -25,6 +38,17 @@ wire [10:0] if_pc;
 wire [63:0] branch_addr;
 wire        ctrl_branch;
 
+reg ctrl_branch_r;
+reg ctrl_branch_r2;
+reg ctrl_branch_r3;
+always @(posedge clk) begin
+    ctrl_branch_r  <= ctrl_branch;
+    ctrl_branch_r2 <= ctrl_branch_r;
+    ctrl_branch_r3 <= ctrl_branch_r2;
+end
+
+//wire ifid_flush = ctrl_branch | ctrl_branch_r | ctrl_branch_r2;
+wire ifid_flush = ctrl_branch;
 IF_stage u_if(
     .clk(clk),
     .rst(rst),
@@ -44,25 +68,13 @@ IF_stage u_if(
 // IF/ID
 //////////////////////////
 
-reg [1:0] flush_cnt;
-wire flush = (flush_cnt != 0);
-
-always @(posedge clk) begin
-    if (rst)
-        flush_cnt <= 0;
-    else if (ctrl_branch)
-        flush_cnt <= 2;
-    else if (flush_cnt != 0)
-        flush_cnt <= flush_cnt - 1;
-end
-
 wire [31:0] id_inst;
 wire [10:0] id_pc;
 
 ifid_reg u_ifid(
     .clk(clk),
     .rst(rst),
-    .flush(flush),
+    .flush(ifid_flush),//////
 
     .i_inst(if_inst),
     .o_inst(id_inst),
@@ -127,7 +139,9 @@ wire [2:0]  ex_ALU_op;
 idex_reg u_idex(
     .clk(clk),
     .rst(rst),
-
+	 .flush(0), 
+	 
+	 
     .i_R1(id_R1),
     .i_R2(id_R2),
     .i_sign_extended(id_sign_ext),

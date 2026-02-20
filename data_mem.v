@@ -56,7 +56,11 @@ module data_mem(
     always @(posedge clk) begin
         if (WMemEn) begin
             mem[addra] <= dina;
+			 $display("SW: mem[%0d] <= %0d  (addr=%0d)", addra, $signed(dina), $signed(addr));
 		end	
+		 if (i_ctrl_mem2reg) begin
+            $display("LW: mem[%0d] => %0d  (addr=%0d)", addra, $signed(mem[addra]), $signed(addr));
+        end
 			dout <= mem[addra];
 		skip_mem <= addr;
     end
