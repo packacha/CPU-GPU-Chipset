@@ -181,11 +181,13 @@ initial begin
     // 0x032: BNEZ r8,.L_inner_inc  imm=2
     load_imem(9'h032, 32'h98000002);
 
-    // swap
-    // 0x033: SW r9,r0,r5,0
-    load_imem(9'h033, 32'h79050000);
-    // 0x034: SW r10,r0,r4,0
-    load_imem(9'h034, 32'h7A040000);
+
+// 0x033: SW mem[r9]=r5
+load_imem(9'h033, 32'h79500000);
+// 0x034: SW mem[r10]=r4
+load_imem(9'h034, 32'h7A400000);
+
+    
 
     // INNER_INC
     // 0x035: ADDI r3,r0,r3,1
@@ -290,3 +292,4 @@ initial begin
 end
 
 endmodule
+
