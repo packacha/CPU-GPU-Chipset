@@ -1,3 +1,9 @@
+    // Thread 0: mem[0x00 ~ 0x24]   (addr 0~36)    imem[0x000]  base addr = 0x00 (r8=0)
+    // Thread 1: mem[0x28 ~ 0x4C]   (addr 40~76)    imem[0x040]  base addr = 0x28 (r8=40)
+    // Thread 2: mem[0x50 ~ 0x74]   (addr 80~116)    imem[0x080]  base addr = 0x50 (r8=80)
+    // Thread 3: mem[0x78 ~ 0x9C]   (addr 120~156)    imem[0x0C0]  base addr = 0x78 (r8=120)
+
+
 `timescale 1ns / 1ps
 module tb_bubble_sort_4thread;
 logic clk, rst;
@@ -33,11 +39,6 @@ initial begin
     intf_wen_imem=0; web=0; dinb=0; addrb=0;
     @(negedge clk);
 
-    // ── 資料區域規劃 ──
-    // Thread 0: mem[0x00 ~ 0x24]   (addr 0~36)
-    // Thread 1: mem[0x28 ~ 0x4C]   (addr 40~76)
-    // Thread 2: mem[0x50 ~ 0x74]   (addr 80~116)
-    // Thread 3: mem[0x78 ~ 0x9C]   (addr 120~156)
 
     // Thread 0 data
     load_dmem(8'h00, 64'd323);
@@ -87,18 +88,9 @@ initial begin
     load_dmem(8'h98, 64'd90);
     load_dmem(8'h9C, 64'd100);
 
-    // ── 指令區域規劃 ──
-    // Thread 0: 從 imem[0x000] 開始，base addr = 0x00 (r8=0)
-    // Thread 1: 從 imem[0x040] 開始，base addr = 0x28 (r8=40)
-    // Thread 2: 從 imem[0x080] 開始，base addr = 0x50 (r8=80)
-    // Thread 3: 從 imem[0x0C0] 開始，base addr = 0x78 (r8=120)
-    //
-    // 每個 thread 的程式相同，只有 r8 (base addr) 不同
-    // LW/SW 改成 LW r5=mem[r7+r8], 但因為你的 ISA 只有 imm offset
-    // 所以用 r7 = base + j*4 的方式，把 base 存在 r8，SLL 後 ADD
 
-    // ── Thread 0 程式 (imem 0x000~0x01F, base=0) ──
-    // r8 = base address = 0
+
+   
 // Thread 0 (offset 0x000, base=0)
 load_imem(9'h000, 32'h30080000); // ADDI r8=0
 load_imem(9'h001, 32'h30030009); // ADDI r3=9
@@ -195,7 +187,7 @@ load_imem(9'h0D4, 32'h00000000);
     rst = 0;
     @(negedge clk);
 
-    // 設定各 thread 的起始 PC
+    // initial pc
     dut.u_if.pc_reg[0] = 11'h000; // Thread 0 從 0x000
     dut.u_if.pc_reg[1] = 11'h100; // Thread 1 從 0x100 (imem word addr 0x040 = byte 0x100)
     dut.u_if.pc_reg[2] = 11'h200; // Thread 2 從 0x200
@@ -253,4 +245,5 @@ load_imem(9'h0D4, 32'h00000000);
 
     $finish;
 end
+
 endmodule
