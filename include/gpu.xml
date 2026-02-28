@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nf:module xmlns:nf="http://www.NetFPGA.org/NF2_register_system" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.NetFPGA.org/NF2_register_system NF2_register_system.xsd ">
+	<nf:name>gpu</nf:name>
+	<nf:prefix>gpu</nf:prefix>
+	<nf:location>udp</nf:location>
+	<nf:description>GPU Coprocessor Registers</nf:description>
+	<nf:blocksize>16384</nf:blocksize>
+	<nf:registers>
+		<nf:register>
+			<nf:name>ctrl</nf:name>
+			<nf:description>GPU Control (bit 0 = reset, 1=hold 0=run)</nf:description>
+			<nf:type>generic_software32</nf:type>
+		</nf:register>
+		<nf:register>
+			<nf:name>status</nf:name>
+			<nf:description>GPU Status (bit 0 = kernel_done)</nf:description>
+			<nf:type>generic_hardware32</nf:type>
+		</nf:register>
+	</nf:registers>
+</nf:module>

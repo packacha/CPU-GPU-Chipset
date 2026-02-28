@@ -1,0 +1,63 @@
+Release 10.1.03 Physical Synthesis Report K.39 (lin64)
+Copyright (c) 1995-2007 Xilinx, Inc. All rights reserved.
+
+TABLE OF CONTENTS
+  1) Physical Synthesis Options Summary
+  2) Optimizations statistics and details
+
+
+=========================================================================
+*                 Physical Synthesis Options Summary                    *
+=========================================================================
+---- Options
+Global Optimization                 : OFF
+    Retiming                        : OFF
+    Equivalent Register Removal     : OFF
+Timing-Driven Packing and Placement : ON
+    Logic Optimization              : OFF
+    Register Duplication            : ON
+
+---- Target Parameters
+Target Device                       : 2vp50ff1152-7
+
+=========================================================================
+
+
+=========================================================================
+*                        Optimizations                                  *
+=========================================================================
+---- Statistics
+   Number of registers added by Replication                  | 22              
+
+   Overall change in number of registers                     | +22              
+
+
+---- Details
+
+New or modified components                             | Optimization             | Objective           
+-------------------------------------------------------|--------------------------|----------------------
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_10| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_11| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_12| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_13| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_14| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_15| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_16| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_17| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_18| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_19| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_20| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_21| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_22| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_4| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_5| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_6| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_7| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_8| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_9| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_0_REPLICA_25| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_1_REPLICA_24| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_4_REPLICA_23| Replication              | Fanout Optimization
+
+
+
