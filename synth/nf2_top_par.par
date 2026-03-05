@@ -1,7 +1,7 @@
 Release 10.1.03 par K.39 (lin64)
 Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
 
-fedora::  Fri Feb 27 18:20:46 2026
+fedora::  Wed Mar 04 07:58:06 2026
 
 par -intstyle ise -xe n -ol high -w nf2_top.ncd nf2_top_par.ncd 
 
@@ -62,9 +62,9 @@ WARNING:Route:441 - The router has detected a very high timing score (1770739) f
    long run time set the option "-xe c" to override the present behavior.
 Phase 7: 0 unrouted; (1770739)      REAL time: 1 mins 7 secs 
 
-Phase 8: 0 unrouted; (4133090)      REAL time: 1 mins 11 secs 
+Phase 8: 0 unrouted; (4133090)      REAL time: 1 mins 12 secs 
 
-Phase 9: 0 unrouted; (3837499)      REAL time: 1 mins 27 secs 
+Phase 9: 0 unrouted; (3837499)      REAL time: 1 mins 28 secs 
 
 
 Total REAL time to Router completion: 1 mins 31 secs 
@@ -208,8 +208,8 @@ Generating Pad Report.
 
 All signals are completely routed.
 
-Total REAL time to PAR completion: 1 mins 37 secs 
-Total CPU time to PAR completion: 1 mins 28 secs 
+Total REAL time to PAR completion: 1 mins 38 secs 
+Total CPU time to PAR completion: 1 mins 27 secs 
 
 Peak Memory Usage:  1329 MB
 

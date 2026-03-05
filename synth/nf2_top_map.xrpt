@@ -5,7 +5,7 @@
     The structure and the elements are likely to change over the next few releases.
     This means code written to parse this file will need to be revisited each subsequent release.-->
 
-  <application stringID="Map" timeStamp="Fri Feb 27 18:20:44 2026">
+  <application stringID="Map" timeStamp="Wed Mar  4 07:58:04 2026">
     <task stringID="MAP_PACK_REPORT">
       <section stringID="MAP_DESIGN_INFORMATION">
         <item stringID="MAP_PART" value="2vp50ff1152-7"/>
@@ -18,9 +18,9 @@
         <item dataType="int" stringID="MAP_NUM_ERRORS" value="0"/>
         <item dataType="int" stringID="MAP_FILTERED_WARNINGS" value="0"/>
         <item dataType="int" stringID="MAP_NUM_WARNINGS" value="2168"/>
-        <item UNITS="KB" dataType="int" stringID="MAP_PEAK_MEMORY" value="1878228"/>
-        <item stringID="MAP_TOTAL_REAL_TIME" value="5 mins "/>
-        <item stringID="MAP_TOTAL_CPU_TIME" value="4 mins 32 secs "/>
+        <item UNITS="KB" dataType="int" stringID="MAP_PEAK_MEMORY" value="1878756"/>
+        <item stringID="MAP_TOTAL_REAL_TIME" value="5 mins 22 secs "/>
+        <item stringID="MAP_TOTAL_CPU_TIME" value="4 mins 47 secs "/>
       </section>
       <section stringID="MAP_SLICE_REPORTING"/>
       <section stringID="MAP_LOGIC_UTILIZATION">

@@ -10,7 +10,7 @@ Target Device  : xc2vp50
 Target Package : ff1152
 Target Speed   : -7
 Mapper Version : virtex2p -- $Revision: 1.46.12.2 $
-Mapped Date    : Fri Feb 27 18:15:43 2026
+Mapped Date    : Wed Mar  4 07:52:41 2026
 
 Design Summary
 --------------
@@ -40,9 +40,9 @@ Logic Distribution:
   Number of BUFGMUXs:                     8 out of      16   50%
   Number of DCMs:                         6 out of       8   75%
 
-Peak Memory Usage:  1834 MB
-Total REAL time to MAP completion:  5 mins 
-Total CPU time to MAP completion:   4 mins 32 secs 
+Peak Memory Usage:  1835 MB
+Total REAL time to MAP completion:  5 mins 22 secs 
+Total CPU time to MAP completion:   4 mins 47 secs 
 
 Table of Contents
 -----------------

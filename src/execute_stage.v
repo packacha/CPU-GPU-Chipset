@@ -1,10 +1,8 @@
-//============================================================================
-// execute_stage.v — Execute stage top
+// execute_stage.v
 // Routes instructions into: SIMD ALU | FMA (2-cycle pipelined) | LD/ST path
 // Also handles branch comparison and target calculation
 // FMA takes 2 cycles; ex_busy signals stall during first cycle
-// Target: Verilog-2001 only (ISE 10.1)
-//============================================================================
+
 `timescale 1ns / 1ps
 `include "gpu_params.vh"
 
@@ -34,19 +32,19 @@ module execute_stage (
     output                      branch_taken,
     output [`PC_WIDTH-1:0]      branch_target,
 
-    // Data memory interface (bypasses EX/WB register — goes directly to DMEM)
+    // Data memory interface, directly to DMEM
     output [`DMEM_ADDR_W-1:0]   dmem_addr,
     output [`DATA_WIDTH-1:0]    dmem_wr_data,
     output                      dmem_wr_en,
 
-    // FMA busy — stalls pipeline for 1 extra cycle
-    output                      ex_busy
+    
+    output    ex_busy // FMA busy — stalls pipeline for 1 extra cycle
 );
 
-    //------------------------------------------------------------------------
-    // FMA cycle tracking: FMA takes 2 cycles (stage 1 + stage 2)
+
+    // FMA cycle tracking: FMA takes 2 cycles
     // fma_cycle2 goes high on the second cycle of FMA execution
-    //------------------------------------------------------------------------
+    //==================================
     reg fma_cycle2;
     always @(posedge clk) begin
         if (rst)
@@ -60,14 +58,14 @@ module execute_stage (
     // Pipeline is busy during FMA stage 1 (first cycle)
     assign ex_busy = is_fma && !fma_cycle2;
 
-    //------------------------------------------------------------------------
+ 
     // Operand B MUX: immediate or register (for ALU operand only)
-    //------------------------------------------------------------------------
+    //===========================
     wire [`DATA_WIDTH-1:0] op_b = use_imm ? imm_ext : rs2_data;
 
-    //------------------------------------------------------------------------
-    // SIMD ALU (4-lane int16, BF16 placeholder)
-    //------------------------------------------------------------------------
+
+    // SIMD ALU (4-lane int16
+    //=============================
     wire [`DATA_WIDTH-1:0] simd_result;
 
     simd_alu u_simd_alu (
@@ -78,9 +76,9 @@ module execute_stage (
         .result    (simd_result)
     );
 
-    //------------------------------------------------------------------------
+    //
     // 4-lane BF16 FMA (A×B+C, fused single-rounding, 2-cycle pipeline)
-    //------------------------------------------------------------------------
+    //==========================
     wire [15:0] fma_lane_result [0:`SIMD_LANES-1];
     genvar k;
     generate
@@ -98,14 +96,14 @@ module execute_stage (
     wire [`DATA_WIDTH-1:0] fma_result = {fma_lane_result[3], fma_lane_result[2],
                                           fma_lane_result[1], fma_lane_result[0]};
 
-    //------------------------------------------------------------------------
+
     // Result MUX: FMA or SIMD ALU
-    //------------------------------------------------------------------------
+    //==========================
     assign result = is_fma ? fma_result : simd_result;
 
-    //------------------------------------------------------------------------
+
     // Branch logic (scalar, 64-bit signed comparison)
-    //------------------------------------------------------------------------
+    //==========================
     wire signed_lt = ($signed(rs1_data) < $signed(rs2_data));
 
     assign branch_taken = (branch_type == `BR_BLT &&  signed_lt) ||
@@ -113,11 +111,10 @@ module execute_stage (
 
     assign branch_target = pc_in + imm_ext[`PC_WIDTH-1:0];
 
-    //------------------------------------------------------------------------
+
+
     // Data memory interface
-    // Address comes from ALU result (rbase + offset for LD/ST)
-    // Write data comes from rs2_data (decode remaps rs2 to rd field for ST)
-    //------------------------------------------------------------------------
+    //==========================
     assign dmem_addr    = simd_result[`DMEM_ADDR_W-1:0];
     assign dmem_wr_data = rs2_data;
     assign dmem_wr_en   = mem_write;

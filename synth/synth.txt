@@ -3063,12 +3063,12 @@ Unit <writeback_stage> synthesized.
 Synthesizing Unit <hazard_unit>.
     Related source file is "../src/hazard_unit.v".
 WARNING:Xst:647 - Input <ex_mem_read> is never used. This port will be preserved and left unconnected if it belongs to a top-level block or it belongs to a sub-block and the hierarchy of this sub-block is preserved.
-    Found 4-bit comparator equal for signal <ex_hazard$cmp_eq0000> created at line 44.
-    Found 4-bit comparator equal for signal <ex_hazard$cmp_eq0001> created at line 44.
-    Found 4-bit comparator equal for signal <ex_hazard$cmp_eq0002> created at line 44.
-    Found 4-bit comparator equal for signal <wb_hazard$cmp_eq0000> created at line 48.
-    Found 4-bit comparator equal for signal <wb_hazard$cmp_eq0001> created at line 48.
-    Found 4-bit comparator equal for signal <wb_hazard$cmp_eq0002> created at line 48.
+    Found 4-bit comparator equal for signal <ex_hazard$cmp_eq0000> created at line 40.
+    Found 4-bit comparator equal for signal <ex_hazard$cmp_eq0001> created at line 40.
+    Found 4-bit comparator equal for signal <ex_hazard$cmp_eq0002> created at line 40.
+    Found 4-bit comparator equal for signal <wb_hazard$cmp_eq0000> created at line 44.
+    Found 4-bit comparator equal for signal <wb_hazard$cmp_eq0001> created at line 44.
+    Found 4-bit comparator equal for signal <wb_hazard$cmp_eq0002> created at line 44.
     Summary:
 	inferred   6 Comparator(s).
 Unit <hazard_unit> synthesized.
@@ -3099,22 +3099,22 @@ WARNING:Xst:646 - Signal <norm_mant<9:0>> is assigned but never used. This uncon
     Found 10-bit subtractor for signal <abs_diff>.
     Found 1-bit xor2 for signal <eff_sub>.
     Found 10-bit subtractor for signal <exp_after_lzc>.
-    Found 11-bit comparator greatequal for signal <fma_normal$cmp_ge0000> created at line 232.
-    Found 10-bit comparator lessequal for signal <fma_normal$cmp_le0000> created at line 232.
+    Found 11-bit comparator greatequal for signal <fma_normal$cmp_ge0000> created at line 225.
+    Found 10-bit comparator lessequal for signal <fma_normal$cmp_le0000> created at line 225.
     Found 10-bit comparator greatequal for signal <mul_exp_ge>.
-    Found 10-bit adder for signal <mul_exp_norm$addsub0000> created at line 68.
+    Found 10-bit adder for signal <mul_exp_norm$addsub0000> created at line 61.
     Found 10-bit subtractor for signal <mul_exp_raw>.
-    Found 10-bit adder for signal <mul_exp_raw$addsub0000> created at line 60.
-    Found 10-bit comparator equal for signal <mul_mag_ge$cmp_eq0000> created at line 90.
-    Found 18-bit comparator greatequal for signal <mul_mag_ge$cmp_ge0000> created at line 90.
-    Found 10-bit comparator greater for signal <mul_mag_ge$cmp_gt0000> created at line 90.
-    Found 11-bit comparator greatequal for signal <mul_only_result$cmp_ge0000> created at line 109.
-    Found 10-bit comparator lessequal for signal <mul_only_result$cmp_le0000> created at line 109.
+    Found 10-bit adder for signal <mul_exp_raw$addsub0000> created at line 53.
+    Found 10-bit comparator equal for signal <mul_mag_ge$cmp_eq0000> created at line 83.
+    Found 18-bit comparator greatequal for signal <mul_mag_ge$cmp_ge0000> created at line 83.
+    Found 10-bit comparator greater for signal <mul_mag_ge$cmp_gt0000> created at line 83.
+    Found 11-bit comparator greatequal for signal <mul_only_result$cmp_ge0000> created at line 102.
+    Found 10-bit comparator lessequal for signal <mul_only_result$cmp_le0000> created at line 102.
     Found 1-bit xor2 for signal <mul_sign>.
-    Found 10-bit adder for signal <norm_exp$addsub0000> created at line 222.
-    Found 18-bit shifter logical left for signal <norm_mant$shift0000> created at line 219.
+    Found 10-bit adder for signal <norm_exp$addsub0000> created at line 215.
+    Found 18-bit shifter logical left for signal <norm_mant$shift0000> created at line 212.
     Found 8x8-bit multiplier for signal <product>.
-    Found 1-bit xor2 for signal <result$xor0000> created at line 244.
+    Found 1-bit xor2 for signal <result$xor0000> created at line 237.
     Found 1-bit register for signal <s1_ab_is_zero>.
     Found 10-bit register for signal <s1_aligned_exp>.
     Found 1-bit register for signal <s1_any_nan>.
@@ -3130,7 +3130,7 @@ WARNING:Xst:646 - Signal <norm_mant<9:0>> is assigned but never used. This uncon
     Found 1-bit register for signal <s1_mul_sign>.
     Found 1-bit register for signal <s1_res_sign>.
     Found 18-bit register for signal <s1_small_mant>.
-    Found 11-bit comparator greater for signal <shift_amt$cmp_gt0000> created at line 87.
+    Found 11-bit comparator greater for signal <shift_amt$cmp_gt0000> created at line 80.
     Found 18-bit shifter logical right for signal <small_mant>.
     Found 19-bit addsub for signal <sum>.
     Summary:
@@ -10311,23 +10311,23 @@ cpci_clk                           | IBUFG+BUFGMUX          | 397   |
 
 Asynchronous Control Signals Information:
 ----------------------------------------
----------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------+-------+
-Control Signal                                                                                                                               | Buffer(FF name)                                                                  | Load  |
----------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------+-------+
-reset(reset1:O)                                                                                                                              | NONE(rgmii_2_io/gmii_txd_rising_7)                                               | 180   |
-nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_5)         | 158   |
-nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_2)         | 158   |
-nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd1)    | 158   |
-nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_tx/tx_crc_gen/CRC_reg_26)| 158   |
-nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/wptr_full/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/wptr_full/wrst_n_inv1_INV_0:O)  | NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/wptr_full/wfull)                | 10    |
-nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/wptr_full/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/wptr_full/wrst_n_inv1_INV_0:O)  | NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/wptr_full/wbin_1)               | 10    |
-nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/rptr_empty/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/rptr_empty/rrst_n_inv1_INV_0:O)| NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/rptr_empty/rempty)              | 9     |
-nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/rptr_empty/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/rptr_empty/rrst_n_inv1_INV_0:O)| NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/rptr_empty/rbin_0)              | 9     |
-nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_r2w/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_r2w/wrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_r2w/wq1_rptr_2)            | 8     |
-nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_w2r/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_w2r/rrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_w2r/rq1_wptr_3)            | 8     |
-nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_r2w/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_r2w/wrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_r2w/wq2_rptr_1)            | 8     |
-nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_w2r/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_w2r/rrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_w2r/rq2_wptr_2)            | 8     |
----------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------+-------+
+---------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------+-------+
+Control Signal                                                                                                                               | Buffer(FF name)                                                                 | Load  |
+---------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------+-------+
+reset(reset1:O)                                                                                                                              | NONE(rgmii_2_io/gmii_txd_rising_5)                                              | 180   |
+nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd2)   | 158   |
+nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_crc_gen/CRC_reg_0)| 158   |
+nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_tx/mac_tx_data_in_reg_0)| 158   |
+nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/reset_MAC(nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/reset_MAC_f5:O)                    | NONE(nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_tx/gmii_txd_out_reg_0)  | 158   |
+nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/wptr_full/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/wptr_full/wrst_n_inv1_INV_0:O)  | NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/wptr_full/wptr_3)              | 10    |
+nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/wptr_full/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/wptr_full/wrst_n_inv1_INV_0:O)  | NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/wptr_full/wptr_2)              | 10    |
+nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/rptr_empty/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/rptr_empty/rrst_n_inv1_INV_0:O)| NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/rptr_empty/rbin_1)             | 9     |
+nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/rptr_empty/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/rptr_empty/rrst_n_inv1_INV_0:O)| NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/rptr_empty/rempty)             | 9     |
+nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_r2w/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_r2w/wrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_r2w/wq2_rptr_0)           | 8     |
+nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_w2r/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_w2r/rrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/rx_async_fifo/sync_w2r/rq2_wptr_0)           | 8     |
+nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_r2w/wrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_r2w/wrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_r2w/wq2_rptr_1)           | 8     |
+nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_w2r/rrst_n_inv(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_w2r/rrst_n_inv1_INV_0:O)    | NONE(nf2_core/nf2_dma/nf2_dma_sync/tx_async_fifo/sync_w2r/rq2_wptr_2)           | 8     |
+---------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------+-------+
 
 Timing Summary:
 ---------------
@@ -11023,13 +11023,13 @@ Delay:               4.773ns (Levels of Logic = 3)
 =========================================================================
 
 
-Total REAL time to Xst completion: 135.00 secs
-Total CPU time to Xst completion: 121.73 secs
+Total REAL time to Xst completion: 140.00 secs
+Total CPU time to Xst completion: 123.21 secs
  
 --> 
 
 
-Total memory usage is 1076268 kilobytes
+Total memory usage is 1076220 kilobytes
 
 Number of errors   :    0 (   0 filtered)
 Number of warnings : 3825 (   0 filtered)
@@ -13191,7 +13191,7 @@ NGDBUILD Design Results Summary:
   Number of errors:     0
   Number of warnings: 865
 
-Total memory usage is 509224 kilobytes
+Total memory usage is 509476 kilobytes
 
 Writing NGD file "nf2_top.ngd" ...
 
@@ -13208,7 +13208,7 @@ Target Device  : xc2vp50
 Target Package : ff1152
 Target Speed   : -7
 Mapper Version : virtex2p -- $Revision: 1.46.12.2 $
-Mapped Date    : Fri Feb 27 18:15:43 2026
+Mapped Date    : Wed Mar  4 07:52:41 2026
 
 Design Summary
 --------------
@@ -13238,9 +13238,9 @@ Logic Distribution:
   Number of BUFGMUXs:                     8 out of      16   50%
   Number of DCMs:                         6 out of       8   75%
 
-Peak Memory Usage:  1834 MB
-Total REAL time to MAP completion:  5 mins 
-Total CPU time to MAP completion:   4 mins 32 secs 
+Peak Memory Usage:  1835 MB
+Total REAL time to MAP completion:  5 mins 22 secs 
+Total CPU time to MAP completion:   4 mins 47 secs 
 
 Table of Contents
 -----------------
@@ -35328,7 +35328,7 @@ This feature is not supported for this architecture.
 Release 10.1.03 par K.39 (lin64)
 Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
 
-fedora::  Fri Feb 27 18:20:46 2026
+fedora::  Wed Mar 04 07:58:06 2026
 
 par -intstyle ise -xe n -ol high -w nf2_top.ncd nf2_top_par.ncd 
 
@@ -35389,9 +35389,9 @@ WARNING:Route:441 - The router has detected a very high timing score (1770739) f
    long run time set the option "-xe c" to override the present behavior.
 Phase 7: 0 unrouted; (1770739)      REAL time: 1 mins 7 secs 
 
-Phase 8: 0 unrouted; (4133090)      REAL time: 1 mins 11 secs 
+Phase 8: 0 unrouted; (4133090)      REAL time: 1 mins 12 secs 
 
-Phase 9: 0 unrouted; (3837499)      REAL time: 1 mins 27 secs 
+Phase 9: 0 unrouted; (3837499)      REAL time: 1 mins 28 secs 
 
 
 Total REAL time to Router completion: 1 mins 31 secs 
@@ -35535,8 +35535,8 @@ Generating Pad Report.
 
 All signals are completely routed.
 
-Total REAL time to PAR completion: 1 mins 37 secs 
-Total CPU time to PAR completion: 1 mins 28 secs 
+Total REAL time to PAR completion: 1 mins 38 secs 
+Total CPU time to PAR completion: 1 mins 27 secs 
 
 Peak Memory Usage:  1329 MB
 
@@ -35599,11 +35599,11 @@ Design statistics:
    Minimum output required time after clock:   4.689ns
 
 
-Analysis completed Fri Feb 27 18:22:49 2026
+Analysis completed Wed Mar  4 08:00:15 2026
 --------------------------------------------------------------------------------
 
 Generating Report ...
 
 Number of warnings: 0
 Number of info messages: 3
-Total time: 22 secs 
+Total time: 27 secs 

@@ -1,31 +1,24 @@
-//============================================================================
-// bf16_fma_unit.v — Single-lane BFloat16 Fused Multiply-Add (2-stage pipeline)
+// bf16_fma_unit.v 
 // Computes: result = A × B + C with single rounding (fused)
-// Internal precision: 18-bit mantissa (16-bit product + 2 guard bits)
-// Stage 1: Multiply + Alignment (registered at posedge clk)
-// Stage 2: Add/Sub + Normalize + Output MUX (combinational from stage 1 regs)
-// Denormals flushed to zero. Truncation (no rounding).
-// Target: Verilog-2001 only (ISE 10.1)
-//============================================================================
 `timescale 1ns / 1ps
 `include "gpu_params.vh"
 
 module bf16_fma_unit (
     input         clk,
     input         rst,
-    input  [15:0] a,           // multiplicand
-    input  [15:0] b,           // multiplier
-    input  [15:0] c,           // addend
+    input  [15:0] a,          
+    input  [15:0] b,           
+    input  [15:0] c,          
     output reg [15:0] result
 );
 
-    //========================================================================
+    //
     // STAGE 1 — Multiply + Alignment (combinational)
     //========================================================================
 
-    //------------------------------------------------------------------------
+
     // Field extraction
-    //------------------------------------------------------------------------
+    //------------------------------------------
     wire        a_sign = a[15];
     wire [7:0]  a_exp  = a[14:7];
     wire [6:0]  a_mant = a[6:0];
@@ -53,9 +46,9 @@ module bf16_fma_unit (
     wire ab_is_zero = a_is_zero || b_is_zero || a_is_denorm || b_is_denorm;
     wire c_eff_zero = c_is_zero || c_is_denorm;
 
-    //------------------------------------------------------------------------
+
     // Multiply: A × B
-    //------------------------------------------------------------------------
+    //-------------------------------------------------
     wire        mul_sign = a_sign ^ b_sign;
     wire signed [9:0] mul_exp_raw = {2'b0, a_exp} + {2'b0, b_exp} - 10'sd127;
 
@@ -70,14 +63,14 @@ module bf16_fma_unit (
     wire [17:0] mul_mant_wide = mul_norm ? {1'b1, product[14:0], 2'b0}
                                          : {1'b1, product[13:0], 3'b0};
 
-    //------------------------------------------------------------------------
+ 
     // C widening to 18 bits
-    //------------------------------------------------------------------------
+    //--------------------------------------------------------
     wire [17:0] c_mant_wide = {1'b1, c_mant, 10'b0};
 
-    //------------------------------------------------------------------------
+ 
     // Alignment: shift smaller operand to match larger exponent
-    //------------------------------------------------------------------------
+    //------------------------------------------------------------
     wire signed [9:0] s_mul_exp = mul_exp_norm;
     wire signed [9:0] s_c_exp   = {2'b0, c_exp};
 
@@ -96,32 +89,32 @@ module bf16_fma_unit (
     wire [17:0] small_mant = small_pre >> shift_amt;
     wire signed [9:0] aligned_exp = mul_mag_ge ? s_mul_exp : s_c_exp;
 
-    //------------------------------------------------------------------------
+
     // Effective operation and result sign (Stage 1 combinational)
-    //------------------------------------------------------------------------
+    //----------------------------------------------------------------
     wire eff_sub  = (mul_sign != c_sign);
     wire res_sign = eff_sub ? (mul_mag_ge ? mul_sign : c_sign) : mul_sign;
 
-    //------------------------------------------------------------------------
+
     // Standalone multiply result (for c_eff_zero fast path)
-    //------------------------------------------------------------------------
+    //-----------------------------------------------------
     wire [6:0] mul_only_mant = mul_mant_wide[16:10];
     wire [15:0] mul_only_result =
         (mul_exp_norm <= 10'sd0)   ? {mul_sign, 15'd0} :
         (mul_exp_norm >= 10'sd255) ? {mul_sign, 8'hFF, 7'd0} :
         {mul_sign, mul_exp_norm[7:0], mul_only_mant};
 
-    //------------------------------------------------------------------------
+
     // Special case flags
-    //------------------------------------------------------------------------
+    //------------------------------------------------------------------
     wire any_nan = a_is_nan || b_is_nan || c_is_nan;
     wire mul_inf = a_is_inf || b_is_inf;
     wire inf_times_zero = (a_is_inf && (b_is_zero || b_is_denorm)) ||
                           (b_is_inf && (a_is_zero || a_is_denorm));
 
-    //========================================================================
-    // STAGE 1 → STAGE 2 PIPELINE REGISTER
-    //========================================================================
+
+    // STAGE 1 -> STAGE 2 PIPELINE REGISTER
+    //==========================================================
     reg [17:0] s1_large_mant;
     reg [17:0] s1_small_mant;
     reg signed [9:0] s1_aligned_exp;
@@ -174,19 +167,19 @@ module bf16_fma_unit (
         end
     end
 
-    //========================================================================
-    // STAGE 2 — Add/Sub + Normalize + Output MUX (combinational from regs)
-    //========================================================================
 
-    //------------------------------------------------------------------------
+    // STAGE 2 — Add/Sub + Normalize + Output MUX (combinational from regs)
+    //====================================
+
+
     // Add / Subtract
-    //------------------------------------------------------------------------
+    //----------------------------------------------
     wire [18:0] sum = s1_eff_sub ? ({1'b0, s1_large_mant} - {1'b0, s1_small_mant})
                                  : ({1'b0, s1_large_mant} + {1'b0, s1_small_mant});
 
-    //------------------------------------------------------------------------
+
     // Normalization
-    //------------------------------------------------------------------------
+    //------------------------------------------------------
     wire add_overflow = sum[18] && !s1_eff_sub;
 
     // 18-bit leading zero count (for subtraction cancellation)
@@ -226,18 +219,18 @@ module bf16_fma_unit (
     wire [6:0] final_mant = norm_mant[16:10];
     wire [7:0] final_exp  = norm_exp[7:0];
 
-    //------------------------------------------------------------------------
+
     // Normal FMA result
-    //------------------------------------------------------------------------
+    //----------------------------------------------------------
     wire [15:0] fma_normal =
         (sum == 19'd0)           ? `BF16_ZERO_POS :
         (norm_exp <= 10'sd0)     ? `BF16_ZERO_POS :
         (norm_exp >= 10'sd255)   ? {s1_res_sign, 8'hFF, 7'd0} :
         {s1_res_sign, final_exp, final_mant};
 
-    //------------------------------------------------------------------------
+
     // Special case priority + output MUX (from registered flags)
-    //------------------------------------------------------------------------
+    //-----------------------------------------------------------------
     always @(*) begin
         if (s1_any_nan || s1_inf_times_zero)
             result = `BF16_NAN;

@@ -10,7 +10,7 @@ Target Device  : xc2vp50
 Target Package : ff1152
 Target Speed   : -7
 Mapper Version : virtex2p -- $Revision: 1.46.12.2 $
-Mapped Date    : Fri Feb 27 18:15:43 2026
+Mapped Date    : Wed Mar  4 07:52:41 2026
 
 Mapping design into LUTs...
 Running directed packing...
@@ -29,13 +29,13 @@ Phase 3.31 (Checksum:353d6190) REAL time: 22 secs
 Phase 4.2
 
 .
-Phase 4.2 (Checksum:35437df9) REAL time: 26 secs 
+Phase 4.2 (Checksum:35437df9) REAL time: 27 secs 
 
 Phase 5.30
-Phase 5.30 (Checksum:35437df9) REAL time: 26 secs 
+Phase 5.30 (Checksum:35437df9) REAL time: 27 secs 
 
 Phase 6.3
-Phase 6.3 (Checksum:35437df9) REAL time: 26 secs 
+Phase 6.3 (Checksum:35437df9) REAL time: 27 secs 
 
 Phase 7.5
 Phase 7.5 (Checksum:35437df9) REAL time: 27 secs 
@@ -43,10 +43,10 @@ Phase 7.5 (Checksum:35437df9) REAL time: 27 secs
 Phase 8.4
 .............................
 .........
-Phase 8.4 (Checksum:35437df9) REAL time: 42 secs 
+Phase 8.4 (Checksum:35437df9) REAL time: 44 secs 
 
 Phase 9.28
-Phase 9.28 (Checksum:35437df9) REAL time: 44 secs 
+Phase 9.28 (Checksum:35437df9) REAL time: 45 secs 
 
 Phase 10.8
 ............................
@@ -56,28 +56,28 @@ Phase 10.8
 ...............
 ...............
 ...............
-Phase 10.8 (Checksum:cb2d1a30) REAL time: 1 mins 35 secs 
+Phase 10.8 (Checksum:cb2d1a30) REAL time: 1 mins 37 secs 
 
 Phase 11.29
-Phase 11.29 (Checksum:cb2d1a30) REAL time: 1 mins 35 secs 
+Phase 11.29 (Checksum:cb2d1a30) REAL time: 1 mins 37 secs 
 
 Phase 12.5
-Phase 12.5 (Checksum:cb2d1a30) REAL time: 1 mins 36 secs 
+Phase 12.5 (Checksum:cb2d1a30) REAL time: 1 mins 38 secs 
 
 Phase 13.18
-Phase 13.18 (Checksum:cc4fe7f6) REAL time: 3 mins 28 secs 
+Phase 13.18 (Checksum:cc4fe7f6) REAL time: 3 mins 40 secs 
 
 Phase 14.5
-Phase 14.5 (Checksum:cc4fe7f6) REAL time: 3 mins 28 secs 
+Phase 14.5 (Checksum:cc4fe7f6) REAL time: 3 mins 41 secs 
 
 Phase 15.27
-Phase 15.27 (Checksum:cc4fda06) REAL time: 3 mins 32 secs 
+Phase 15.27 (Checksum:cc4fda06) REAL time: 3 mins 46 secs 
 
 Phase 16.24
-Phase 16.24 (Checksum:cc4fda06) REAL time: 3 mins 34 secs 
+Phase 16.24 (Checksum:cc4fda06) REAL time: 3 mins 48 secs 
 
-REAL time consumed by placer: 3 mins 35 secs 
-CPU  time consumed by placer: 3 mins 15 secs 
+REAL time consumed by placer: 3 mins 50 secs 
+CPU  time consumed by placer: 3 mins 25 secs 
 Invoking physical synthesis ...
 
 Physical synthesis completed.
@@ -112,9 +112,9 @@ Logic Distribution:
   Number of BUFGMUXs:                     8 out of      16   50%
   Number of DCMs:                         6 out of       8   75%
 
-Peak Memory Usage:  1834 MB
-Total REAL time to MAP completion:  5 mins 
-Total CPU time to MAP completion:   4 mins 32 secs 
+Peak Memory Usage:  1835 MB
+Total REAL time to MAP completion:  5 mins 22 secs 
+Total CPU time to MAP completion:   4 mins 47 secs 
 
 Mapping completed.
 See MAP report file "nf2_top.mrp" for details.

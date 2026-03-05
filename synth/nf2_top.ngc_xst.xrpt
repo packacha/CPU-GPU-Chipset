@@ -5,7 +5,7 @@
     The structure and the elements are likely to change over the next few releases.
     This means code written to parse this file will need to be revisited each subsequent release.-->
 
-  <application stringID="Xst" timeStamp="Fri Feb 27 18:13:20 2026">
+  <application stringID="Xst" timeStamp="Wed Mar  4 07:50:13 2026">
     <section stringID="XST_HDL_SYNTHESIS_REPORT">
       <item dataType="int" stringID="XST_RAMS" value="49"></item>
       <item dataType="int" stringID="XST_ROMS" value="5"></item>

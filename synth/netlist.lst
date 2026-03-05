@@ -1,4 +1,4 @@
-/root/netfpga/projects/lab7/synth/nf2_top.ngc 1772244934
+/root/netfpga/projects/lab7/synth/nf2_top.ngc 1772639553
 /root/netfpga/projects/lab7/synth/syncfifo_512x72.ngc 1392409073
 /root/netfpga/projects/lab7/synth/cdq_tx_fifo_256x72_to_36.ngc 1392408366
 /root/netfpga/projects/lab7/synth/cdq_rx_fifo_512x36_to_72.ngc 1392408281

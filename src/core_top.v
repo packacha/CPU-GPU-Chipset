@@ -1,8 +1,7 @@
-//============================================================================
-// core_top.v — Pipelined processor core
-// 4-stage pipeline: FETCH → DECODE → EXECUTE → WRITEBACK
-// Stall-only hazard handling (no forwarding)
-//============================================================================
+// core_top.v 
+// Pipelined processor core
+// 4-stage pipeline: FETCH -> DECODE -> EXECUTE -> WRITEBACK
+
 `timescale 1ns / 1ps
 `include "gpu_params.vh"
 
@@ -30,27 +29,27 @@ module core_top (
     input  [`DATA_WIDTH-1:0]  dmem_rd_data
 );
 
-    //------------------------------------------------------------------------
+
     // Pipeline control signals from hazard unit
-    //------------------------------------------------------------------------
+    //===========================
     wire stall;
     wire flush;
 
-    //------------------------------------------------------------------------
+
     // IMEM read enable — hold output during stall
-    //------------------------------------------------------------------------
+    //=============================
     assign imem_rd_en = !stall;
 
-    //------------------------------------------------------------------------
+
     // IF/ID pipeline register outputs
-    //------------------------------------------------------------------------
+    //===========================
     wire [`INSTR_WIDTH-1:0] ifid_instruction;
     wire [`PC_WIDTH-1:0]    ifid_pc;
     wire                    ifid_valid;
 
-    //------------------------------------------------------------------------
+
     // Decode stage outputs (into ID/EX pipeline register)
-    //------------------------------------------------------------------------
+    //================================
     wire [3:0]  dec_alu_op;
     wire        dec_reg_write;
     wire        dec_mem_read;
@@ -71,9 +70,9 @@ module core_top (
     wire [`DATA_WIDTH-1:0]  dec_imm_ext;
     wire [`PC_WIDTH-1:0]    dec_pc;
 
-    //------------------------------------------------------------------------
+ 
     // ID/EX pipeline register outputs
-    //------------------------------------------------------------------------
+    //=====================
     wire [3:0]  idex_alu_op;
     wire        idex_reg_write;
     wire        idex_mem_read;
@@ -93,33 +92,33 @@ module core_top (
     wire [`DATA_WIDTH-1:0]  idex_imm_ext;
     wire [`PC_WIDTH-1:0]    idex_pc;
 
-    //------------------------------------------------------------------------
+   
     // Execute stage outputs
-    //------------------------------------------------------------------------
+    //==========================
     wire [`DATA_WIDTH-1:0]  ex_result;
     wire                    ex_branch_taken;
     wire [`PC_WIDTH-1:0]    ex_branch_target;
     wire                    ex_busy;
 
-    //------------------------------------------------------------------------
+ 
     // EX/WB pipeline register outputs
-    //------------------------------------------------------------------------
+    //========================
     wire        exwb_reg_write;
     wire        exwb_mem_read;
     wire [`REG_ADDR_W-1:0]  exwb_rd;
     wire [`DATA_WIDTH-1:0]  exwb_alu_result;
     wire                    exwb_is_halt;
 
-    //------------------------------------------------------------------------
+    
     // Writeback stage outputs
-    //------------------------------------------------------------------------
+    //==========================
     wire                    wb_reg_write;
     wire [`REG_ADDR_W-1:0]  wb_rd;
     wire [`DATA_WIDTH-1:0]  wb_data;
 
-    //------------------------------------------------------------------------
-    // Program Counter
-    //------------------------------------------------------------------------
+   
+    // Program counter
+    //======================
     program_counter u_pc (
         .clk           (clk),
         .rst           (rst),
@@ -129,10 +128,9 @@ module core_top (
         .pc_out        (imem_addr)
     );
 
-    //------------------------------------------------------------------------
-    // Fetch Stage — IMEM synchronous output IS the IF/ID instruction register
-    // fetch_stage only tracks PC and valid metadata alongside it
-    //------------------------------------------------------------------------
+
+    // Fetch stage — IMEM synchronous output as IF/ID instruction register
+    //=====================================
     assign ifid_instruction = imem_data;
 
     fetch_stage u_fetch (
@@ -145,9 +143,9 @@ module core_top (
         .valid_out (ifid_valid)
     );
 
-    //------------------------------------------------------------------------
-    // Decode Stage (includes decoder + register file + ID/EX register)
-    //------------------------------------------------------------------------
+  
+    // Decode stage (includes decoder + register file + ID/EX register)
+    //================
     decode_stage u_decode (
         .clk             (clk),
         .rst             (rst),
@@ -165,7 +163,7 @@ module core_top (
         .wb_reg_write    (wb_reg_write),
         .wb_rd           (wb_rd),
         .wb_data         (wb_data),
-        // Decoded outputs → ID/EX
+        // Decoded outputs -> ID/EX
         .alu_op_out      (dec_alu_op),
         .reg_write_out   (dec_reg_write),
         .mem_read_out    (dec_mem_read),
@@ -186,9 +184,9 @@ module core_top (
         .pc_out          (dec_pc)
     );
 
-    //------------------------------------------------------------------------
-    // ID/EX Pipeline Register
-    //------------------------------------------------------------------------
+  
+    // ID/EX Pipeline Registers
+    //=========================
     pipeline_reg_idex u_idex (
         .clk             (clk),
         .rst             (rst),
@@ -232,9 +230,9 @@ module core_top (
         .pc_out          (idex_pc)
     );
 
-    //------------------------------------------------------------------------
+    //
     // Execute Stage
-    //------------------------------------------------------------------------
+    //========================
     execute_stage u_execute (
         .clk           (clk),
         .rst           (rst),
@@ -261,9 +259,9 @@ module core_top (
         .ex_busy       (ex_busy)
     );
 
-    //------------------------------------------------------------------------
+    //
     // EX/WB Pipeline Register
-    //------------------------------------------------------------------------
+    //===========================
     pipeline_reg_exwb u_exwb (
         .clk            (clk),
         .rst            (rst),
@@ -282,9 +280,9 @@ module core_top (
         .is_halt_out    (exwb_is_halt)
     );
 
-    //------------------------------------------------------------------------
+    //
     // Writeback Stage
-    //------------------------------------------------------------------------
+    //=====================
     writeback_stage u_writeback (
         .reg_write_in  (exwb_reg_write),
         .mem_read      (exwb_mem_read),
@@ -297,9 +295,9 @@ module core_top (
         .data_out      (wb_data)
     );
 
-    //------------------------------------------------------------------------
+    //
     // Hazard Unit (stall-only, no forwarding)
-    //------------------------------------------------------------------------
+    //==============================
     hazard_unit u_hazard (
         // Decode-stage source registers
         .de_rs1        (dec_rs1_addr),
@@ -322,9 +320,9 @@ module core_top (
         .flush         (flush)
     );
 
-    //------------------------------------------------------------------------
-    // Halt detection — sticky: once HALT reaches WB, stay halted
-    //------------------------------------------------------------------------
+
+    // Halt detection, once HALT reaches WB, stay halted
+    //=================================
     reg halted_r;
     always @(posedge clk) begin
         if (rst)

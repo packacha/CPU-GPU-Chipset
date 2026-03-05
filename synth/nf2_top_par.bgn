@@ -4,7 +4,7 @@ Loading device for application Rf_Device from file '2vp50.nph' in environment
 /opt/Xilinx/10.1/ISE.
    "nf2_top" is an NCD, version 3.2, device xc2vp50, package ff1152, speed -7
 
-Fri Feb 27 18:22:53 2026
+Wed Mar  4 08:00:19 2026
 
 /opt/Xilinx/10.1/ISE/bin/lin64/unwrapped/bitgen -intstyle ise -g Binary:No -w nf2_top_par.ncd 
 

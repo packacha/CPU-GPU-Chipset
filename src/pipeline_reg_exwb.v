@@ -1,7 +1,7 @@
 //============================================================================
 // pipeline_reg_exwb.v — EX/WB pipeline register
 // Latches execute results for writeback stage
-// No stall/flush — EX/WB always flows; stall only freezes IF/ID and ID/EX
+// Stall input from ex_busy holds values during FMA pipeline cycles
 // DMEM signals bypass this register (DMEM's output register = EX/WB for loads)
 // Target: Verilog-2001 only (ISE 10.1)
 //============================================================================

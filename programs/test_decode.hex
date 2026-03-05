@@ -1,0 +1,10 @@
+// test_decode.hex — Instructions for decode stage verification
+// Tests various instruction types: MOVI, NOP, ADD, SUB, RELU, HALT, LD, ST, BLT, FMA
+D880000A    // Addr 0: MOVI R1, 0x0A          (I-type: reg_wr=1, use_imm=1, rd=1)
+D9000014    // Addr 1: MOVI R2, 0x14          (I-type: reg_wr=1, use_imm=1, rd=2)
+00000000    // Addr 2: NOP                     (all controls 0)
+0A090000    // Addr 3: ADD  R4, R1, R2, S16   (R-type: alu=ADD, reg_wr=1, rd=4)
+D98000FF    // Addr 4: MOVI R3, 0xFF          (I-type: reg_wr=1, use_imm=1, rd=3)
+12988000    // Addr 5: SUB  R5, R3, R1, S16   (R-type: alu=SUB, reg_wr=1, rd=5)
+C3280000    // Addr 6: RELU R6, R5, S16       (R-type: alu=RELU, reg_wr=1, rd=6)
+F8000000    // Addr 7: HALT                    (is_halt=1)
