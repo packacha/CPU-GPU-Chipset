@@ -5,12 +5,12 @@
     The structure and the elements are likely to change over the next few releases.
     This means code written to parse this file will need to be revisited each subsequent release.-->
 
-  <application stringID="Xst" timeStamp="Wed Mar  4 07:50:13 2026">
+  <application stringID="Xst" timeStamp="Thu Mar  5 12:01:00 2026">
     <section stringID="XST_HDL_SYNTHESIS_REPORT">
       <item dataType="int" stringID="XST_RAMS" value="49"></item>
       <item dataType="int" stringID="XST_ROMS" value="5"></item>
-      <item dataType="int" stringID="XST_ADDERSSUBTRACTORS" value="187">
-        <item dataType="int" stringID="XST_10BIT_ADDER" value="23"/>
+      <item dataType="int" stringID="XST_ADDERSSUBTRACTORS" value="208">
+        <item dataType="int" stringID="XST_10BIT_ADDER" value="16"/>
         <item dataType="int" stringID="XST_16BIT_ADDER" value="4"/>
         <item dataType="int" stringID="XST_32BIT_ADDER" value="23"/>
         <item dataType="int" stringID="XST_8BIT_ADDER" value="4"/>
@@ -22,26 +22,25 @@
         <item dataType="int" stringID="XST_4BIT_UP_COUNTER" value="4"/>
       </item>
       <item dataType="int" stringID="XST_ACCUMULATORS" value="36"></item>
-      <item dataType="int" stringID="XST_REGISTERS" value="1633">
-        <item dataType="int" stringID="XST_1BIT_REGISTER" value="1006"/>
-        <item dataType="int" stringID="XST_10BIT_REGISTER" value="24"/>
+      <item dataType="int" stringID="XST_REGISTERS" value="1781">
+        <item dataType="int" stringID="XST_1BIT_REGISTER" value="1091"/>
+        <item dataType="int" stringID="XST_10BIT_REGISTER" value="33"/>
         <item dataType="int" stringID="XST_11BIT_REGISTER" value="15"/>
         <item dataType="int" stringID="XST_14BIT_REGISTER" value="8"/>
-        <item dataType="int" stringID="XST_16BIT_REGISTER" value="28"/>
-        <item dataType="int" stringID="XST_2BIT_REGISTER" value="30"/>
+        <item dataType="int" stringID="XST_16BIT_REGISTER" value="56"/>
+        <item dataType="int" stringID="XST_2BIT_REGISTER" value="29"/>
         <item dataType="int" stringID="XST_22BIT_REGISTER" value="7"/>
-        <item dataType="int" stringID="XST_3BIT_REGISTER" value="64"/>
+        <item dataType="int" stringID="XST_3BIT_REGISTER" value="65"/>
         <item dataType="int" stringID="XST_32BIT_REGISTER" value="142"/>
-        <item dataType="int" stringID="XST_4BIT_REGISTER" value="51"/>
-        <item dataType="int" stringID="XST_5BIT_REGISTER" value="4"/>
+        <item dataType="int" stringID="XST_4BIT_REGISTER" value="57"/>
+        <item dataType="int" stringID="XST_5BIT_REGISTER" value="8"/>
         <item dataType="int" stringID="XST_6BIT_REGISTER" value="12"/>
-        <item dataType="int" stringID="XST_8BIT_REGISTER" value="43"/>
+        <item dataType="int" stringID="XST_8BIT_REGISTER" value="47"/>
         <item dataType="int" stringID="XST_9BIT_REGISTER" value="5"/>
       </item>
-      <item dataType="int" stringID="XST_COMPARATORS" value="206">
-        <item dataType="int" stringID="XST_10BIT_COMPARATOR_EQUAL" value="4"/>
+      <item dataType="int" stringID="XST_COMPARATORS" value="224">
         <item dataType="int" stringID="XST_3BIT_COMPARATOR_EQUAL" value="28"/>
-        <item dataType="int" stringID="XST_4BIT_COMPARATOR_EQUAL" value="10"/>
+        <item dataType="int" stringID="XST_4BIT_COMPARATOR_EQUAL" value="16"/>
         <item dataType="int" stringID="XST_8BIT_COMPARATOR_GREATER" value="8"/>
       </item>
       <item dataType="int" stringID="XST_MULTIPLEXERS" value="42">
@@ -63,8 +62,8 @@
       <item dataType="int" stringID="XST_FSMS" value="12"/>
       <item dataType="int" stringID="XST_RAMS" value="49"></item>
       <item dataType="int" stringID="XST_ROMS" value="5"></item>
-      <item dataType="int" stringID="XST_ADDERSSUBTRACTORS" value="187">
-        <item dataType="int" stringID="XST_10BIT_ADDER" value="23"/>
+      <item dataType="int" stringID="XST_ADDERSSUBTRACTORS" value="208">
+        <item dataType="int" stringID="XST_10BIT_ADDER" value="16"/>
         <item dataType="int" stringID="XST_16BIT_ADDER" value="4"/>
         <item dataType="int" stringID="XST_32BIT_ADDER" value="23"/>
         <item dataType="int" stringID="XST_8BIT_ADDER" value="4"/>
@@ -76,13 +75,12 @@
         <item dataType="int" stringID="XST_4BIT_UP_COUNTER" value="4"/>
       </item>
       <item dataType="int" stringID="XST_ACCUMULATORS" value="36"></item>
-      <item dataType="int" stringID="XST_REGISTERS" value="12410">
-        <item dataType="int" stringID="XST_FLIPFLOPS" value="12410"/>
+      <item dataType="int" stringID="XST_REGISTERS" value="13502">
+        <item dataType="int" stringID="XST_FLIPFLOPS" value="13502"/>
       </item>
-      <item dataType="int" stringID="XST_COMPARATORS" value="206">
-        <item dataType="int" stringID="XST_10BIT_COMPARATOR_EQUAL" value="4"/>
+      <item dataType="int" stringID="XST_COMPARATORS" value="224">
         <item dataType="int" stringID="XST_3BIT_COMPARATOR_EQUAL" value="28"/>
-        <item dataType="int" stringID="XST_4BIT_COMPARATOR_EQUAL" value="10"/>
+        <item dataType="int" stringID="XST_4BIT_COMPARATOR_EQUAL" value="16"/>
         <item dataType="int" stringID="XST_8BIT_COMPARATOR_GREATER" value="8"/>
       </item>
       <item dataType="int" stringID="XST_MULTIPLEXERS" value="42">
@@ -98,8 +96,8 @@
       </item>
     </section>
     <section stringID="XST_FINAL_REGISTER_REPORT">
-      <item dataType="int" stringID="XST_REGISTERS" value="10663">
-        <item dataType="int" stringID="XST_FLIPFLOPS" value="10663"/>
+      <item dataType="int" stringID="XST_REGISTERS" value="11739">
+        <item dataType="int" stringID="XST_FLIPFLOPS" value="11739"/>
       </item>
       <item dataType="int" stringID="XST_SHIFT_REGISTERS" value="43">
         <item dataType="int" stringID="XST_2BIT_SHIFT_REGISTER" value="5"/>
@@ -121,30 +119,29 @@
         <item stringID="XST_IOS" value="437"/>
       </section>
       <section stringID="XST_CELL_USAGE">
-        <item dataType="int" stringID="XST_BELS" value="25282">
-          <item dataType="int" stringID="XST_BUF" value="5"/>
-          <item dataType="int" stringID="XST_GND" value="138"/>
-          <item dataType="int" stringID="XST_INV" value="316"/>
-          <item dataType="int" stringID="XST_LUT1" value="286"/>
-          <item dataType="int" stringID="XST_LUT2" value="2393"/>
-          <item dataType="int" stringID="XST_LUT3" value="6472"/>
-          <item dataType="int" stringID="XST_LUT4" value="9161"/>
-          <item dataType="int" stringID="XST_MULTAND" value="4"/>
-          <item dataType="int" stringID="XST_MUXCY" value="2371"/>
-          <item dataType="int" stringID="XST_MUXF5" value="1620"/>
+        <item dataType="int" stringID="XST_BELS" value="26025">
+          <item dataType="int" stringID="XST_BUF" value="9"/>
+          <item dataType="int" stringID="XST_GND" value="139"/>
+          <item dataType="int" stringID="XST_INV" value="307"/>
+          <item dataType="int" stringID="XST_LUT1" value="287"/>
+          <item dataType="int" stringID="XST_LUT2" value="2564"/>
+          <item dataType="int" stringID="XST_LUT3" value="6722"/>
+          <item dataType="int" stringID="XST_LUT4" value="9276"/>
+          <item dataType="int" stringID="XST_MUXCY" value="2468"/>
+          <item dataType="int" stringID="XST_MUXF5" value="1622"/>
           <item dataType="int" stringID="XST_MUXF6" value="372"/>
           <item dataType="int" stringID="XST_MUXF7" value="33"/>
-          <item dataType="int" stringID="XST_VCC" value="86"/>
-          <item dataType="int" stringID="XST_XORCY" value="2025"/>
+          <item dataType="int" stringID="XST_VCC" value="87"/>
+          <item dataType="int" stringID="XST_XORCY" value="2139"/>
         </item>
-        <item dataType="int" stringID="XST_FLIPFLOPSLATCHES" value="10707">
+        <item dataType="int" stringID="XST_FLIPFLOPSLATCHES" value="11783">
           <item dataType="int" stringID="XST_FD" value="2163"/>
           <item dataType="int" stringID="XST_FDC" value="616"/>
           <item dataType="int" stringID="XST_FDE" value="1415"/>
           <item dataType="int" stringID="XST_FDP" value="10"/>
           <item dataType="int" stringID="XST_FDPE" value="256"/>
-          <item dataType="int" stringID="XST_FDR" value="2498"/>
-          <item dataType="int" stringID="XST_FDRE" value="3544"/>
+          <item dataType="int" stringID="XST_FDR" value="3657"/>
+          <item dataType="int" stringID="XST_FDRE" value="3461"/>
           <item dataType="int" stringID="XST_FDRS" value="14"/>
           <item dataType="int" stringID="XST_FDS" value="78"/>
           <item dataType="int" stringID="XST_FDSE" value="33"/>
@@ -173,10 +170,10 @@
     </section>
     <section stringID="XST_DEVICE_UTILIZATION_SUMMARY">
       <item stringID="XST_SELECTED_DEVICE" value="2vp50ff1152-7"/>
-      <item AVAILABLE="23616" dataType="int" stringID="XST_NUMBER_OF_SLICES" value="14066"/>
-      <item AVAILABLE="47232" dataType="int" stringID="XST_NUMBER_OF_SLICE_FLIP_FLOPS" value="10228"/>
-      <item AVAILABLE="47232" dataType="int" stringID="XST_NUMBER_OF_4_INPUT_LUTS" value="20908"/>
-      <item dataType="int" stringID="XST_NUMBER_USED_AS_LOGIC" value="18628"/>
+      <item AVAILABLE="23616" dataType="int" stringID="XST_NUMBER_OF_SLICES" value="14437"/>
+      <item AVAILABLE="47232" dataType="int" stringID="XST_NUMBER_OF_SLICE_FLIP_FLOPS" value="11304"/>
+      <item AVAILABLE="47232" dataType="int" stringID="XST_NUMBER_OF_4_INPUT_LUTS" value="21436"/>
+      <item dataType="int" stringID="XST_NUMBER_USED_AS_LOGIC" value="19156"/>
       <item dataType="int" stringID="XST_NUMBER_USED_AS_SHIFT_REGISTERS" value="42"/>
       <item dataType="int" stringID="XST_NUMBER_USED_AS_RAMS" value="2238"/>
       <item dataType="int" stringID="XST_NUMBER_OF_IOS" value="437"/>
@@ -190,8 +187,8 @@
     </section>
     <section stringID="XST_ERRORS_STATISTICS">
       <item dataType="int" filtered="0" stringID="XST_NUMBER_OF_ERRORS" value="0"/>
-      <item dataType="int" filtered="0" stringID="XST_NUMBER_OF_WARNINGS" value="3825"/>
-      <item dataType="int" filtered="0" stringID="XST_NUMBER_OF_INFOS" value="266"/>
+      <item dataType="int" filtered="0" stringID="XST_NUMBER_OF_WARNINGS" value="3835"/>
+      <item dataType="int" filtered="0" stringID="XST_NUMBER_OF_INFOS" value="402"/>
     </section>
   </application>
 

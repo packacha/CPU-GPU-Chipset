@@ -12,6 +12,7 @@ verilog work ../src/hazard_unit.v
 verilog work ../src/bf16_alu.v
 verilog work ../src/execute_stage.v
 verilog work ../src/gpu_top.v
+verilog work ../src/pipeline_reg_ex.v
 verilog work ../src/writeback_stage.v
 verilog work ../src/instruction_decoder.v
 verilog work ../src/pipeline_reg_exwb.v

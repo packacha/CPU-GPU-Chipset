@@ -10,23 +10,23 @@ Target Device  : xc2vp50
 Target Package : ff1152
 Target Speed   : -7
 Mapper Version : virtex2p -- $Revision: 1.46.12.2 $
-Mapped Date    : Wed Mar  4 07:52:41 2026
+Mapped Date    : Thu Mar  5 12:03:25 2026
 
 Design Summary
 --------------
 Number of errors:      0
-Number of warnings: 2168
+Number of warnings: 2167
 Logic Utilization:
-  Number of Slice Flip Flops:        14,017 out of  47,232   29%
-  Number of 4 input LUTs:            22,431 out of  47,232   47%
+  Number of Slice Flip Flops:        15,091 out of  47,232   31%
+  Number of 4 input LUTs:            23,065 out of  47,232   48%
 Logic Distribution:
-  Number of occupied Slices:         15,567 out of  23,616   65%
-    Number of Slices containing only related logic:  15,567 out of  15,567 100%
-    Number of Slices containing unrelated logic:          0 out of  15,567   0%
+  Number of occupied Slices:         15,463 out of  23,616   65%
+    Number of Slices containing only related logic:  15,463 out of  15,463 100%
+    Number of Slices containing unrelated logic:          0 out of  15,463   0%
       *See NOTES below for an explanation of the effects of unrelated logic.
-  Total Number of 4 input LUTs:      23,639 out of  47,232   50%
-    Number used as logic:            20,151
-    Number used as a route-thru:      1,208
+  Total Number of 4 input LUTs:      24,290 out of  47,232   51%
+    Number used as logic:            20,785
+    Number used as a route-thru:      1,225
     Number used for Dual Port RAMs:   1,822
       (Two LUTs used per Dual Port RAM)
     Number used for 32x1 RAMs:          256
@@ -40,9 +40,9 @@ Logic Distribution:
   Number of BUFGMUXs:                     8 out of      16   50%
   Number of DCMs:                         6 out of       8   75%
 
-Peak Memory Usage:  1835 MB
-Total REAL time to MAP completion:  5 mins 22 secs 
-Total CPU time to MAP completion:   4 mins 47 secs 
+Peak Memory Usage:  1882 MB
+Total REAL time to MAP completion:  5 mins 49 secs 
+Total CPU time to MAP completion:   5 mins 17 secs 
 
 Table of Contents
 -----------------
@@ -5237,21 +5237,6 @@ WARNING:Pack:504 - The I/O component rgmii_3_tx_ctl has conflicting SLEW
    property values.  The symbol rgmii_3_tx_ctl has property value FAST.  The
    symbol rgmii_3_io/drive_rgmii_tx_ctl has property value SLOW.  The system
    will use the property value attached to symbol rgmii_3_tx_ctl.
-WARNING:Pack:1653 - At least one timing constraint is impossible to meet because
-   component delays alone exceed the constraint. A timing constraint summary
-   below shows the failing constraints (preceded with an Asterisk (*)). Please
-   use the Timing Analyzer (GUI) or TRCE (command line) with the Mapped NCD and
-   PCF files to identify which constraints and paths are failing because of the
-   component delays alone. If the failing path(s) is mapped to Xilinx components
-   as expected, consider relaxing the constraint. If it is not mapped to
-   components as expected, re-evaluate your HDL and how synthesis is optimizing
-   the path. To allow the tools to bypass this error, set the environment
-   variable XIL_TIMING_ALLOW_IMPOSSIBLE to 1.
-
-
-   For more information about the Timing Analyzer, consult the Xilinx Timing
-   Analyzer Reference manual; for more information on TRCE, consult the Xilinx
-   Development System Reference Guide "TRACE" chapter.
 WARNING:PhysDesignRules:1060 - Dangling pins on
    block:<nf2_core/cpu_queues[0].cpu_dma_queue_i/cpu_dma_rx_queue/cpu_fifos64.rx
    _fifo/BU2/U0/grf.rf/mem/gbm.gbmg.gbmga.ngecc.bmg/blk_mem_generator/valid.cstr
@@ -5954,189 +5939,173 @@ INFO:Pack:1720 - Initializing voltage to 1.400 Volts. (default - Range: 1.400 to
 INFO:Timing:3377 - Intersecting Constraints found and resolved.  For more
    information see the TSI report.
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_4"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_4)
-   was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
-INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_5"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_5)
-   was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
-INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_6"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_6)
-   was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
-INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_7"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_7)
-   was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
-INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_8"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_8)
-   was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
-INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_9"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_9)
-   was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
-   (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
-INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_10
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_45
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_10)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_45)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_11
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_46
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_11)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_46)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_12
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_47
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_12)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_47)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_13
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_48
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_13)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_48)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_14
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_49
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_14)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_49)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_15
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_50
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_15)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_50)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_16
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_51
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_16)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_51)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_17
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_52
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_17)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_52)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_18
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_53
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_18)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_53)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_19
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_54
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_19)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_54)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_20
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_55
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_20)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_55)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_21
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_56
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_21)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_56)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_22
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_57
    " (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_22)
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_57)
    was replicated from FLOP symbol
    "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
    nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_4_R
-   EPLICA_23" (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_4_RE
-   PLICA_23) was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_4"
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_58
+   " (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_58)
+   was replicated from FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rs1_data(4))
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_1_R
-   EPLICA_24" (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_1_RE
-   PLICA_24) was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_1"
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_59
+   " (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_59)
+   was replicated from FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rs1_data(1))
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1679 - FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_0_R
-   EPLICA_25" (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_0_RE
-   PLICA_25) was replicated from FLOP symbol
-   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_0"
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_60
+   " (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_60)
+   was replicated from FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
    (Output Signal =
-   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rs1_data(0))
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
+INFO:Pack:1679 - FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_61
+   " (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_61)
+   was replicated from FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
+   (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
+INFO:Pack:1679 - FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_62
+   " (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_62)
+   was replicated from FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
+   (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
+INFO:Pack:1679 - FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_63
+   " (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_63)
+   was replicated from FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
+   (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
+INFO:Pack:1679 - FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_64
+   " (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_64)
+   was replicated from FLOP symbol
+   "nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/use_imm_out"
+   (Output Signal =
+   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm)
 INFO:Pack:1650 - Map created a placed design.
 
 Section 4 - Removed Logic Summary
 ---------------------------------
  420 block(s) removed
- 334 block(s) optimized away
+ 336 block(s) optimized away
  404 signal(s) removed
-1226 Block(s) redundant
+1225 Block(s) redundant
 
 Section 5 - Removed Logic
 -------------------------
@@ -9108,8 +9077,9 @@ GND 		nf2_core/user_data_path/gpu_nf2_wrapper/XST_GND
 VCC 		nf2_core/user_data_path/gpu_nf2_wrapper/XST_VCC
 GND 		nf2_core/user_data_path/gpu_nf2_wrapper/passthrough_fifo/fifo/XST_GND
 VCC 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/XST_VCC
+GND 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/XST_GND
+VCC 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/XST_VCC
 GND 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/XST_GND
-VCC 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/XST_VCC
 GND
 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[0].u_f
 ma/XST_GND
@@ -9184,6 +9154,7 @@ VCC
 [3].u_alu/XST_VCC
 VCC 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/XST_VCC
 GND 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/XST_GND
+VCC 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/XST_VCC
 GND 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/XST_GND
 VCC 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/XST_VCC
 GND 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/XST_GND
@@ -10375,49 +10346,48 @@ r(0)11_INV_0
 INV
 		nf2_core/user_data_path/gpu_nf2_wrapper/passthrough_fifo/fifo/Mcount_depth_xor
 (0)11_INV_0
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(1)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(2)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(3)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(4)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(5)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(6)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(7)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_cy(8)_
+rt
+LUT1
+		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/Mcount_pc_out_xor(9)
+_rt
 INV 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/stall_inv1_INV_0
 INV
 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/stall_inv1_INV_0
 INV
 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/stall_inv1_INV_0
 INV 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/imem_rd_en1_INV_0
-INV
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_pc/branch_en_inv1_INV_0
-INV
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_exwb/stall_inv1_INV_0
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[3].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(1)_rt
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[3].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(3)_rt
 LUT1
 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[3].u_f
 ma/Maddsub_sum_xor(18)_rt
 LUT1
 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[2].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(1)_rt
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[2].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(3)_rt
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[2].u_f
 ma/Maddsub_sum_xor(18)_rt
 LUT1
 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[1].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(1)_rt
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[1].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(3)_rt
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[1].u_f
 ma/Maddsub_sum_xor(18)_rt
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[0].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(1)_rt
-LUT1
-		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[0].u_f
-ma/Mcompar_shift_amt_cmp_gt0000_cy(3)_rt
 LUT1
 		nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane[0].u_f
 ma/Maddsub_sum_xor(18)_rt
@@ -10977,10 +10947,10 @@ INV
 0
 INV 		nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/tx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/tx_mac_en1_INV_0
+INV 		nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/rx_mac_en1_INV_0
 INV 		nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/enable_jumbo_tx1_INV_0
 INV 		nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/enable_jumbo_rx1_INV_0
-INV 		nf2_core/mac_groups[3].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 LUT1
 		nf2_core/mac_groups[3].nf2_mac_grp/tx_queue/tx_fifo_64.gmac_tx_fifo/BU2/U0/grf
 .rf/gl0.rd/rpntr/Mcount_count_cy<10>_rt
@@ -11456,10 +11426,10 @@ LUT1
 sub0000_xor(13)_rt
 INV 		nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/tx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/tx_mac_en1_INV_0
+INV 		nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/rx_mac_en1_INV_0
 INV 		nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/enable_jumbo_tx1_INV_0
 INV 		nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/enable_jumbo_rx1_INV_0
-INV 		nf2_core/mac_groups[2].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 LUT1
 		nf2_core/mac_groups[2].nf2_mac_grp/tx_queue/tx_fifo_64.gmac_tx_fifo/BU2/U0/grf
 .rf/gl0.rd/rpntr/Mcount_count_cy<10>_rt
@@ -11935,10 +11905,10 @@ LUT1
 sub0000_xor(13)_rt
 INV 		nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/tx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/tx_mac_en1_INV_0
+INV 		nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/rx_mac_en1_INV_0
 INV 		nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/enable_jumbo_tx1_INV_0
 INV 		nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/enable_jumbo_rx1_INV_0
-INV 		nf2_core/mac_groups[1].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 LUT1
 		nf2_core/mac_groups[1].nf2_mac_grp/tx_queue/tx_fifo_64.gmac_tx_fifo/BU2/U0/grf
 .rf/gl0.rd/rpntr/Mcount_count_cy<10>_rt
@@ -12414,10 +12384,10 @@ LUT1
 sub0000_xor(13)_rt
 INV 		nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/tx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/tx_mac_en1_INV_0
+INV 		nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 INV 		nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/rx_mac_en1_INV_0
 INV 		nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/enable_jumbo_tx1_INV_0
 INV 		nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/enable_jumbo_rx1_INV_0
-INV 		nf2_core/mac_groups[0].nf2_mac_grp/mac_grp_regs/rx_queue_en1_INV_0
 LUT1
 		nf2_core/mac_groups[0].nf2_mac_grp/rx_queue/rx_fifo_64.gmac_rx_fifo/BU2/U0/gen
 _as.fgas/normgen.cntblk/gen_cntr.gen_rd_cntr_plus1/gen_bin_cnt_top.bin_cnt_top/g
@@ -13062,93 +13032,6 @@ Madd_curr_plus_new_a_xor(0)
 XORCY
 		nf2_core/user_data_path/output_queues/oq_regs/oq_reg_instances/oq_addr_lo_reg/
 Madd_curr_plus_new_a_xor(0)
-
-Section 11 - Timing Report
---------------------------
-INFO:Timing:3284 - This timing report was generated using estimated delay 
-   information.  For accurate numbers, please refer to the post Place and Route 
-   timing report.
-Asterisk (*) preceding a constraint indicates it was not met.
-   This may be due to a setup or hold violation.
-
-------------------------------------------------------------------------------------------------------
-  Constraint                                |  Check  | Worst Case |  Best Case | Timing |   Timing   
-                                            |         |    Slack   | Achievable | Errors |    Score   
-------------------------------------------------------------------------------------------------------
-* TS_core_clk_int = PERIOD TIMEGRP "core_cl | SETUP   |    -5.986ns|    13.986ns|     483|      951131
-  k_int" 8 ns HIGH 50%                      | HOLD    |     0.177ns|            |       0|           0
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_ADDR" OFFSET = IN 4 ns BEFO | SETUP   |     0.233ns|     3.767ns|       0|           0
-  RE COMP "cpci_clk"                        |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_DMA_INOUT" OFFSET = IN 4 ns | SETUP   |     0.233ns|     3.767ns|       0|           0
-   BEFORE COMP "cpci_clk"                   |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_WR_DATA" OFFSET = IN 4 ns B | SETUP   |     0.233ns|     3.767ns|       0|           0
-  EFORE COMP "cpci_clk"                     |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_DMA_IN" OFFSET = IN 4 ns BE | SETUP   |     0.233ns|     3.767ns|       0|           0
-  FORE COMP "cpci_clk"                      |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_REQ" OFFSET = IN 4 ns BEFOR | SETUP   |     0.233ns|     3.767ns|       0|           0
-  E COMP "cpci_clk"                         |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "SRAM2_DATA" OFFSET = OUT 4 ns AF | MAXDELAY|     1.893ns|     2.107ns|       0|           0
-  TER COMP "core_clk"                       |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "SRAM2_OUT" OFFSET = OUT 4 ns AFT | MAXDELAY|     1.893ns|     2.107ns|       0|           0
-  ER COMP "core_clk"                        |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "SRAM1_DATA" OFFSET = OUT 4 ns AF | MAXDELAY|     1.893ns|     2.107ns|       0|           0
-  TER COMP "core_clk"                       |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "SRAM1_OUT" OFFSET = OUT 4 ns AFT | MAXDELAY|     1.893ns|     2.107ns|       0|           0
-  ER COMP "core_clk"                        |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "SRAM2_DATA" OFFSET = IN 4 ns BEF | SETUP   |     2.251ns|     1.749ns|       0|           0
-  ORE COMP "core_clk"                       |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "SRAM1_DATA" OFFSET = IN 4 ns BEF | SETUP   |     2.251ns|     1.749ns|       0|           0
-  ORE COMP "core_clk"                       |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TS_rgmii_falling_to_rising = MAXDELAY FRO | SETUP   |     2.355ns|     0.845ns|       0|           0
-  M TIMEGRP "rgmii_falling" TO TIMEGRP "rgm |         |            |            |        |            
-  ii_rising" 3.2 ns                         |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TS_tx_clk_gmii = PERIOD TIMEGRP "tx_clock | SETUP   |     2.389ns|     5.611ns|       0|           0
-  _gmii" 8 ns HIGH 50%                      | HOLD    |     0.177ns|            |       0|           0
-------------------------------------------------------------------------------------------------------
-  NET "rgmii_3_rxc_ibuf" MAXDELAY = 2.5 ns  | MAXDELAY|     2.400ns|     0.100ns|       0|           0
-------------------------------------------------------------------------------------------------------
-  NET "rgmii_2_rxc_ibuf" MAXDELAY = 2.5 ns  | MAXDELAY|     2.400ns|     0.100ns|       0|           0
-------------------------------------------------------------------------------------------------------
-  NET "rgmii_1_rxc_ibuf" MAXDELAY = 2.5 ns  | MAXDELAY|     2.400ns|     0.100ns|       0|           0
-------------------------------------------------------------------------------------------------------
-  NET "rgmii_0_rxc_ibuf" MAXDELAY = 2.5 ns  | MAXDELAY|     2.400ns|     0.100ns|       0|           0
-------------------------------------------------------------------------------------------------------
-  TS_rx_clk = PERIOD TIMEGRP "rx_clock" 8 n | SETUP   |     3.534ns|     4.466ns|       0|           0
-  s HIGH 50%                                | HOLD    |     0.177ns|            |       0|           0
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_DMA_INOUT" OFFSET = OUT 7 n | MAXDELAY|     3.581ns|     3.419ns|       0|           0
-  s AFTER COMP "cpci_clk"                   |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_DMA_OUT" OFFSET = OUT 8 ns  | MAXDELAY|     4.581ns|     3.419ns|       0|           0
-  AFTER COMP "cpci_clk"                     |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_RDY" OFFSET = OUT 8 ns AFTE | MAXDELAY|     4.581ns|     3.419ns|       0|           0
-  R COMP "cpci_clk"                         |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TIMEGRP "CPCI_DATA" OFFSET = OUT 10 ns AF | MAXDELAY|     6.581ns|     3.419ns|       0|           0
-  TER COMP "cpci_clk"                       |         |            |            |        |            
-------------------------------------------------------------------------------------------------------
-  TS_cpci_clk = PERIOD TIMEGRP "cpci_clk" 1 | SETUP   |    11.518ns|     4.482ns|       0|           0
-  6 ns HIGH 50%                             | HOLD    |     0.278ns|            |       0|           0
-------------------------------------------------------------------------------------------------------
-
-
-1 constraint not met.
-
-
 
 Section 6 - IOB Properties
 --------------------------

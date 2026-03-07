@@ -4,12 +4,12 @@ EE533 custom GPU for neural network inference, targeting the NetFPGA V2 board (V
 
 ## Architecture
 
-4-stage pipeline (Fetch / Decode / Execute / Writeback) with stall-only hazard handling.
+6-stage pipeline (Fetch / Decode / EX1 / EX2 / EX3 / Writeback) with stall-only hazard handling. Branches resolved in Decode (1-cycle penalty).
 
 - 32-bit custom ISA, 15 opcodes (ADD, SUB, MUL, FMA, MAX, RELU, LD, ST, BLT, BGE, MOVI, ADDI, MOV, NOP, HALT)
 - 16 x 64-bit register file (R0=zero, R13=threadID, R14=blockID, R15=blockDim)
-- 4-lane SIMD ALU supporting Int16 and BFloat16
-- 2-stage pipelined BF16 FMA unit (the "tensor core")
+- 4-lane SIMD ALU supporting Int16 and BFloat16 (2-cycle, aligned to 3-cycle FMA)
+- 3-cycle pipelined BF16 FMA unit (multiply → shift+add → normalize)
 - 1024-word IMEM (32-bit) and 1024-word DMEM (64-bit), both true dual-port
 - Single-thread execution (thread_id=0, 4 elements processed per SIMD instruction)
 
@@ -35,7 +35,7 @@ Register map (base address `0x0200_4000`):
 ## Directory Layout
 
 ```
-src/                 RTL modules (20 Verilog files)
+src/                 RTL modules (21 Verilog files)
 include/             gpu_params.vh, gpu.xml, registers.v
 synth/               ISE 10.1 build outputs (ngc, ncd, bitfile, reports)
 programs/            Assembly source (.asm) and machine code (.hex)
@@ -53,22 +53,23 @@ lib/                 Auto-generated register definitions (C, Perl, Python)
 | Module | Description |
 |--------|-------------|
 | `gpu_top.v` | Top-level: core + IMEM + DMEM + dual-port interfaces |
-| `core_top.v` | Wires 4 pipeline stages together, halt detection |
+| `core_top.v` | Wires 6 pipeline stages together, halt detection |
 | `program_counter.v` | PC with stall/branch/reset priority |
 | `instruction_memory.v` | 1024x32 dual-port BRAM |
 | `fetch_stage.v` | IF/ID valid tracking |
 | `decode_stage.v` | Decoder + register file wrapper |
 | `instruction_decoder.v` | Combinational instruction cracker |
 | `register_file.v` | 16x64 FF-based, 3 read + 1 write port |
-| `pipeline_reg_idex.v` | ID/EX pipeline register (stall/flush) |
-| `execute_stage.v` | ALU + FMA + branch + memory address calc |
+| `pipeline_reg_idex.v` | ID/EX1 pipeline register (stall/flush) |
+| `execute_stage.v` | ALU + FMA dispatch, DMEM address calc |
+| `pipeline_reg_ex.v` | EX1/EX2 and EX2/EX3 pipeline registers |
 | `simd_alu.v` | 4-lane dispatch (int16 vs bf16) |
 | `int16_alu.v` | Single-lane int16 operations |
 | `bf16_alu.v` | Single-lane BFloat16 operations |
-| `bf16_fma_unit.v` | Single-lane 2-stage pipelined FMA |
-| `pipeline_reg_exwb.v` | EX/WB pipeline register |
+| `bf16_fma_unit.v` | Single-lane 3-cycle pipelined FMA |
+| `pipeline_reg_exwb.v` | EX3/WB pipeline register |
 | `writeback_stage.v` | Result MUX (ALU vs DMEM) |
-| `hazard_unit.v` | Stall-only data hazard + branch flush |
+| `hazard_unit.v` | Stall-only data hazard (checks EX1/EX2/EX3/WB) + branch flush |
 | `data_memory.v` | 1024x64 dual-port BRAM |
 | `gpu_nf2_wrapper.v` | NF2.1 register ring + FIFO passthrough |
 | `user_data_path.v` | NF2.1 data path top (instantiates GPU wrapper) |
@@ -91,13 +92,13 @@ Built with Xilinx ISE 10.1 (XST), target `xc2vp50-7-ff1152`.
 
 | Resource | Used | Available | % |
 |----------|------|-----------|---|
-| Slices | 15,567 | 23,616 | 65% |
-| Slice FFs | 14,017 | 47,232 | 29% |
-| 4-input LUTs | 23,639 | 47,232 | 50% |
-| BRAMs | 24 | 232 | 10% |
+| Slices | 15,463 | 23,616 | 65% |
+| Slice FFs | 15,091 | 47,232 | 31% |
+| 4-input LUTs | 24,290 | 47,232 | 51% |
+| RAMB16 | 95 | 232 | 40% |
 | MULT18X18 | 12 | 232 | 5% |
 
-Minimum period: 21.4ns (46.7 MHz) against 8ns (125 MHz) target. The critical path is through the BF16 ALU add/subtract logic. BF16 MUL and FMA paths meet timing due to pipelining. See the memory file for known issues.
+Post-PAR minimum period: 14.1ns (70.9 MHz) against 8ns (125 MHz) target. The 6-stage pipeline brought timing down from 21.4ns (4-stage) by splitting the FMA exponent chain across three execute stages.
 
 ## Building
 

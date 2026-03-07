@@ -1,7 +1,8 @@
 // execute_stage.v
-// Routes instructions into: SIMD ALU | FMA (2-cycle pipelined) | LD/ST path
-// Also handles branch comparison and target calculation
-// FMA takes 2 cycles; ex_busy signals stall during first cycle
+// Routes instructions into: SIMD ALU (2-cycle) | FMA (3-cycle) | LD/ST path
+// Branch resolution moved to decode stage (1-cycle penalty)
+// All operations produce results in EX3 (3 cycles: EX1 + EX2 + EX3)
+// SIMD ALU (2-cycle) is delayed by 1 cycle to align with FMA (3-cycle)
 
 `timescale 1ns / 1ps
 `include "gpu_params.vh"
@@ -13,7 +14,6 @@ module execute_stage (
     // Control signals from ID/EX
     input  [3:0]                alu_op,
     input                       is_fma,
-    input  [1:0]                branch_type,
     input                       use_imm,
     input  [2:0]                dtype,
     input                       mem_write,
@@ -23,52 +23,29 @@ module execute_stage (
     input  [`DATA_WIDTH-1:0]    rs2_data,
     input  [`DATA_WIDTH-1:0]    rs3_data,
     input  [`DATA_WIDTH-1:0]    imm_ext,
-    input  [`PC_WIDTH-1:0]      pc_in,
 
-    // ALU result output
+    // ALU result output (valid in EX3)
     output [`DATA_WIDTH-1:0]    result,
 
-    // Branch signals
-    output                      branch_taken,
-    output [`PC_WIDTH-1:0]      branch_target,
-
-    // Data memory interface, directly to DMEM
+    // Data memory interface (active in EX3)
     output [`DMEM_ADDR_W-1:0]   dmem_addr,
     output [`DATA_WIDTH-1:0]    dmem_wr_data,
-    output                      dmem_wr_en,
-
-    
-    output    ex_busy // FMA busy — stalls pipeline for 1 extra cycle
+    output                      dmem_wr_en
 );
 
-
-    // FMA cycle tracking: FMA takes 2 cycles
-    // fma_cycle2 goes high on the second cycle of FMA execution
-    //==================================
-    reg fma_cycle2;
-    always @(posedge clk) begin
-        if (rst)
-            fma_cycle2 <= 1'b0;
-        else if (is_fma && !fma_cycle2)
-            fma_cycle2 <= 1'b1;   // Was stage 1, next is stage 2
-        else
-            fma_cycle2 <= 1'b0;   // Reset after stage 2 or non-FMA
-    end
-
-    // Pipeline is busy during FMA stage 1 (first cycle)
-    assign ex_busy = is_fma && !fma_cycle2;
-
- 
-    // Operand B MUX: immediate or register (for ALU operand only)
-    //===========================
+    //==========================================================================
+    // EX1: Operand B MUX
+    //==========================================================================
     wire [`DATA_WIDTH-1:0] op_b = use_imm ? imm_ext : rs2_data;
 
-
-    // SIMD ALU (4-lane int16
-    //=============================
+    //==========================================================================
+    // SIMD ALU (2-cycle pipelined: EX1 feeds inputs, EX2 produces result)
+    //==========================================================================
     wire [`DATA_WIDTH-1:0] simd_result;
 
     simd_alu u_simd_alu (
+        .clk       (clk),
+        .rst       (rst),
         .alu_op    (alu_op),
         .dtype     (dtype),
         .operand_a (rs1_data),
@@ -76,9 +53,9 @@ module execute_stage (
         .result    (simd_result)
     );
 
-    //
-    // 4-lane BF16 FMA (A×B+C, fused single-rounding, 2-cycle pipeline)
-    //==========================
+    //==========================================================================
+    // 4-lane BF16 FMA (A*B+C, fused single-rounding, 3-cycle pipeline)
+    //==========================================================================
     wire [15:0] fma_lane_result [0:`SIMD_LANES-1];
     genvar k;
     generate
@@ -96,27 +73,64 @@ module execute_stage (
     wire [`DATA_WIDTH-1:0] fma_result = {fma_lane_result[3], fma_lane_result[2],
                                           fma_lane_result[1], fma_lane_result[0]};
 
+    //==========================================================================
+    // EX1 -> EX2 internal pipeline register
+    //==========================================================================
+    reg                      is_fma_r;
+    reg                      mem_write_r;
+    reg [`DATA_WIDTH-1:0]    rs2_data_r;
+    reg [`DMEM_ADDR_W-1:0]   mem_addr_r;
 
-    // Result MUX: FMA or SIMD ALU
-    //==========================
-    assign result = is_fma ? fma_result : simd_result;
+    always @(posedge clk) begin
+        if (rst) begin
+            is_fma_r    <= 1'b0;
+            mem_write_r <= 1'b0;
+            rs2_data_r  <= {`DATA_WIDTH{1'b0}};
+            mem_addr_r  <= {`DMEM_ADDR_W{1'b0}};
+        end else begin
+            is_fma_r    <= is_fma;
+            mem_write_r <= mem_write;
+            rs2_data_r  <= rs2_data;
+            mem_addr_r  <= rs1_data[`DMEM_ADDR_W-1:0] + imm_ext[`DMEM_ADDR_W-1:0];
+        end
+    end
 
+    //==========================================================================
+    // EX2 -> EX3 internal pipeline register
+    // Delays SIMD result, is_fma, and DMEM signals to align with 3-cycle FMA
+    //==========================================================================
+    reg                      is_fma_r2;
+    reg                      mem_write_r2;
+    reg [`DATA_WIDTH-1:0]    rs2_data_r2;
+    reg [`DMEM_ADDR_W-1:0]   mem_addr_r2;
+    reg [`DATA_WIDTH-1:0]    simd_result_r;
 
-    // Branch logic (scalar, 64-bit signed comparison)
-    //==========================
-    wire signed_lt = ($signed(rs1_data) < $signed(rs2_data));
+    always @(posedge clk) begin
+        if (rst) begin
+            is_fma_r2    <= 1'b0;
+            mem_write_r2 <= 1'b0;
+            rs2_data_r2  <= {`DATA_WIDTH{1'b0}};
+            mem_addr_r2  <= {`DMEM_ADDR_W{1'b0}};
+            simd_result_r <= {`DATA_WIDTH{1'b0}};
+        end else begin
+            is_fma_r2    <= is_fma_r;
+            mem_write_r2 <= mem_write_r;
+            rs2_data_r2  <= rs2_data_r;
+            mem_addr_r2  <= mem_addr_r;
+            simd_result_r <= simd_result;
+        end
+    end
 
-    assign branch_taken = (branch_type == `BR_BLT &&  signed_lt) ||
-                          (branch_type == `BR_BGE && !signed_lt);
+    //==========================================================================
+    // EX3: Result MUX (FMA 3-cycle output aligned with delayed SIMD result)
+    //==========================================================================
+    assign result = is_fma_r2 ? fma_result : simd_result_r;
 
-    assign branch_target = pc_in + imm_ext[`PC_WIDTH-1:0];
-
-
-
-    // Data memory interface
-    //==========================
-    assign dmem_addr    = simd_result[`DMEM_ADDR_W-1:0];
-    assign dmem_wr_data = rs2_data;
-    assign dmem_wr_en   = mem_write;
+    //==========================================================================
+    // EX3: Data memory interface (address from doubly-registered adder)
+    //==========================================================================
+    assign dmem_addr    = mem_addr_r2;
+    assign dmem_wr_data = rs2_data_r2;
+    assign dmem_wr_en   = mem_write_r2;
 
 endmodule

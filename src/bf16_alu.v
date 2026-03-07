@@ -1,7 +1,9 @@
 //============================================================================
-// bf16_alu.v — Single-lane BFloat16 ALU
+// bf16_alu.v — Single-lane BFloat16 ALU (2-cycle pipelined)
 // Supports: ADD, SUB, MUL, MAX, MOV, RELU
-// Purely combinational — mirrors int16_alu.v interface
+// EX1: field extraction, special flags, magnitude compare, alignment,
+//      raw add/sub, MUL/MAX/MOV/RELU results → pipeline register
+// EX2: LZC, normalization, special-case mux, output mux
 // Denormals flushed to zero. Truncation (no rounding).
 // Target: Verilog-2001 only (ISE 10.1)
 //============================================================================
@@ -9,11 +11,17 @@
 `include "gpu_params.vh"
 
 module bf16_alu (
+    input                 clk,
+    input                 rst,
     input  [3:0]          alu_op,
     input  [15:0]         a,
     input  [15:0]         b,
     output reg [15:0]     result
 );
+
+    //========================================================================
+    // EX1: All computation up to and including add_raw
+    //========================================================================
 
     //------------------------------------------------------------------------
     // Field extraction
@@ -35,27 +43,22 @@ module bf16_alu (
     wire a_is_denorm = (a_exp == 8'd0) && (a_mant != 7'd0);
     wire b_is_denorm = (b_exp == 8'd0) && (b_mant != 7'd0);
 
-    //========================================================================
-    // MUL block
-    //========================================================================
+    //------------------------------------------------------------------------
+    // MUL block (fully computed in EX1)
+    //------------------------------------------------------------------------
     wire        mul_sign = a_sign ^ b_sign;
-
-    // Exponent sum: 10-bit signed to detect overflow/underflow
     wire signed [9:0] mul_exp_raw = {2'b0, a_exp} + {2'b0, b_exp} - 10'sd127;
 
-    // Mantissa product: {1, mant} * {1, mant} = 8x8 = 16 bits
     wire [7:0]  a_full = {1'b1, a_mant};
     wire [7:0]  b_full = {1'b1, b_mant};
     wire [15:0] mul_product = a_full * b_full;
 
-    // Normalize: product[15] means result in [2,4), shift right 1
     wire        mul_norm_shift = mul_product[15];
     wire [6:0]  mul_norm_mant = mul_norm_shift ? mul_product[14:8]
                                                : mul_product[13:7];
     wire signed [9:0] mul_norm_exp = mul_norm_shift ? (mul_exp_raw + 10'sd1)
                                                     : mul_exp_raw;
 
-    // Pack with special case priority
     wire [15:0] mul_result =
         (a_is_nan || b_is_nan)                                      ? `BF16_NAN :
         ((a_is_inf && (b_is_zero || b_is_denorm)) ||
@@ -66,14 +69,11 @@ module bf16_alu (
         (mul_norm_exp >= 10'sd255)                                  ? {mul_sign, 8'hFF, 7'd0} :
         {mul_sign, mul_norm_exp[7:0], mul_norm_mant};
 
-    //========================================================================
-    // ADD/SUB block
-    //========================================================================
-
-    // For SUB, negate b's sign before addition
+    //------------------------------------------------------------------------
+    // ADD/SUB block — up to add_raw (EX1 portion)
+    //------------------------------------------------------------------------
     wire add_b_sign = (alu_op == `ALU_SUB) ? ~b_sign : b_sign;
 
-    // Sort operands by magnitude (compare original exp/mant, not sign)
     wire a_gt_b_mag = (a_exp > b_exp) ||
                       ((a_exp == b_exp) && (a_mant >= b_mant));
 
@@ -87,28 +87,123 @@ module bf16_alu (
     wire large_is_zero = (large_exp == 8'd0);
     wire small_is_zero = (small_exp == 8'd0);
 
-    // Extended mantissa: 9 bits = {1, mant[6:0], guard_bit}
     wire [8:0] large_full = large_is_zero ? 9'd0 : {1'b1, large_mant, 1'b0};
     wire [8:0] small_full_pre = small_is_zero ? 9'd0 : {1'b1, small_mant, 1'b0};
 
-    // Alignment shift
     wire [7:0] exp_diff = large_exp - small_exp;
     wire [3:0] shift_amt = (exp_diff > 8'd9) ? 4'd9 : exp_diff[3:0];
     wire [8:0] small_full = small_full_pre >> shift_amt;
 
-    // Effective operation
     wire eff_sub = (large_sign != small_sign);
 
     wire [9:0] add_raw = eff_sub ? ({1'b0, large_full} - {1'b0, small_full})
                                  : ({1'b0, large_full} + {1'b0, small_full});
 
-    // Result sign = sign of the larger magnitude operand
     wire add_res_sign = large_sign;
 
-    // Leading zero count for subtraction normalization (on add_raw[8:0])
+    //------------------------------------------------------------------------
+    // MAX block (fully computed in EX1)
+    //------------------------------------------------------------------------
+    wire a_gt_b_val =
+        (a_is_nan)                      ? 1'b0 :
+        (b_is_nan)                      ? 1'b1 :
+        (a_sign != b_sign)              ? b_sign :
+        (a_sign == 1'b0)                ? a_gt_b_mag :
+                                          !a_gt_b_mag;
+
+    wire [15:0] max_result = (a_is_nan || b_is_nan) ? `BF16_NAN :
+                             a_gt_b_val ? a : b;
+
+    //------------------------------------------------------------------------
+    // MOV / RELU (fully computed in EX1)
+    //------------------------------------------------------------------------
+    wire [15:0] mov_result  = a;
+    wire [15:0] relu_result = a[15] ? `BF16_ZERO_POS : a;
+
+    //------------------------------------------------------------------------
+    // Pre-computed ADD/SUB special-case flags (for EX2)
+    //------------------------------------------------------------------------
+    wire any_nan_add    = a_is_nan || b_is_nan;
+    wire inf_sub_inf    = a_is_inf && b_is_inf && (a_sign != add_b_sign);
+    wire a_eff_zero     = a_is_zero || a_is_denorm;
+    wire add_b_is_zero  = b_is_zero || b_is_denorm;
+
+    //========================================================================
+    // Pipeline Register: EX1 → EX2
+    //========================================================================
+    reg [3:0]   s1_alu_op;
+    // ADD/SUB intermediates
+    reg [9:0]   s1_add_raw;
+    reg [7:0]   s1_large_exp;
+    reg         s1_eff_sub;
+    reg         s1_add_res_sign;
+    // ADD/SUB special-case flags
+    reg         s1_any_nan;
+    reg         s1_inf_sub_inf;
+    reg         s1_a_is_inf;
+    reg         s1_b_is_inf;
+    reg         s1_a_eff_zero;
+    reg         s1_add_b_is_zero;
+    // Return values for ADD/SUB special cases
+    reg [15:0]  s1_a;
+    reg         s1_add_b_sign;
+    reg [14:0]  s1_b_bits;
+    // Pre-computed results for non-ADD/SUB ops
+    reg [15:0]  s1_mul_result;
+    reg [15:0]  s1_max_result;
+    reg [15:0]  s1_mov_result;
+    reg [15:0]  s1_relu_result;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            s1_alu_op        <= 4'd0;
+            s1_add_raw       <= 10'd0;
+            s1_large_exp     <= 8'd0;
+            s1_eff_sub       <= 1'b0;
+            s1_add_res_sign  <= 1'b0;
+            s1_any_nan       <= 1'b0;
+            s1_inf_sub_inf   <= 1'b0;
+            s1_a_is_inf      <= 1'b0;
+            s1_b_is_inf      <= 1'b0;
+            s1_a_eff_zero    <= 1'b0;
+            s1_add_b_is_zero <= 1'b0;
+            s1_a             <= 16'd0;
+            s1_add_b_sign    <= 1'b0;
+            s1_b_bits        <= 15'd0;
+            s1_mul_result    <= 16'd0;
+            s1_max_result    <= 16'd0;
+            s1_mov_result    <= 16'd0;
+            s1_relu_result   <= 16'd0;
+        end else begin
+            s1_alu_op        <= alu_op;
+            s1_add_raw       <= add_raw;
+            s1_large_exp     <= large_exp;
+            s1_eff_sub       <= eff_sub;
+            s1_add_res_sign  <= add_res_sign;
+            s1_any_nan       <= any_nan_add;
+            s1_inf_sub_inf   <= inf_sub_inf;
+            s1_a_is_inf      <= a_is_inf;
+            s1_b_is_inf      <= b_is_inf;
+            s1_a_eff_zero    <= a_eff_zero;
+            s1_add_b_is_zero <= add_b_is_zero;
+            s1_a             <= a;
+            s1_add_b_sign    <= add_b_sign;
+            s1_b_bits        <= b[14:0];
+            s1_mul_result    <= mul_result;
+            s1_max_result    <= max_result;
+            s1_mov_result    <= mov_result;
+            s1_relu_result   <= relu_result;
+        end
+    end
+
+    //========================================================================
+    // EX2: LZC + normalization + special-case mux + output mux
+    //========================================================================
+
+    // Leading zero count on registered add_raw[8:0]
     reg [3:0] lzc;
     always @(*) begin
-        casez (add_raw[8:0])
+        casez (s1_add_raw[8:0])
             9'b1????????: lzc = 4'd0;
             9'b01???????: lzc = 4'd1;
             9'b001??????: lzc = 4'd2;
@@ -123,72 +218,54 @@ module bf16_alu (
     end
 
     // Normalization
-    wire add_overflow = add_raw[9] && !eff_sub;
+    wire add_overflow = s1_add_raw[9] && !s1_eff_sub;
 
-    // Shift result for normalization
-    wire [8:0] add_shifted = add_overflow ? add_raw[9:1]
-                                          : (add_raw[8:0] << lzc);
+    wire [8:0] add_shifted = add_overflow ? s1_add_raw[9:1]
+                                          : (s1_add_raw[8:0] << lzc);
 
-    // Exponent adjustment
     wire signed [9:0] add_exp_adj = add_overflow
-        ? ({2'b0, large_exp} + 10'sd1)
-        : ({2'b0, large_exp} - {6'd0, lzc});
+        ? ({2'b0, s1_large_exp} + 10'sd1)
+        : ({2'b0, s1_large_exp} - {6'd0, lzc});
 
-    // Extract mantissa: after normalization, bit[8] is implicit 1
-    // Mantissa = bits [7:1] (skip implicit 1 at [8], skip guard at [0])
     wire [6:0] add_final_mant = add_shifted[7:1];
     wire [7:0] add_final_exp  = add_exp_adj[7:0];
 
-    // Effective b for inf checks
-    wire add_b_is_inf = b_is_inf;
-    wire add_b_is_nan = b_is_nan;
-    wire add_b_is_zero = (b_is_zero || b_is_denorm);
-    wire a_eff_zero = (a_is_zero || a_is_denorm);
+    // ADD/SUB: split into special path (fast, registered flags only) and
+    // normal path (slow, depends on LZC/normalize).  Parallel computation
+    // with 2-way final select replaces the deep 11-entry priority chain.
+    wire use_special = s1_any_nan || s1_inf_sub_inf ||
+                       s1_a_is_inf || s1_b_is_inf ||
+                       (s1_a_eff_zero && s1_add_b_is_zero) ||
+                       s1_a_eff_zero || s1_add_b_is_zero ||
+                       (s1_add_raw == 10'd0);
 
-    // Pack with special cases
-    wire [15:0] add_result =
-        (a_is_nan || b_is_nan)                                  ? `BF16_NAN :
-        (a_is_inf && b_is_inf && (a_sign != add_b_sign))       ? `BF16_NAN :
-        (a_is_inf)                                               ? a :
-        (b_is_inf)                                               ? {add_b_sign, b[14:0]} :
-        (a_eff_zero && add_b_is_zero)                            ? `BF16_ZERO_POS :
-        (a_eff_zero)                                             ? {add_b_sign, b[14:0]} :
-        (add_b_is_zero)                                          ? a :
-        (add_raw == 10'd0)                                       ? `BF16_ZERO_POS :
-        (add_exp_adj <= 10'sd0)                                  ? `BF16_ZERO_POS :
-        (add_exp_adj >= 10'sd255)                                ? {add_res_sign, 8'hFF, 7'd0} :
-        {add_res_sign, add_final_exp, add_final_mant};
+    wire [15:0] special_result =
+        (s1_any_nan || s1_inf_sub_inf)      ? `BF16_NAN :
+        s1_a_is_inf                         ? s1_a :
+        s1_b_is_inf                         ? {s1_add_b_sign, s1_b_bits} :
+        (s1_a_eff_zero && s1_add_b_is_zero) ? `BF16_ZERO_POS :
+        s1_a_eff_zero                       ? {s1_add_b_sign, s1_b_bits} :
+        s1_add_b_is_zero                    ? s1_a :
+        `BF16_ZERO_POS;  // s1_add_raw == 0 case
 
-    //========================================================================
-    // MAX block
-    //========================================================================
-    wire a_gt_b_val =
-        (a_is_nan)                      ? 1'b0 :
-        (b_is_nan)                      ? 1'b1 :
-        (a_sign != b_sign)              ? b_sign :
-        (a_sign == 1'b0)                ? a_gt_b_mag :
-                                          !a_gt_b_mag;
+    wire [15:0] normal_result =
+        (add_exp_adj <= 10'sd0)   ? `BF16_ZERO_POS :
+        (add_exp_adj >= 10'sd255) ? {s1_add_res_sign, 8'hFF, 7'd0} :
+        {s1_add_res_sign, add_final_exp, add_final_mant};
 
-    wire [15:0] max_result = (a_is_nan || b_is_nan) ? `BF16_NAN :
-                             a_gt_b_val ? a : b;
+    wire [15:0] add_result = use_special ? special_result : normal_result;
 
-    //========================================================================
-    // MOV / RELU
-    //========================================================================
-    wire [15:0] mov_result  = a;
-    wire [15:0] relu_result = a[15] ? `BF16_ZERO_POS : a;
-
-    //========================================================================
-    // Output MUX
-    //========================================================================
+    //------------------------------------------------------------------------
+    // Output MUX (EX2, selects based on registered alu_op)
+    //------------------------------------------------------------------------
     always @(*) begin
-        case (alu_op)
+        case (s1_alu_op)
             `ALU_ADD:  result = add_result;
             `ALU_SUB:  result = add_result;
-            `ALU_MUL:  result = mul_result;
-            `ALU_MAX:  result = max_result;
-            `ALU_MOV:  result = mov_result;
-            `ALU_RELU: result = relu_result;
+            `ALU_MUL:  result = s1_mul_result;
+            `ALU_MAX:  result = s1_max_result;
+            `ALU_MOV:  result = s1_mov_result;
+            `ALU_RELU: result = s1_relu_result;
             default:   result = `BF16_ZERO_POS;
         endcase
     end

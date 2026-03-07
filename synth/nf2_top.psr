@@ -27,37 +27,35 @@ Target Device                       : 2vp50ff1152-7
 *                        Optimizations                                  *
 =========================================================================
 ---- Statistics
-   Number of registers added by Replication                  | 22              
+   Number of registers added by Replication                  | 20              
 
-   Overall change in number of registers                     | +22              
+   Overall change in number of registers                     | +20              
 
 
 ---- Details
 
 New or modified components                             | Optimization             | Objective           
 -------------------------------------------------------|--------------------------|----------------------
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_10| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_11| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_12| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_13| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_14| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_15| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_16| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_17| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_18| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_19| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_20| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_21| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_22| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_4| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_5| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_6| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_7| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_8| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_9| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_0_REPLICA_25| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_1_REPLICA_24| Replication              | Fanout Optimization
-nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs1_data_out_4_REPLICA_23| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_45| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_46| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_47| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_48| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_49| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_50| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_51| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_52| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_53| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_54| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_55| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_56| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_57| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_58| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_59| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_60| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_61| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_62| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_63| Replication              | Fanout Optimization
+nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_64| Replication              | Fanout Optimization
 
 
 

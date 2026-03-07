@@ -1,7 +1,6 @@
 //============================================================================
-// pipeline_reg_exwb.v — EX/WB pipeline register
+// pipeline_reg_exwb.v — EX2/WB pipeline register
 // Latches execute results for writeback stage
-// Stall input from ex_busy holds values during FMA pipeline cycles
 // DMEM signals bypass this register (DMEM's output register = EX/WB for loads)
 // Target: Verilog-2001 only (ISE 10.1)
 //============================================================================
@@ -11,9 +10,8 @@
 module pipeline_reg_exwb (
     input                       clk,
     input                       rst,
-    input                       stall,
 
-    // Inputs from execute stage / ID/EX control passthrough
+    // Inputs from EX2 stage / EX1/EX2 control passthrough
     input                       reg_write_in,
     input                       mem_read_in,
     input  [`REG_ADDR_W-1:0]    rd_in,
@@ -35,14 +33,13 @@ module pipeline_reg_exwb (
             rd_out         <= {`REG_ADDR_W{1'b0}};
             alu_result_out <= {`DATA_WIDTH{1'b0}};
             is_halt_out    <= 1'b0;
-        end else if (!stall) begin
+        end else begin
             reg_write_out  <= reg_write_in;
             mem_read_out   <= mem_read_in;
             rd_out         <= rd_in;
             alu_result_out <= alu_result_in;
             is_halt_out    <= is_halt_in;
         end
-        // On stall: hold current values (implicit)
     end
 
 endmodule

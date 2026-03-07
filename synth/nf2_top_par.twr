@@ -62,134 +62,142 @@ Timing constraint: TS_rgmii_falling_to_rising = MAXDELAY FROM TIMEGRP
 
  20 paths analyzed, 20 endpoints analyzed, 0 failing endpoints
  0 timing errors detected. (0 setup errors, 0 hold errors)
- Maximum delay is   2.833ns.
+ Maximum delay is   2.480ns.
 --------------------------------------------------------------------------------
 
 ================================================================================
 Timing constraint: TS_rx_clk = PERIOD TIMEGRP "rx_clock" 8 ns HIGH 50%;
 
- 50504 paths analyzed, 2096 endpoints analyzed, 41 failing endpoints
- 41 timing errors detected. (41 setup errors, 0 hold errors)
- Minimum period is   9.084ns.
+ 50168 paths analyzed, 2096 endpoints analyzed, 9 failing endpoints
+ 9 timing errors detected. (9 setup errors, 0 hold errors)
+ Minimum period is   8.328ns.
 --------------------------------------------------------------------------------
-Slack:                  -1.084ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_delay_dvld_0 (FF)
-  Destination:          nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/gl0.wr/wpntr/count_d2_2 (FF)
+Slack:                  -0.328ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_7 (FF)
+  Destination:          nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_3 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      9.084ns (Levels of Logic = 3)
-  Clock Path Skew:      0.000ns
-  Source Clock:         rx_rgmii_2_clk_int rising at 0.000ns
-  Destination Clock:    rx_rgmii_2_clk_int rising at 8.000ns
+  Data Path Delay:      8.234ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.094ns (-0.229 - -0.135)
+  Source Clock:         rx_rgmii_3_clk_int rising at 0.000ns
+  Destination Clock:    rx_rgmii_3_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_delay_dvld_0 to nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/gl0.wr/wpntr/count_d2_2
+  Maximum Data Path: nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_7 to nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_3
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X101Y42.XQ     Tcko                  0.370   nf2_core/mac_groups[2].nf2_mac_grp/gmac_rx_dvld
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_delay_dvld_0
-    SLICE_X128Y93.G1     net (fanout=12)       4.028   nf2_core/mac_groups[2].nf2_mac_grp/gmac_rx_dvld
-    SLICE_X128Y93.X      Tif5x                 0.578   nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/N2
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/rx_state_nxt(4)11_F
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/rx_state_nxt(4)11
-    SLICE_X132Y117.G1    net (fanout=2)        1.176   nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/N2
-    SLICE_X132Y117.Y     Tilo                  0.275   nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/ram_wr_en
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/_or00001
-    SLICE_X138Y131.G3    net (fanout=3)        0.956   nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/_or0000
-    SLICE_X138Y131.Y     Tilo                  0.275   nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/gl0.rd/rpntr/count<6>
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/gl0.wr/ram_wr_en_i1_2
-    SLICE_X132Y125.CE    net (fanout=14)       1.163   nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/gl0.wr/ram_wr_en_i1_1
-    SLICE_X132Y125.CLK   Tceck                 0.263   nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/gl0.wr/wpntr/count_d2<2>
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/rx_queue/.pkt_chk_fifo/BU2/U0/grf.rf/gl0.wr/wpntr/count_d2_2
+    SLICE_X106Y5.YQ      Tcko                  0.370   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(6)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_7
+    SLICE_X111Y17.G2     net (fanout=17)       1.285   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(7)
+    SLICE_X111Y17.Y      Tilo                  0.275   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_en
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
+    SLICE_X110Y16.F1     net (fanout=1)        0.155   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
+    SLICE_X110Y16.X      Tilo                  0.254   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
+    SLICE_X103Y27.G4     net (fanout=2)        0.913   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
+    SLICE_X103Y27.X      Tif5x                 0.578   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103_F
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
+    SLICE_X106Y33.G2     net (fanout=2)        0.660   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
+    SLICE_X106Y33.Y      Tilo                  0.275   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_delay_dvld(5)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In113
+    SLICE_X102Y24.F1     net (fanout=3)        0.967   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In
+    SLICE_X102Y24.X      Tilo                  0.254   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next_cmp_ne0000_SW0
+    SLICE_X85Y20.G4      net (fanout=14)       1.973   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/N5
+    SLICE_X85Y20.Y       Tilo                  0.275   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(2)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(3)1
+    SLICE_X85Y20.DY      net (fanout=1)        0.000   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(3)
+    SLICE_X85Y20.CLK     Tdyck                 0.000   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(2)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_3
     -------------------------------------------------  ---------------------------
-    Total                                      9.084ns (1.761ns logic, 7.323ns route)
-                                                       (19.4% logic, 80.6% route)
+    Total                                      8.234ns (2.281ns logic, 5.953ns route)
+                                                       (27.7% logic, 72.3% route)
 
 --------------------------------------------------------------------------------
-Slack:                  -0.933ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_6 (FF)
-  Destination:          nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_8 (FF)
+Slack:                  -0.175ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_reg_19 (FF)
+  Destination:          nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_badframe_out (FF)
   Requirement:          8.000ns
-  Data Path Delay:      8.933ns (Levels of Logic = 6)
-  Clock Path Skew:      0.000ns
-  Source Clock:         rx_rgmii_2_clk_int rising at 0.000ns
-  Destination Clock:    rx_rgmii_2_clk_int rising at 8.000ns
+  Data Path Delay:      8.002ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.173ns (-0.235 - -0.062)
+  Source Clock:         rx_rgmii_1_clk_int rising at 0.000ns
+  Destination Clock:    rx_rgmii_1_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_6 to nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_8
+  Maximum Data Path: nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_reg_19 to nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_badframe_out
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X73Y5.XQ       Tcko                  0.370   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(6)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_6
-    SLICE_X81Y25.F1      net (fanout=16)       2.428   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(6)
-    SLICE_X81Y25.X       Tilo                  0.254   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
-    SLICE_X80Y25.F1      net (fanout=1)        0.155   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
-    SLICE_X80Y25.X       Tilo                  0.254   nf2_core/mac_groups[3].nf2_mac_grp/tx_queue/byte_count(0)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
-    SLICE_X90Y36.G1      net (fanout=2)        1.168   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
-    SLICE_X90Y36.X       Tif5x                 0.578   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103_F
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
-    SLICE_X92Y41.G4      net (fanout=3)        0.467   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
-    SLICE_X92Y41.Y       Tilo                  0.275   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_delay_dvld(5)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In113
-    SLICE_X92Y37.F2      net (fanout=3)        0.817   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In
-    SLICE_X92Y37.X       Tilo                  0.254   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next_cmp_ne0000_SW0
-    SLICE_X88Y28.G4      net (fanout=14)       1.638   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/N5
-    SLICE_X88Y28.Y       Tilo                  0.275   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(11)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(8)1
-    SLICE_X88Y28.DY      net (fanout=1)        0.000   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(8)
-    SLICE_X88Y28.CLK     Tdyck                 0.000   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(11)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_8
+    SLICE_X6Y7.YQ        Tcko                  0.370   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_reg(23)
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_reg_19
+    SLICE_X8Y11.G4       net (fanout=2)        0.706   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_reg(19)
+    SLICE_X8Y11.Y        Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_reg(16)
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_err4
+    SLICE_X10Y15.F1      net (fanout=1)        0.746   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_err4
+    SLICE_X10Y15.X       Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_err41
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_err41
+    SLICE_X10Y20.G3      net (fanout=1)        0.397   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_err41
+    SLICE_X10Y20.Y       Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd1-In16
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_chk/CRC_err151
+    SLICE_X11Y25.F4      net (fanout=2)        0.742   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_err
+    SLICE_X11Y25.X       Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2-In30
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2-In30
+    SLICE_X11Y35.G1      net (fanout=1)        0.863   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2-In30
+    SLICE_X11Y35.Y       Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2-In84
+    SLICE_X11Y80.G2      net (fanout=5)        2.570   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2-In
+    SLICE_X11Y80.Y       Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gmac_rx_badframe
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_badframe_out_next
+    SLICE_X11Y80.DY      net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_badframe_out_next
+    SLICE_X11Y80.CLK     Tdyck                 0.000   nf2_core/mac_groups[1].nf2_mac_grp/gmac_rx_badframe
+                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_rx/rx_badframe_out
     -------------------------------------------------  ---------------------------
-    Total                                      8.933ns (2.260ns logic, 6.673ns route)
-                                                       (25.3% logic, 74.7% route)
+    Total                                      8.002ns (1.978ns logic, 6.024ns route)
+                                                       (24.7% logic, 75.3% route)
 
 --------------------------------------------------------------------------------
-Slack:                  -0.920ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_6 (FF)
-  Destination:          nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_11 (FF)
+Slack:                  -0.139ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_7 (FF)
+  Destination:          nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_2 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      8.920ns (Levels of Logic = 6)
-  Clock Path Skew:      0.000ns
-  Source Clock:         rx_rgmii_2_clk_int rising at 0.000ns
-  Destination Clock:    rx_rgmii_2_clk_int rising at 8.000ns
+  Data Path Delay:      8.045ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.094ns (-0.229 - -0.135)
+  Source Clock:         rx_rgmii_3_clk_int rising at 0.000ns
+  Destination Clock:    rx_rgmii_3_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_6 to nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_11
+  Maximum Data Path: nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_7 to nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_2
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X73Y5.XQ       Tcko                  0.370   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(6)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_6
-    SLICE_X81Y25.F1      net (fanout=16)       2.428   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(6)
-    SLICE_X81Y25.X       Tilo                  0.254   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
-    SLICE_X80Y25.F1      net (fanout=1)        0.155   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
-    SLICE_X80Y25.X       Tilo                  0.254   nf2_core/mac_groups[3].nf2_mac_grp/tx_queue/byte_count(0)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
-    SLICE_X90Y36.G1      net (fanout=2)        1.168   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
-    SLICE_X90Y36.X       Tif5x                 0.578   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103_F
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
-    SLICE_X92Y41.G4      net (fanout=3)        0.467   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
-    SLICE_X92Y41.Y       Tilo                  0.275   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_delay_dvld(5)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In113
-    SLICE_X92Y37.F2      net (fanout=3)        0.817   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In
-    SLICE_X92Y37.X       Tilo                  0.254   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next_cmp_ne0000_SW0
-    SLICE_X88Y28.F4      net (fanout=14)       1.646   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/N5
-    SLICE_X88Y28.X       Tilo                  0.254   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(11)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(11)1
-    SLICE_X88Y28.DX      net (fanout=1)        0.000   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(11)
-    SLICE_X88Y28.CLK     Tdxck                 0.000   nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(11)
-                                                       nf2_core/mac_groups[2].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_11
+    SLICE_X106Y5.YQ      Tcko                  0.370   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(6)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg_7
+    SLICE_X111Y17.G2     net (fanout=17)       1.285   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/gmii_rxd_in_reg(7)
+    SLICE_X111Y17.Y      Tilo                  0.275   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_crc_en
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
+    SLICE_X110Y16.F1     net (fanout=1)        0.155   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In10
+    SLICE_X110Y16.X      Tilo                  0.254   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
+    SLICE_X103Y27.G4     net (fanout=2)        0.913   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In48
+    SLICE_X103Y27.X      Tif5x                 0.578   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103_F
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
+    SLICE_X106Y33.G2     net (fanout=2)        0.660   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In103
+    SLICE_X106Y33.Y      Tilo                  0.275   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_delay_dvld(5)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In113
+    SLICE_X102Y24.F1     net (fanout=3)        0.967   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd3-In
+    SLICE_X102Y24.X      Tilo                  0.254   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_state_FSM_FFd2
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next_cmp_ne0000_SW0
+    SLICE_X85Y20.F2      net (fanout=14)       1.805   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/N5
+    SLICE_X85Y20.X       Tilo                  0.254   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(2)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(2)1
+    SLICE_X85Y20.DX      net (fanout=1)        0.000   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_next(2)
+    SLICE_X85Y20.CLK     Tdxck                 0.000   nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter(2)
+                                                       nf2_core/mac_groups[3].nf2_mac_grp/gig_eth_mac/mac_rx/rx_counter_2
     -------------------------------------------------  ---------------------------
-    Total                                      8.920ns (2.239ns logic, 6.681ns route)
-                                                       (25.1% logic, 74.9% route)
+    Total                                      8.045ns (2.260ns logic, 5.785ns route)
+                                                       (28.1% logic, 71.9% route)
 
 --------------------------------------------------------------------------------
 
@@ -197,175 +205,197 @@ Slack:                  -0.920ns (requirement - (data path - clock path skew + u
 Timing constraint: TS_tx_clk_gmii = PERIOD TIMEGRP "tx_clock_gmii" 8 ns HIGH 
 50%;
 
- 42244 paths analyzed, 1228 endpoints analyzed, 23 failing endpoints
- 23 timing errors detected. (23 setup errors, 0 hold errors)
- Minimum period is   8.594ns.
+ 42244 paths analyzed, 1228 endpoints analyzed, 33 failing endpoints
+ 33 timing errors detected. (33 setup errors, 0 hold errors)
+ Minimum period is   8.690ns.
 --------------------------------------------------------------------------------
-Slack:                  -0.594ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg (FF)
-  Destination:          nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_0 (FF)
+Slack:                  -0.690ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg (FF)
+  Destination:          nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_5 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      8.487ns (Levels of Logic = 9)
-  Clock Path Skew:      -0.107ns (-0.298 - -0.191)
+  Data Path Delay:      8.667ns (Levels of Logic = 11)
+  Clock Path Skew:      -0.023ns (-0.166 - -0.143)
   Source Clock:         tx_rgmii_clk_int rising at 0.000ns
   Destination Clock:    tx_rgmii_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg to nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_0
+  Maximum Data Path: nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg to nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_5
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X53Y8.YQ       Tcko                  0.370   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-    SLICE_X66Y8.F2       net (fanout=17)       1.353   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-    SLICE_X66Y8.COUT     Topcyf                0.671   rgmii_2_io/gmii_rxd_reg(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_lut(4)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(4)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
-    SLICE_X66Y9.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
-    SLICE_X66Y9.XB       Tcinxb                0.406   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-    SLICE_X63Y8.G1       net (fanout=3)        1.087   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-    SLICE_X63Y8.Y        Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2_SW0
-    SLICE_X63Y8.F4       net (fanout=1)        0.221   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N23
-    SLICE_X63Y8.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2
-    SLICE_X61Y9.F3       net (fanout=2)        0.205   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-    SLICE_X61Y9.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd2
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd2-In
-    SLICE_X62Y9.G3       net (fanout=2)        0.595   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_cmp_eq0013
-    SLICE_X62Y9.COUT     Topcyg                0.569   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_lut(3)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-    SLICE_X62Y10.CIN     net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-    SLICE_X62Y10.XB      Tcinxb                0.406   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd7
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
-    SLICE_X67Y9.G4       net (fanout=1)        0.456   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
-    SLICE_X67Y9.Y        Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(9)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or000161
-    SLICE_X67Y5.F2       net (fanout=14)       0.836   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or0001
-    SLICE_X67Y5.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(0)1
-    SLICE_X67Y5.DX       net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(0)
-    SLICE_X67Y5.CLK      Tdxck                 0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_0
+    SLICE_X46Y10.YQ      Tcko                  0.370   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+    SLICE_X52Y5.F3       net (fanout=17)       1.446   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+    SLICE_X52Y5.COUT     Topcyf                0.671   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_lut(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+    SLICE_X52Y6.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+    SLICE_X52Y6.COUT     Tbyp                  0.073   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(4)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+    SLICE_X52Y7.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+    SLICE_X52Y7.XB       Tcinxb                0.406   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(7)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
+    SLICE_X48Y8.G2       net (fanout=3)        0.994   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
+    SLICE_X48Y8.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2_SW0
+    SLICE_X48Y8.F4       net (fanout=1)        0.057   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N23
+    SLICE_X48Y8.X        Tilo                  0.254   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2
+    SLICE_X47Y7.F3       net (fanout=2)        0.460   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+    SLICE_X47Y7.X        Tilo                  0.254   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In68
+    SLICE_X46Y4.F1       net (fanout=2)        0.583   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_cmp_eq0019
+    SLICE_X46Y4.COUT     Topcyf                0.671   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_lut(0)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(0)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+    SLICE_X46Y5.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+    SLICE_X46Y5.COUT     Tbyp                  0.073   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+    SLICE_X46Y6.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+    SLICE_X46Y6.XB       Tcinxb                0.406   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/mac_tx_dvld_in_reg
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
+    SLICE_X48Y6.G4       net (fanout=1)        0.470   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
+    SLICE_X48Y6.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(9)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or000161
+    SLICE_X48Y4.G2       net (fanout=14)       0.654   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or0001
+    SLICE_X48Y4.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(5)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(5)1
+    SLICE_X48Y4.DY       net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(5)
+    SLICE_X48Y4.CLK      Tdyck                 0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(5)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_5
     -------------------------------------------------  ---------------------------
-    Total                                      8.487ns (3.734ns logic, 4.753ns route)
-                                                       (44.0% logic, 56.0% route)
+    Total                                      8.667ns (4.003ns logic, 4.664ns route)
+                                                       (46.2% logic, 53.8% route)
 
 --------------------------------------------------------------------------------
-Slack:                  -0.590ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg (FF)
-  Destination:          nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_6 (FF)
+Slack:                  -0.633ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg (FF)
+  Destination:          nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_11 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      8.480ns (Levels of Logic = 9)
-  Clock Path Skew:      -0.110ns (-0.301 - -0.191)
+  Data Path Delay:      8.615ns (Levels of Logic = 11)
+  Clock Path Skew:      -0.018ns (-0.161 - -0.143)
   Source Clock:         tx_rgmii_clk_int rising at 0.000ns
   Destination Clock:    tx_rgmii_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg to nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_6
+  Maximum Data Path: nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg to nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_11
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X53Y8.YQ       Tcko                  0.370   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-    SLICE_X66Y8.F2       net (fanout=17)       1.353   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-    SLICE_X66Y8.COUT     Topcyf                0.671   rgmii_2_io/gmii_rxd_reg(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_lut(4)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(4)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
-    SLICE_X66Y9.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
-    SLICE_X66Y9.XB       Tcinxb                0.406   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-    SLICE_X63Y8.G1       net (fanout=3)        1.087   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-    SLICE_X63Y8.Y        Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2_SW0
-    SLICE_X63Y8.F4       net (fanout=1)        0.221   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N23
-    SLICE_X63Y8.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2
-    SLICE_X61Y9.F3       net (fanout=2)        0.205   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-    SLICE_X61Y9.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd2
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd2-In
-    SLICE_X62Y9.G3       net (fanout=2)        0.595   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_cmp_eq0013
-    SLICE_X62Y9.COUT     Topcyg                0.569   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_lut(3)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-    SLICE_X62Y10.CIN     net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-    SLICE_X62Y10.XB      Tcinxb                0.406   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd7
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
-    SLICE_X67Y9.G4       net (fanout=1)        0.456   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
-    SLICE_X67Y9.Y        Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(9)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or000161
-    SLICE_X67Y7.F2       net (fanout=14)       0.829   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or0001
-    SLICE_X67Y7.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(6)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(6)1
-    SLICE_X67Y7.DX       net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(6)
-    SLICE_X67Y7.CLK      Tdxck                 0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(6)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_6
+    SLICE_X46Y10.YQ      Tcko                  0.370   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+    SLICE_X52Y5.F3       net (fanout=17)       1.446   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+    SLICE_X52Y5.COUT     Topcyf                0.671   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_lut(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+    SLICE_X52Y6.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+    SLICE_X52Y6.COUT     Tbyp                  0.073   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(4)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+    SLICE_X52Y7.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+    SLICE_X52Y7.XB       Tcinxb                0.406   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(7)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
+    SLICE_X48Y8.G2       net (fanout=3)        0.994   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
+    SLICE_X48Y8.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2_SW0
+    SLICE_X48Y8.F4       net (fanout=1)        0.057   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N23
+    SLICE_X48Y8.X        Tilo                  0.254   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2
+    SLICE_X47Y7.F3       net (fanout=2)        0.460   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+    SLICE_X47Y7.X        Tilo                  0.254   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In68
+    SLICE_X46Y4.F1       net (fanout=2)        0.583   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_cmp_eq0019
+    SLICE_X46Y4.COUT     Topcyf                0.671   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_lut(0)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(0)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+    SLICE_X46Y5.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+    SLICE_X46Y5.COUT     Tbyp                  0.073   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+    SLICE_X46Y6.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+    SLICE_X46Y6.XB       Tcinxb                0.406   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/mac_tx_dvld_in_reg
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
+    SLICE_X48Y6.G4       net (fanout=1)        0.470   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
+    SLICE_X48Y6.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(9)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or000161
+    SLICE_X50Y11.G1      net (fanout=14)       0.602   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or0001
+    SLICE_X50Y11.Y       Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(11)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(11)1
+    SLICE_X50Y11.DY      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(11)
+    SLICE_X50Y11.CLK     Tdyck                 0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(11)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_11
     -------------------------------------------------  ---------------------------
-    Total                                      8.480ns (3.734ns logic, 4.746ns route)
-                                                       (44.0% logic, 56.0% route)
+    Total                                      8.615ns (4.003ns logic, 4.612ns route)
+                                                       (46.5% logic, 53.5% route)
 
 --------------------------------------------------------------------------------
-Slack:                  -0.472ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg (FF)
-  Destination:          nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_0 (FF)
+Slack:                  -0.614ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg (FF)
+  Destination:          nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_1 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      8.365ns (Levels of Logic = 10)
-  Clock Path Skew:      -0.107ns (-0.298 - -0.191)
+  Data Path Delay:      8.585ns (Levels of Logic = 11)
+  Clock Path Skew:      -0.029ns (-0.172 - -0.143)
   Source Clock:         tx_rgmii_clk_int rising at 0.000ns
   Destination Clock:    tx_rgmii_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg to nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_0
+  Maximum Data Path: nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg to nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_1
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X53Y8.YQ       Tcko                  0.370   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-    SLICE_X66Y8.F2       net (fanout=17)       1.353   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
-    SLICE_X66Y8.COUT     Topcyf                0.671   rgmii_2_io/gmii_rxd_reg(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_lut(4)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(4)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
-    SLICE_X66Y9.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
-    SLICE_X66Y9.XB       Tcinxb                0.406   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-    SLICE_X63Y8.G1       net (fanout=3)        1.087   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
-    SLICE_X63Y8.Y        Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2_SW0
-    SLICE_X63Y8.F4       net (fanout=1)        0.221   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N23
-    SLICE_X63Y8.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2
-    SLICE_X60Y8.F2       net (fanout=2)        0.285   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/N3
-    SLICE_X60Y8.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In68
-    SLICE_X62Y8.F3       net (fanout=2)        0.218   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_cmp_eq0019
-    SLICE_X62Y8.COUT     Topcyf                0.671   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_lut(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
-    SLICE_X62Y9.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
-    SLICE_X62Y9.COUT     Tbyp                  0.073   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(2)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-    SLICE_X62Y10.CIN     net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
-    SLICE_X62Y10.XB      Tcinxb                0.406   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd7
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
-    SLICE_X67Y9.G4       net (fanout=1)        0.456   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
-    SLICE_X67Y9.Y        Tilo                  0.275   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(9)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or000161
-    SLICE_X67Y5.F2       net (fanout=14)       0.836   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or0001
-    SLICE_X67Y5.X        Tilo                  0.254   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(0)1
-    SLICE_X67Y5.DX       net (fanout=1)        0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(0)
-    SLICE_X67Y5.CLK      Tdxck                 0.000   nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(0)
-                                                       nf2_core/mac_groups[1].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_0
+    SLICE_X46Y10.YQ      Tcko                  0.370   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+    SLICE_X52Y5.F3       net (fanout=17)       1.446   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/conf_tx_no_gen_crc_reg
+    SLICE_X52Y5.COUT     Topcyf                0.671   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_lut(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+    SLICE_X52Y6.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(3)
+    SLICE_X52Y6.COUT     Tbyp                  0.073   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(4)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+    SLICE_X52Y7.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(5)
+    SLICE_X52Y7.XB       Tcinxb                0.406   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(7)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
+    SLICE_X48Y8.G2       net (fanout=3)        0.994   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_state_cmp_lt0000_cy(6)
+    SLICE_X48Y8.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2_SW0
+    SLICE_X48Y8.F4       net (fanout=1)        0.057   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N23
+    SLICE_X48Y8.X        Tilo                  0.254   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In2
+    SLICE_X47Y7.F3       net (fanout=2)        0.460   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/N3
+    SLICE_X47Y7.X        Tilo                  0.254   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_FSM_FFd9-In68
+    SLICE_X46Y4.F1       net (fanout=2)        0.583   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_state_cmp_eq0019
+    SLICE_X46Y4.COUT     Topcyf                0.671   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_lut(0)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(0)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+    SLICE_X46Y5.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(1)
+    SLICE_X46Y5.COUT     Tbyp                  0.073   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(2)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+    SLICE_X46Y6.CIN      net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(3)
+    SLICE_X46Y6.XB       Tcinxb                0.406   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/mac_tx_dvld_in_reg
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
+    SLICE_X48Y6.G4       net (fanout=1)        0.470   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/Mcompar_tx_counter_next_cmp_ne0000_cy(4)
+    SLICE_X48Y6.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(9)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or000161
+    SLICE_X51Y1.G4       net (fanout=14)       0.572   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next_or0001
+    SLICE_X51Y1.Y        Tilo                  0.275   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(1)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(1)1
+    SLICE_X51Y1.DY       net (fanout=1)        0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_next(1)
+    SLICE_X51Y1.CLK      Tdyck                 0.000   nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter(1)
+                                                       nf2_core/mac_groups[0].nf2_mac_grp/gig_eth_mac/mac_tx/tx_counter_1
     -------------------------------------------------  ---------------------------
-    Total                                      8.365ns (3.909ns logic, 4.456ns route)
-                                                       (46.7% logic, 53.3% route)
+    Total                                      8.585ns (4.003ns logic, 4.582ns route)
+                                                       (46.6% logic, 53.4% route)
 
 --------------------------------------------------------------------------------
 
@@ -374,349 +404,496 @@ Timing constraint: TS_cpci_clk = PERIOD TIMEGRP "cpci_clk" 16 ns HIGH 50%;
 
  7971 paths analyzed, 785 endpoints analyzed, 0 failing endpoints
  0 timing errors detected. (0 setup errors, 0 hold errors)
- Minimum period is  12.790ns.
+ Minimum period is  13.316ns.
 --------------------------------------------------------------------------------
 
 ================================================================================
 Timing constraint: TS_core_clk_int = PERIOD TIMEGRP "core_clk_int" 8 ns HIGH 
 50%;
 
- 5972843010 paths analyzed, 33306 endpoints analyzed, 2222 failing endpoints
- 2222 timing errors detected. (2222 setup errors, 0 hold errors)
- Minimum period is  21.428ns.
+ 5229657 paths analyzed, 35366 endpoints analyzed, 1664 failing endpoints
+ 1664 timing errors detected. (1664 setup errors, 0 hold errors)
+ Minimum period is  14.106ns.
 --------------------------------------------------------------------------------
-Slack:                  -13.428ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_2 (FF)
-  Destination:          nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4.A (RAM)
+Slack:                  -6.106ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B (RAM)
+  Destination:          nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      21.428ns (Levels of Logic = 24)
-  Clock Path Skew:      0.000ns
+  Data Path Delay:      13.946ns (Levels of Logic = 34)
+  Clock Path Skew:      -0.160ns (1.970 - 2.130)
   Source Clock:         core_clk_int rising at 0.000ns
   Destination Clock:    core_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_2 to nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4.A
+  Maximum Data Path: nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B to nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X91Y145.XQ     Tcko                  0.370   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_wr_data(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_2
-    SLICE_X92Y145.G1     net (fanout=6)        2.358   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_wr_data(2)
-    SLICE_X92Y145.Y      Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_imm_ext(3)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/op_b(2)1
-    SLICE_X97Y145.F1     net (fanout=11)       0.443   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/op_b(2)
-    SLICE_X97Y145.COUT   Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(3)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_lut(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(3)
-    SLICE_X97Y146.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(3)
-    SLICE_X97Y146.COUT   Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_pc(8)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(5)
-    SLICE_X97Y147.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(5)
-    SLICE_X97Y147.XB     Tcinxb                0.406   nf2_core/user_data_path/gpu_nf2_wrapper/dmem_holding_reg(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(6)
-    SLICE_X101Y148.F4    net (fanout=1)        0.464   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag_cmp_ge0000
-    SLICE_X101Y148.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag158
-    SLICE_X102Y149.F3    net (fanout=34)       0.353   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag
-    SLICE_X102Y149.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/large_exp(1)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/large_exp(1)1
-    SLICE_X103Y144.G1    net (fanout=2)        0.727   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/large_exp(1)
-    SLICE_X103Y144.COUT  Topcyg                0.521   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/exp_diff(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Msub_exp_diff_cy(1)
-    SLICE_X103Y145.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Msub_exp_diff_cy(1)
-    SLICE_X103Y145.X     Tcinx                 0.626   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/exp_diff(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Msub_exp_diff_xor(2)
-    SLICE_X101Y143.F4    net (fanout=16)       0.343   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/exp_diff(2)
-    SLICE_X101Y143.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/dmem_holding_reg(1)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh104
-    SLICE_X101Y144.F2    net (fanout=3)        0.311   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/N45
-    SLICE_X101Y144.X     Tif5x                 0.578   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983_G
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983
-    SLICE_X105Y145.F1    net (fanout=1)        0.580   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983
-    SLICE_X105Y145.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh9139_2
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh9139_2
-    SLICE_X104Y148.F2    net (fanout=1)        0.305   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh9139_2
-    SLICE_X104Y148.COUT  Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_raw(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(1)
-    SLICE_X104Y149.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(1)
-    SLICE_X104Y149.Y     Tciny                 0.728   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_raw(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_xor(3)
-    SLICE_X105Y150.G2    net (fanout=11)       0.370   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_raw(3)
-    SLICE_X105Y150.Y     Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)12
-    SLICE_X105Y150.F3    net (fanout=1)        0.037   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)12
-    SLICE_X105Y150.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-    SLICE_X106Y151.F2    net (fanout=1)        0.524   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-    SLICE_X106Y151.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)68
-    SLICE_X106Y152.F4    net (fanout=1)        0.221   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)
-    SLICE_X106Y152.COUT  Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(1)
-    SLICE_X106Y153.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(1)
-    SLICE_X106Y153.Y     Tciny                 0.728   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_xor(3)
-    SLICE_X107Y154.F1    net (fanout=3)        0.345   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj(3)
-    SLICE_X107Y154.COUT  Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(1)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(1)
-    SLICE_X107Y155.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(1)
-    SLICE_X107Y155.YB    Tcinyb                0.452   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_result_cmp_ge0000
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(3)
-    SLICE_X106Y157.F1    net (fanout=3)        0.376   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_result_cmp_ge0000
-    SLICE_X106Y157.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1162
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1162
-    SLICE_X108Y158.G1    net (fanout=1)        0.540   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1162
-    SLICE_X108Y158.Y     Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane_result(0)(9)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1192
-    SLICE_X109Y158.G1    net (fanout=8)        0.359   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/N15
-    SLICE_X109Y158.Y     Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/N101
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(8)21
-    SLICE_X98Y154.G2     net (fanout=1)        0.784   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane_result(0)(8)
-    SLICE_X98Y154.Y      Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/exwb_alu_result(8)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/result(8)1
-    RAMB16_X8Y20.ADDRA12 net (fanout=5)        1.399   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_addr(8)
-    RAMB16_X8Y20.CLKA    Tback                 0.270   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4.A
+    RAMB16_X7Y6.DOB10    Tbcko                 1.401   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B
+    SLICE_X89Y55.G1      net (fanout=13)       0.443   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/imem_data(28)
+    SLICE_X89Y55.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_0
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/alu_op(0)111
+    SLICE_X96Y60.G2      net (fanout=5)        0.807   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/N20
+    SLICE_X96Y60.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_mem_write
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/mem_write1
+    SLICE_X93Y63.G3      net (fanout=17)       0.577   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_mem_write
+    SLICE_X93Y63.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rd(3)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/rf_rd_addr2(3)1
+    SLICE_X88Y60.G1      net (fanout=23)       0.989   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_rs2_addr(3)
+    SLICE_X88Y60.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_imm_ext(37)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/rd_data2(0)21
+    SLICE_X89Y63.G1      net (fanout=53)       1.207   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/N4
+    SLICE_X89Y63.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rs2_data(10)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/rd_data2(10)_SW0
+    SLICE_X90Y49.F2      net (fanout=2)        0.998   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/N360
+    SLICE_X90Y49.COUT    Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_4_2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_lut(10)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(10)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(11)
+    SLICE_X90Y50.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(11)
+    SLICE_X90Y50.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_7_5
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(12)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(13)
+    SLICE_X90Y51.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(13)
+    SLICE_X90Y51.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_6_10
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(14)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(15)
+    SLICE_X90Y52.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(15)
+    SLICE_X90Y52.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_11_2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(16)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(17)
+    SLICE_X90Y53.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(17)
+    SLICE_X90Y53.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_33
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(18)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(19)
+    SLICE_X90Y54.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(19)
+    SLICE_X90Y54.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_33
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(20)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(21)
+    SLICE_X90Y55.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(21)
+    SLICE_X90Y55.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_13
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(22)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(23)
+    SLICE_X90Y56.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(23)
+    SLICE_X90Y56.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_13
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(24)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(25)
+    SLICE_X90Y57.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(25)
+    SLICE_X90Y57.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_4
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(26)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(27)
+    SLICE_X90Y58.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(27)
+    SLICE_X90Y58.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_27
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(28)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(29)
+    SLICE_X90Y59.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(29)
+    SLICE_X90Y59.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_0
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(30)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(31)
+    SLICE_X90Y60.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(31)
+    SLICE_X90Y60.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_10
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(32)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(33)
+    SLICE_X90Y61.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(33)
+    SLICE_X90Y61.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_9
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(34)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(35)
+    SLICE_X90Y62.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(35)
+    SLICE_X90Y62.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_8
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(36)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(37)
+    SLICE_X90Y63.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(37)
+    SLICE_X90Y63.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(38)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+    SLICE_X90Y64.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+    SLICE_X90Y64.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/rs2_data_r(35)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(40)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(41)
+    SLICE_X90Y65.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(41)
+    SLICE_X90Y65.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(42)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+    SLICE_X90Y66.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+    SLICE_X90Y66.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_54
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(44)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(45)
+    SLICE_X90Y67.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(45)
+    SLICE_X90Y67.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_11
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(46)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(47)
+    SLICE_X90Y68.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(47)
+    SLICE_X90Y68.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(48)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+    SLICE_X90Y69.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+    SLICE_X90Y69.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_8
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(50)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(51)
+    SLICE_X90Y70.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(51)
+    SLICE_X90Y70.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_56
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(52)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(53)
+    SLICE_X90Y71.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(53)
+    SLICE_X90Y71.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(54)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+    SLICE_X90Y72.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+    SLICE_X90Y72.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(56)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+    SLICE_X90Y73.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+    SLICE_X90Y73.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(58)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+    SLICE_X90Y74.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+    SLICE_X90Y74.COUT    Tbyp                  0.073   nf2_core/mac_groups[3].nf2_mac_grp/rx_queue/rx_pkt_good_sync/ackB_d1
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(60)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(61)
+    SLICE_X90Y75.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(61)
+    SLICE_X90Y75.YB      Tcinyb                0.452   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[2].u_bf16/s1_a(0)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(62)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(63)
+    SLICE_X84Y75.G2      net (fanout=1)        0.687   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(63)
+    SLICE_X84Y75.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/imem_addr(9)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/branch_taken1
+    SLICE_X84Y70.G2      net (fanout=11)       0.449   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_branch_taken
+    SLICE_X84Y70.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/ifid_pc(2)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_or00001
+    SLICE_X86Y71.SR      net (fanout=7)        0.979   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_or0000
+    SLICE_X86Y71.CLK     Tsrck                 0.536   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/ifid_pc(3)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3
     -------------------------------------------------  ---------------------------
-    Total                                     21.428ns (10.589ns logic, 10.839ns route)
-                                                       (49.4% logic, 50.6% route)
+    Total                                     13.946ns (6.810ns logic, 7.136ns route)
+                                                       (48.8% logic, 51.2% route)
 
 --------------------------------------------------------------------------------
-Slack:                  -13.401ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_56 (FF)
-  Destination:          nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_exwb/alu_result_out_57 (FF)
+Slack:                  -6.064ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B (RAM)
+  Destination:          nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      21.401ns (Levels of Logic = 26)
-  Clock Path Skew:      0.000ns
+  Data Path Delay:      13.904ns (Levels of Logic = 34)
+  Clock Path Skew:      -0.160ns (1.970 - 2.130)
   Source Clock:         core_clk_int rising at 0.000ns
   Destination Clock:    core_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_56 to nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_exwb/alu_result_out_57
+  Maximum Data Path: nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B to nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X79Y136.XQ     Tcko                  0.370   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_wr_data(56)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_56
-    SLICE_X76Y143.G2     net (fanout=6)        0.953   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_wr_data(56)
-    SLICE_X76Y143.Y      Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/a_gt_b_mag120
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/op_b(56)1
-    SLICE_X74Y144.G2     net (fanout=12)       1.098   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/op_b(56)
-    SLICE_X74Y144.COUT   Topcyg                0.569   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_imm_ext(59)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_lut(1)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(1)
-    SLICE_X74Y145.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(1)
-    SLICE_X74Y145.COUT   Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_63
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(3)
-    SLICE_X74Y146.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(3)
-    SLICE_X74Y146.COUT   Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_8
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(5)
-    SLICE_X74Y147.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(5)
-    SLICE_X74Y147.YB     Tcinyb                0.452   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(7)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(6)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(7)
-    SLICE_X76Y141.F2     net (fanout=1)        0.696   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Mcompar_a_gt_b_mag_cmp_gt0000_cy(7)
-    SLICE_X76Y141.X      Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/a_gt_b_mag
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/a_gt_b_mag158
-    SLICE_X77Y142.F3     net (fanout=34)       0.398   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/a_gt_b_mag
-    SLICE_X77Y142.X      Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_imm_ext(56)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/large_exp(0)1
-    SLICE_X74Y138.F1     net (fanout=2)        0.746   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/large_exp(0)
-    SLICE_X74Y138.COUT   Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/exp_diff(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Msub_exp_diff_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Msub_exp_diff_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Msub_exp_diff_cy(1)
-    SLICE_X74Y139.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Msub_exp_diff_cy(1)
-    SLICE_X74Y139.X      Tcinx                 0.626   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/exp_diff(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Msub_exp_diff_xor(2)
-    SLICE_X76Y140.F4     net (fanout=16)       0.800   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/exp_diff(2)
-    SLICE_X76Y140.X      Tif5x                 0.578   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/N3
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Sh1011
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Sh101_f5
-    SLICE_X72Y138.BX     net (fanout=2)        1.194   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/N3
-    SLICE_X72Y138.X      Tbxx                  0.539   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_6_48
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Sh10_SW2
-    SLICE_X69Y138.G3     net (fanout=1)        0.238   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/N60
-    SLICE_X69Y138.COUT   Topcyg                0.569   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_raw(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_lut(1)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(1)
-    SLICE_X69Y139.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(1)
-    SLICE_X69Y139.COUT   Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_48
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(3)
-    SLICE_X69Y140.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(3)
-    SLICE_X69Y140.COUT   Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_61
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(5)
-    SLICE_X69Y141.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_cy(5)
-    SLICE_X69Y141.X      Tcinx                 0.626   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_52
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_raw_xor(6)
-    SLICE_X68Y138.F1     net (fanout=18)       1.236   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_raw(6)
-    SLICE_X68Y138.X      Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj_mux0000(9)34
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj_mux0000(9)34
-    SLICE_X67Y140.F3     net (fanout=1)        0.403   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj_mux0000(9)34
-    SLICE_X67Y140.X      Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj_mux0000(9)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj_mux0000(9)68
-    SLICE_X64Y140.F4     net (fanout=1)        0.221   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj_mux0000(9)
-    SLICE_X64Y140.COUT   Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_cy(1)
-    SLICE_X64Y141.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_cy(1)
-    SLICE_X64Y141.COUT   Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_cy(3)
-    SLICE_X64Y142.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_cy(3)
-    SLICE_X64Y142.Y      Tciny                 0.728   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_cy(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/Maddsub_add_exp_adj_xor(5)
-    SLICE_X65Y140.F1     net (fanout=3)        0.763   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/add_exp_adj(5)
-    SLICE_X65Y140.X      Tilo                  0.254   nf2_core/user_data_path/op_lut_in_reg_addr(7)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/result(15)12114
-    SLICE_X65Y144.F4     net (fanout=1)        0.487   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/result(15)12114
-    SLICE_X65Y144.X      Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/N147
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/result(15)121141
-    SLICE_X61Y140.G2     net (fanout=6)        1.501   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/N147
-    SLICE_X61Y140.Y      Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/fma_lane_result(3)(8)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/result(10)6
-    SLICE_X58Y140.F3     net (fanout=8)        0.249   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/N83
-    SLICE_X58Y140.X      Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane_result(3)(9)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[3].u_bf16/result(9)21
-    SLICE_X54Y140.G1     net (fanout=1)        0.740   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane_result(3)(9)
-    SLICE_X54Y140.Y      Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/exwb_alu_result(57)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/result(57)1
-    SLICE_X54Y140.F4     net (fanout=1)        0.057   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/simd_result(57)
-    SLICE_X54Y140.X      Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/exwb_alu_result(57)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/result(57)1
-    SLICE_X54Y140.DX     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/ex_result(57)
-    SLICE_X54Y140.CLK    Tdxck                 0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/exwb_alu_result(57)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_exwb/alu_result_out_57
+    RAMB16_X7Y6.DOB13    Tbcko                 1.401   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B
+    SLICE_X89Y55.G2      net (fanout=11)       0.401   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/imem_data(31)
+    SLICE_X89Y55.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_0
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/alu_op(0)111
+    SLICE_X96Y60.G2      net (fanout=5)        0.807   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/N20
+    SLICE_X96Y60.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_mem_write
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/mem_write1
+    SLICE_X93Y63.G3      net (fanout=17)       0.577   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_mem_write
+    SLICE_X93Y63.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rd(3)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/rf_rd_addr2(3)1
+    SLICE_X88Y60.G1      net (fanout=23)       0.989   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_rs2_addr(3)
+    SLICE_X88Y60.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_imm_ext(37)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/rd_data2(0)21
+    SLICE_X89Y63.G1      net (fanout=53)       1.207   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/N4
+    SLICE_X89Y63.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rs2_data(10)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/rd_data2(10)_SW0
+    SLICE_X90Y49.F2      net (fanout=2)        0.998   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/N360
+    SLICE_X90Y49.COUT    Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_4_2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_lut(10)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(10)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(11)
+    SLICE_X90Y50.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(11)
+    SLICE_X90Y50.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_7_5
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(12)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(13)
+    SLICE_X90Y51.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(13)
+    SLICE_X90Y51.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_6_10
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(14)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(15)
+    SLICE_X90Y52.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(15)
+    SLICE_X90Y52.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_11_2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(16)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(17)
+    SLICE_X90Y53.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(17)
+    SLICE_X90Y53.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_33
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(18)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(19)
+    SLICE_X90Y54.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(19)
+    SLICE_X90Y54.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_33
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(20)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(21)
+    SLICE_X90Y55.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(21)
+    SLICE_X90Y55.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_13
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(22)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(23)
+    SLICE_X90Y56.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(23)
+    SLICE_X90Y56.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_13
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(24)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(25)
+    SLICE_X90Y57.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(25)
+    SLICE_X90Y57.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_4
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(26)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(27)
+    SLICE_X90Y58.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(27)
+    SLICE_X90Y58.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_27
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(28)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(29)
+    SLICE_X90Y59.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(29)
+    SLICE_X90Y59.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_0
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(30)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(31)
+    SLICE_X90Y60.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(31)
+    SLICE_X90Y60.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_10
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(32)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(33)
+    SLICE_X90Y61.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(33)
+    SLICE_X90Y61.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_9
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(34)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(35)
+    SLICE_X90Y62.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(35)
+    SLICE_X90Y62.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_8
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(36)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(37)
+    SLICE_X90Y63.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(37)
+    SLICE_X90Y63.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(38)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+    SLICE_X90Y64.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+    SLICE_X90Y64.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/rs2_data_r(35)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(40)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(41)
+    SLICE_X90Y65.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(41)
+    SLICE_X90Y65.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(42)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+    SLICE_X90Y66.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+    SLICE_X90Y66.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_54
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(44)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(45)
+    SLICE_X90Y67.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(45)
+    SLICE_X90Y67.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_11
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(46)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(47)
+    SLICE_X90Y68.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(47)
+    SLICE_X90Y68.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(48)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+    SLICE_X90Y69.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+    SLICE_X90Y69.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_8
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(50)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(51)
+    SLICE_X90Y70.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(51)
+    SLICE_X90Y70.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_56
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(52)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(53)
+    SLICE_X90Y71.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(53)
+    SLICE_X90Y71.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(54)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+    SLICE_X90Y72.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+    SLICE_X90Y72.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(56)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+    SLICE_X90Y73.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+    SLICE_X90Y73.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(58)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+    SLICE_X90Y74.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+    SLICE_X90Y74.COUT    Tbyp                  0.073   nf2_core/mac_groups[3].nf2_mac_grp/rx_queue/rx_pkt_good_sync/ackB_d1
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(60)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(61)
+    SLICE_X90Y75.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(61)
+    SLICE_X90Y75.YB      Tcinyb                0.452   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[2].u_bf16/s1_a(0)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(62)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(63)
+    SLICE_X84Y75.G2      net (fanout=1)        0.687   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(63)
+    SLICE_X84Y75.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/imem_addr(9)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/branch_taken1
+    SLICE_X84Y70.G2      net (fanout=11)       0.449   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_branch_taken
+    SLICE_X84Y70.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/ifid_pc(2)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_or00001
+    SLICE_X86Y71.SR      net (fanout=7)        0.979   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_or0000
+    SLICE_X86Y71.CLK     Tsrck                 0.536   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/ifid_pc(3)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3
     -------------------------------------------------  ---------------------------
-    Total                                     21.401ns (9.621ns logic, 11.780ns route)
-                                                       (45.0% logic, 55.0% route)
+    Total                                     13.904ns (6.810ns logic, 7.094ns route)
+                                                       (49.0% logic, 51.0% route)
 
 --------------------------------------------------------------------------------
-Slack:                  -13.370ns (requirement - (data path - clock path skew + uncertainty))
-  Source:               nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_2 (FF)
-  Destination:          nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4.A (RAM)
+Slack:                  -6.012ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B (RAM)
+  Destination:          nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3 (FF)
   Requirement:          8.000ns
-  Data Path Delay:      21.370ns (Levels of Logic = 24)
-  Clock Path Skew:      0.000ns
+  Data Path Delay:      13.852ns (Levels of Logic = 39)
+  Clock Path Skew:      -0.160ns (1.970 - 2.130)
   Source Clock:         core_clk_int rising at 0.000ns
   Destination Clock:    core_clk_int rising at 8.000ns
   Clock Uncertainty:    0.000ns
 
-  Maximum Data Path: nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_2 to nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4.A
+  Maximum Data Path: nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B to nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3
     Location             Delay type         Delay(ns)  Physical Resource
                                                        Logical Resource(s)
     -------------------------------------------------  -------------------
-    SLICE_X91Y145.XQ     Tcko                  0.370   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_wr_data(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_idex/rs2_data_out_2
-    SLICE_X92Y145.G1     net (fanout=6)        2.358   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_wr_data(2)
-    SLICE_X92Y145.Y      Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_imm_ext(3)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/op_b(2)1
-    SLICE_X97Y145.F1     net (fanout=11)       0.443   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/op_b(2)
-    SLICE_X97Y145.COUT   Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(3)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_lut(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(3)
-    SLICE_X97Y146.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(3)
-    SLICE_X97Y146.COUT   Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_pc(8)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(5)
-    SLICE_X97Y147.CIN    net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(5)
-    SLICE_X97Y147.XB     Tcinxb                0.406   nf2_core/user_data_path/gpu_nf2_wrapper/dmem_holding_reg(4)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_a_gt_b_mag_cmp_ge0000_cy(6)
-    SLICE_X101Y148.F4    net (fanout=1)        0.464   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag_cmp_ge0000
-    SLICE_X101Y148.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag158
-    SLICE_X102Y149.F3    net (fanout=34)       0.353   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/a_gt_b_mag
-    SLICE_X102Y149.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/large_exp(1)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/large_exp(1)1
-    SLICE_X103Y144.G1    net (fanout=2)        0.727   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/large_exp(1)
-    SLICE_X103Y144.COUT  Topcyg                0.521   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/exp_diff(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Msub_exp_diff_cy(1)
-    SLICE_X103Y145.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Msub_exp_diff_cy(1)
-    SLICE_X103Y145.X     Tcinx                 0.626   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/exp_diff(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Msub_exp_diff_xor(2)
-    SLICE_X100Y145.F2    net (fanout=16)       0.374   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/exp_diff(2)
-    SLICE_X100Y145.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/N33
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh9111
-    SLICE_X101Y144.F4    net (fanout=2)        0.222   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/N33
-    SLICE_X101Y144.X     Tif5x                 0.578   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983_G
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983
-    SLICE_X105Y145.F1    net (fanout=1)        0.580   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh983
-    SLICE_X105Y145.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh9139_2
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh9139_2
-    SLICE_X104Y148.F2    net (fanout=1)        0.305   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Sh9139_2
-    SLICE_X104Y148.COUT  Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_raw(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(1)
-    SLICE_X104Y149.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(1)
-    SLICE_X104Y149.Y     Tciny                 0.728   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_raw(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_raw_xor(3)
-    SLICE_X105Y150.G2    net (fanout=11)       0.370   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_raw(3)
-    SLICE_X105Y150.Y     Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)12
-    SLICE_X105Y150.F3    net (fanout=1)        0.037   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)12
-    SLICE_X105Y150.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-    SLICE_X106Y151.F2    net (fanout=1)        0.524   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)34
-    SLICE_X106Y151.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)68
-    SLICE_X106Y152.F4    net (fanout=1)        0.221   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj_mux0000(9)
-    SLICE_X106Y152.COUT  Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(1)
-    SLICE_X106Y153.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(1)
-    SLICE_X106Y153.Y     Tciny                 0.728   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Maddsub_add_exp_adj_xor(3)
-    SLICE_X107Y154.F1    net (fanout=3)        0.345   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_exp_adj(3)
-    SLICE_X107Y154.COUT  Topcyf                0.671   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(1)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_lut(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(0)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(1)
-    SLICE_X107Y155.CIN   net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(1)
-    SLICE_X107Y155.YB    Tcinyb                0.452   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_result_cmp_ge0000
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(2)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/Mcompar_add_result_cmp_ge0000_cy(3)
-    SLICE_X106Y157.F1    net (fanout=3)        0.376   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/add_result_cmp_ge0000
-    SLICE_X106Y157.X     Tilo                  0.254   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1162
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1162
-    SLICE_X108Y158.G1    net (fanout=1)        0.540   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1162
-    SLICE_X108Y158.Y     Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane_result(0)(9)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(14)1192
-    SLICE_X109Y158.G1    net (fanout=8)        0.359   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/N15
-    SLICE_X109Y158.Y     Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/N101
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[0].u_bf16/result(8)21
-    SLICE_X98Y154.G2     net (fanout=1)        0.784   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane_result(0)(8)
-    SLICE_X98Y154.Y      Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/exwb_alu_result(8)
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/result(8)1
-    RAMB16_X8Y20.ADDRA12 net (fanout=5)        1.399   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/dmem_addr(8)
-    RAMB16_X8Y20.CLKA    Tback                 0.270   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4
-                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_dmem/Mram_mem4.A
+    RAMB16_X7Y6.DOB10    Tbcko                 1.401   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_imem/Mram_mem2.B
+    SLICE_X89Y55.G1      net (fanout=13)       0.443   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/imem_data(28)
+    SLICE_X89Y55.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_0
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/alu_op(0)111
+    SLICE_X96Y60.G2      net (fanout=5)        0.807   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/N20
+    SLICE_X96Y60.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_mem_write
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_decoder/mem_write1
+    SLICE_X93Y63.G3      net (fanout=17)       0.577   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_mem_write
+    SLICE_X93Y63.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rd(3)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/rf_rd_addr2(3)1
+    SLICE_X88Y60.G1      net (fanout=23)       0.989   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_rs2_addr(3)
+    SLICE_X88Y60.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_imm_ext(37)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/rd_data2(0)21
+    SLICE_X89Y62.G4      net (fanout=53)       1.115   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/N4
+    SLICE_X89Y62.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_rs2_data(1)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/rd_data2(1)_SW0
+    SLICE_X90Y44.G2      net (fanout=2)        0.733   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/N378
+    SLICE_X90Y44.COUT    Topcyg                0.569   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_6
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_lut(1)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(1)
+    SLICE_X90Y45.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(1)
+    SLICE_X90Y45.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_5_11
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(2)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(3)
+    SLICE_X90Y46.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(3)
+    SLICE_X90Y46.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_2_12
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(4)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(5)
+    SLICE_X90Y47.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(5)
+    SLICE_X90Y47.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_10_4
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(6)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(7)
+    SLICE_X90Y48.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(7)
+    SLICE_X90Y48.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_5
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(8)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(9)
+    SLICE_X90Y49.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(9)
+    SLICE_X90Y49.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_4_2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(10)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(11)
+    SLICE_X90Y50.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(11)
+    SLICE_X90Y50.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_7_5
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(12)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(13)
+    SLICE_X90Y51.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(13)
+    SLICE_X90Y51.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_6_10
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(14)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(15)
+    SLICE_X90Y52.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(15)
+    SLICE_X90Y52.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_11_2
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(16)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(17)
+    SLICE_X90Y53.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(17)
+    SLICE_X90Y53.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_33
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(18)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(19)
+    SLICE_X90Y54.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(19)
+    SLICE_X90Y54.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_33
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(20)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(21)
+    SLICE_X90Y55.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(21)
+    SLICE_X90Y55.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_13
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(22)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(23)
+    SLICE_X90Y56.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(23)
+    SLICE_X90Y56.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_13
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(24)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(25)
+    SLICE_X90Y57.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(25)
+    SLICE_X90Y57.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_4
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(26)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(27)
+    SLICE_X90Y58.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(27)
+    SLICE_X90Y58.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_27
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(28)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(29)
+    SLICE_X90Y59.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(29)
+    SLICE_X90Y59.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_0
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(30)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(31)
+    SLICE_X90Y60.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(31)
+    SLICE_X90Y60.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_8_10
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(32)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(33)
+    SLICE_X90Y61.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(33)
+    SLICE_X90Y61.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_9
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(34)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(35)
+    SLICE_X90Y62.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(35)
+    SLICE_X90Y62.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_3_8
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(36)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(37)
+    SLICE_X90Y63.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(37)
+    SLICE_X90Y63.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(38)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+    SLICE_X90Y64.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(39)
+    SLICE_X90Y64.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/rs2_data_r(35)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(40)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(41)
+    SLICE_X90Y65.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(41)
+    SLICE_X90Y65.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(42)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+    SLICE_X90Y66.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(43)
+    SLICE_X90Y66.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_54
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(44)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(45)
+    SLICE_X90Y67.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(45)
+    SLICE_X90Y67.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_9_11
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(46)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(47)
+    SLICE_X90Y68.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(47)
+    SLICE_X90Y68.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(48)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+    SLICE_X90Y69.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(49)
+    SLICE_X90Y69.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/u_regfile/regs_12_8
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(50)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(51)
+    SLICE_X90Y70.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(51)
+    SLICE_X90Y70.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/idex_use_imm_REPLICA_56
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(52)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(53)
+    SLICE_X90Y71.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(53)
+    SLICE_X90Y71.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(54)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+    SLICE_X90Y72.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(55)
+    SLICE_X90Y72.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(56)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+    SLICE_X90Y73.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(57)
+    SLICE_X90Y73.COUT    Tbyp                  0.073   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(58)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+    SLICE_X90Y74.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(59)
+    SLICE_X90Y74.COUT    Tbyp                  0.073   nf2_core/mac_groups[3].nf2_mac_grp/rx_queue/rx_pkt_good_sync/ackB_d1
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(60)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(61)
+    SLICE_X90Y75.CIN     net (fanout=1)        0.000   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(61)
+    SLICE_X90Y75.YB      Tcinyb                0.452   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_execute/u_simd_alu/bf16_lane[2].u_bf16/s1_a(0)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(62)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(63)
+    SLICE_X84Y75.G2      net (fanout=1)        0.687   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/Mcompar_signed_lt_cy(63)
+    SLICE_X84Y75.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/imem_addr(9)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_decode/branch_taken1
+    SLICE_X84Y70.G2      net (fanout=11)       0.449   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/dec_branch_taken
+    SLICE_X84Y70.Y       Tilo                  0.275   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/ifid_pc(2)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_or00001
+    SLICE_X86Y71.SR      net (fanout=7)        0.979   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_or0000
+    SLICE_X86Y71.CLK     Tsrck                 0.536   nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/ifid_pc(3)
+                                                       nf2_core/user_data_path/gpu_nf2_wrapper/u_gpu/u_core/u_fetch/pc_out_3
     -------------------------------------------------  ---------------------------
-    Total                                     21.370ns (10.589ns logic, 10.781ns route)
-                                                       (49.6% logic, 50.4% route)
+    Total                                     13.852ns (7.073ns logic, 6.779ns route)
+                                                       (51.1% logic, 48.9% route)
 
 --------------------------------------------------------------------------------
 
@@ -1446,8 +1623,8 @@ Clock to Setup on destination clock core_clk
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-core_clk       |   21.428|         |         |         |
-cpci_clk       |   21.428|         |         |         |
+core_clk       |   14.106|         |         |         |
+cpci_clk       |   14.106|         |         |         |
 ---------------+---------+---------+---------+---------+
 
 Clock to Setup on destination clock cpci_clk
@@ -1455,8 +1632,8 @@ Clock to Setup on destination clock cpci_clk
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-core_clk       |   21.428|         |         |         |
-cpci_clk       |   21.428|         |         |         |
+core_clk       |   14.106|         |         |         |
+cpci_clk       |   14.106|         |         |         |
 ---------------+---------+---------+---------+---------+
 
 Clock to Setup on destination clock gtx_clk
@@ -1464,7 +1641,7 @@ Clock to Setup on destination clock gtx_clk
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-gtx_clk        |    8.594|         |    2.080|    1.732|
+gtx_clk        |    8.690|         |    1.825|    1.751|
 ---------------+---------+---------+---------+---------+
 
 Clock to Setup on destination clock rgmii_0_rxc
@@ -1472,7 +1649,7 @@ Clock to Setup on destination clock rgmii_0_rxc
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-rgmii_0_rxc    |    8.093|    1.921|         |    1.849|
+rgmii_0_rxc    |    7.935|    2.077|         |    1.607|
 ---------------+---------+---------+---------+---------+
 
 Clock to Setup on destination clock rgmii_1_rxc
@@ -1480,7 +1657,7 @@ Clock to Setup on destination clock rgmii_1_rxc
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-rgmii_1_rxc    |    7.914|    0.928|         |    1.130|
+rgmii_1_rxc    |    8.175|    1.326|         |    1.446|
 ---------------+---------+---------+---------+---------+
 
 Clock to Setup on destination clock rgmii_2_rxc
@@ -1488,7 +1665,7 @@ Clock to Setup on destination clock rgmii_2_rxc
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-rgmii_2_rxc    |    9.084|    2.293|         |    3.015|
+rgmii_2_rxc    |    7.937|    2.107|         |    1.853|
 ---------------+---------+---------+---------+---------+
 
 Clock to Setup on destination clock rgmii_3_rxc
@@ -1496,7 +1673,7 @@ Clock to Setup on destination clock rgmii_3_rxc
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-rgmii_3_rxc    |    8.232|    2.833|         |    1.991|
+rgmii_3_rxc    |    8.328|    2.480|         |    2.418|
 ---------------+---------+---------+---------+---------+
 
 TIMEGRP "CPCI_DATA" OFFSET = OUT 10 ns AFTER COMP "cpci_clk";
@@ -1749,26 +1926,26 @@ sram2_data(35)                                 |        2.075|        0.044|
 Timing summary:
 ---------------
 
-Timing errors: 2286  Score: 3837499
+Timing errors: 1706  Score: 2384006
 
-Constraints cover 5972944248 paths, 4 nets, and 121217 connections
+Constraints cover 5330559 paths, 4 nets, and 125232 connections
 
 Design statistics:
-   Minimum period:  21.428ns   (Maximum frequency:  46.668MHz)
-   Maximum path delay from/to any node:   2.833ns
+   Minimum period:  14.106ns   (Maximum frequency:  70.892MHz)
+   Maximum path delay from/to any node:   2.480ns
    Maximum net delay:   0.603ns
    Minimum input required time before clock:   2.865ns
    Minimum output required time after clock:   4.689ns
 
 
-Analysis completed Wed Mar  4 08:00:15 2026 
+Analysis completed Thu Mar  5 12:11:20 2026 
 --------------------------------------------------------------------------------
 
 Trace Settings:
 -------------------------
 Trace Settings 
 
-Peak Memory Usage: 1055 MB
+Peak Memory Usage: 1075 MB
 
 
 

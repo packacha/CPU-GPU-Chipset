@@ -34,7 +34,6 @@ module decode_stage (
     output                      mem_read_out,
     output                      mem_write_out,
     output                      is_fma_out,
-    output [1:0]                branch_type_out,
     output                      use_imm_out,
     output [2:0]                dtype_out,
     output                      is_halt_out,
@@ -49,7 +48,11 @@ module decode_stage (
     output [`DATA_WIDTH-1:0]    rs3_data_out,
 
     output [`DATA_WIDTH-1:0]    imm_ext_out,
-    output [`PC_WIDTH-1:0]      pc_out
+    output [`PC_WIDTH-1:0]      pc_out,
+
+    // Branch resolution (resolved in decode, 1-cycle penalty)
+    output                      branch_taken,
+    output [`PC_WIDTH-1:0]      branch_target
 );
 
     //------------------------------------------------------------------------
@@ -124,7 +127,6 @@ module decode_stage (
     assign mem_read_out    = dec_mem_read;
     assign mem_write_out   = dec_mem_write;
     assign is_fma_out      = dec_is_fma;
-    assign branch_type_out = dec_branch_type;
     assign use_imm_out     = dec_use_imm;
     assign dtype_out       = dec_dtype;
     assign is_halt_out     = dec_is_halt;
@@ -136,5 +138,18 @@ module decode_stage (
 
     assign imm_ext_out     = dec_imm_ext;
     assign pc_out          = pc_in;
+
+    //------------------------------------------------------------------------
+    // Branch resolution (combinational, in decode stage)
+    // Gate with !stall: if branch source registers have a RAW hazard,
+    // we must wait for correct data before resolving.
+    //------------------------------------------------------------------------
+    wire signed_lt = ($signed(rs1_data_out) < $signed(rs2_data_out));
+
+    wire branch_taken_raw = (dec_branch_type == `BR_BLT &&  signed_lt) ||
+                            (dec_branch_type == `BR_BGE && !signed_lt);
+
+    assign branch_taken  = branch_taken_raw && !stall;
+    assign branch_target = pc_in + dec_imm_ext[`PC_WIDTH-1:0];
 
 endmodule

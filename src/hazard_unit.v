@@ -1,9 +1,7 @@
-// hazard_unit.v 
-// Stall-only hazard detection (no forwarding)
-// Stall conditions:
-// 1. EX dest matches DECODE rs1 or rs2 (1-cycle-ago write not yet in WB)
-// 2. WB dest matches DE rs1 or rs2 (write happening this cycle, but register file read gets stale data)
-// Branch taken -> flush IF/ID and ID/EX.
+// hazard_unit.v
+// Stall-only hazard detection (no forwarding) for 6-stage pipeline
+// Checks 4 stages for RAW hazards: EX1, EX2, EX3, WB
+// Branch resolved in decode -> flush IF/ID only (1-cycle penalty).
 
 `timescale 1ns / 1ps
 `include "gpu_params.vh"
@@ -15,44 +13,52 @@ module hazard_unit (
     input  [`REG_ADDR_W-1:0]    de_rs3,
     input                       de_is_fma,
 
-    // Execute-stage destination
-    input  [`REG_ADDR_W-1:0]    ex_rd,
-    input           ex_reg_write,
-    input           ex_mem_read,     // reserved for load-use
+    // EX1 stage destination (from ID/EX register)
+    input  [`REG_ADDR_W-1:0]    ex1_rd,
+    input                       ex1_reg_write,
 
-    // Writeback-stage destination
+    // EX2 stage destination (from EX1/EX2 register)
+    input  [`REG_ADDR_W-1:0]    ex2_rd,
+    input                       ex2_reg_write,
+
+    // EX3 stage destination (from EX2/EX3 register)
+    input  [`REG_ADDR_W-1:0]    ex3_rd,
+    input                       ex3_reg_write,
+
+    // WB stage destination (from EX3/WB register)
     input  [`REG_ADDR_W-1:0]    wb_rd,
     input                       wb_reg_write,
 
-
-    input     branch_taken,  // Branch
-
-    input     ex_busy,  // FMA busy — execute stage needs extra cycle
+    // Branch
+    input                       branch_taken,
 
     // Outputs
-    output        stall,
-    output        flush
+    output                      stall,
+    output                      flush
 );
 
+    // Data hazard detection — check all 4 downstream stages
+    wire ex1_hazard = ex1_reg_write && (ex1_rd != `REG_ZERO) &&
+                      ((ex1_rd == de_rs1) || (ex1_rd == de_rs2) ||
+                       (de_is_fma && (ex1_rd == de_rs3)));
 
-    // Data hazard detection
-    //-----------------------------------------
-    wire ex_hazard = ex_reg_write && (ex_rd != `REG_ZERO) &&
-                     ((ex_rd == de_rs1) || (ex_rd == de_rs2) ||
-                      (de_is_fma && (ex_rd == de_rs3)));
+    wire ex2_hazard = ex2_reg_write && (ex2_rd != `REG_ZERO) &&
+                      ((ex2_rd == de_rs1) || (ex2_rd == de_rs2) ||
+                       (de_is_fma && (ex2_rd == de_rs3)));
+
+    wire ex3_hazard = ex3_reg_write && (ex3_rd != `REG_ZERO) &&
+                      ((ex3_rd == de_rs1) || (ex3_rd == de_rs2) ||
+                       (de_is_fma && (ex3_rd == de_rs3)));
 
     wire wb_hazard = wb_reg_write && (wb_rd != `REG_ZERO) &&
                      ((wb_rd == de_rs1) || (wb_rd == de_rs2) ||
                       (de_is_fma && (wb_rd == de_rs3)));
 
+    // Stall: data hazard (branch_taken already gated with !stall in decode)
+    assign stall = (ex1_hazard || ex2_hazard || ex3_hazard || wb_hazard);
 
-    // Stall: data hazard, suppressed when branch flushes everything
-    //-------------------------------------------------
-    assign stall = ((ex_hazard || wb_hazard || ex_busy) && !branch_taken);
-
-
-    // Branch taken -> flush instructions in IF/ID and ID/EX
-    //----------------------------------------------
+    // Branch taken -> flush IF/ID only (1-cycle penalty)
+    // branch_taken from decode is already suppressed during stall
     assign flush = branch_taken;
 
 endmodule

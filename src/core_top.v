@@ -1,6 +1,7 @@
-// core_top.v 
+// core_top.v
 // Pipelined processor core
-// 4-stage pipeline: FETCH -> DECODE -> EXECUTE -> WRITEBACK
+// 6-stage pipeline: FETCH -> DECODE -> EX1 -> EX2 -> EX3 -> WRITEBACK
+// Branch resolved in decode (1-cycle penalty)
 
 `timescale 1ns / 1ps
 `include "gpu_params.vh"
@@ -55,7 +56,6 @@ module core_top (
     wire        dec_mem_read;
     wire        dec_mem_write;
     wire        dec_is_fma;
-    wire [1:0]  dec_branch_type;
     wire        dec_use_imm;
     wire [2:0]  dec_dtype;
     wire        dec_is_halt;
@@ -69,8 +69,10 @@ module core_top (
     wire [`DATA_WIDTH-1:0]  dec_rs3_data;
     wire [`DATA_WIDTH-1:0]  dec_imm_ext;
     wire [`PC_WIDTH-1:0]    dec_pc;
+    wire                    dec_branch_taken;
+    wire [`PC_WIDTH-1:0]    dec_branch_target;
 
- 
+
     // ID/EX pipeline register outputs
     //=====================
     wire [3:0]  idex_alu_op;
@@ -78,7 +80,6 @@ module core_top (
     wire        idex_mem_read;
     wire        idex_mem_write;
     wire        idex_is_fma;
-    wire [1:0]  idex_branch_type;
     wire        idex_use_imm;
     wire [2:0]  idex_dtype;
     wire        idex_is_halt;
@@ -90,18 +91,30 @@ module core_top (
     wire [`DATA_WIDTH-1:0]  idex_rs2_data;
     wire [`DATA_WIDTH-1:0]  idex_rs3_data;
     wire [`DATA_WIDTH-1:0]  idex_imm_ext;
-    wire [`PC_WIDTH-1:0]    idex_pc;
 
-   
+
     // Execute stage outputs
     //==========================
     wire [`DATA_WIDTH-1:0]  ex_result;
-    wire                    ex_branch_taken;
-    wire [`PC_WIDTH-1:0]    ex_branch_target;
-    wire                    ex_busy;
 
- 
-    // EX/WB pipeline register outputs
+
+    // EX1/EX2 pipeline register outputs
+    //===========================
+    wire        ex1ex2_reg_write;
+    wire        ex1ex2_mem_read;
+    wire [`REG_ADDR_W-1:0]  ex1ex2_rd;
+    wire                    ex1ex2_is_halt;
+
+
+    // EX2/EX3 pipeline register outputs
+    //===========================
+    wire        ex2ex3_reg_write;
+    wire        ex2ex3_mem_read;
+    wire [`REG_ADDR_W-1:0]  ex2ex3_rd;
+    wire                    ex2ex3_is_halt;
+
+
+    // EX3/WB pipeline register outputs
     //========================
     wire        exwb_reg_write;
     wire        exwb_mem_read;
@@ -109,22 +122,22 @@ module core_top (
     wire [`DATA_WIDTH-1:0]  exwb_alu_result;
     wire                    exwb_is_halt;
 
-    
+
     // Writeback stage outputs
     //==========================
     wire                    wb_reg_write;
     wire [`REG_ADDR_W-1:0]  wb_rd;
     wire [`DATA_WIDTH-1:0]  wb_data;
 
-   
+
     // Program counter
     //======================
     program_counter u_pc (
         .clk           (clk),
         .rst           (rst),
         .stall         (stall),
-        .branch_en     (ex_branch_taken),
-        .branch_target (ex_branch_target),
+        .branch_en     (dec_branch_taken),
+        .branch_target (dec_branch_target),
         .pc_out        (imem_addr)
     );
 
@@ -143,7 +156,7 @@ module core_top (
         .valid_out (ifid_valid)
     );
 
-  
+
     // Decode stage (includes decoder + register file + ID/EX register)
     //================
     decode_stage u_decode (
@@ -169,7 +182,6 @@ module core_top (
         .mem_read_out    (dec_mem_read),
         .mem_write_out   (dec_mem_write),
         .is_fma_out      (dec_is_fma),
-        .branch_type_out (dec_branch_type),
         .use_imm_out     (dec_use_imm),
         .dtype_out       (dec_dtype),
         .is_halt_out     (dec_is_halt),
@@ -181,24 +193,26 @@ module core_top (
         .rs2_data_out    (dec_rs2_data),
         .rs3_data_out    (dec_rs3_data),
         .imm_ext_out     (dec_imm_ext),
-        .pc_out          (dec_pc)
+        .pc_out          (dec_pc),
+        // Branch resolution (in decode, 1-cycle penalty)
+        .branch_taken    (dec_branch_taken),
+        .branch_target   (dec_branch_target)
     );
 
-  
-    // ID/EX Pipeline Registers
+
+    // ID/EX Pipeline Register
     //=========================
     pipeline_reg_idex u_idex (
         .clk             (clk),
         .rst             (rst),
         .stall           (stall),
-        .flush           (flush | (stall & ~ex_busy)),
+        .flush           (stall),
         // Inputs from decode
         .alu_op_in       (dec_alu_op),
         .reg_write_in    (dec_reg_write),
         .mem_read_in     (dec_mem_read),
         .mem_write_in    (dec_mem_write),
         .is_fma_in       (dec_is_fma),
-        .branch_type_in  (dec_branch_type),
         .use_imm_in      (dec_use_imm),
         .dtype_in        (dec_dtype),
         .is_halt_in      (dec_is_halt),
@@ -209,14 +223,12 @@ module core_top (
         .rs2_data_in     (dec_rs2_data),
         .rs3_data_in     (dec_rs3_data),
         .imm_ext_in      (dec_imm_ext),
-        .pc_in           (dec_pc),
         // Outputs to execute
         .alu_op_out      (idex_alu_op),
         .reg_write_out   (idex_reg_write),
         .mem_read_out    (idex_mem_read),
         .mem_write_out   (idex_mem_write),
         .is_fma_out      (idex_is_fma),
-        .branch_type_out (idex_branch_type),
         .use_imm_out     (idex_use_imm),
         .dtype_out       (idex_dtype),
         .is_halt_out     (idex_is_halt),
@@ -226,19 +238,17 @@ module core_top (
         .rs1_data_out    (idex_rs1_data),
         .rs2_data_out    (idex_rs2_data),
         .rs3_data_out    (idex_rs3_data),
-        .imm_ext_out     (idex_imm_ext),
-        .pc_out          (idex_pc)
+        .imm_ext_out     (idex_imm_ext)
     );
 
     //
-    // Execute Stage
+    // Execute Stage (EX1 inputs from ID/EX, EX3 outputs to EX/WB)
     //========================
     execute_stage u_execute (
         .clk           (clk),
         .rst           (rst),
         .alu_op        (idex_alu_op),
         .is_fma        (idex_is_fma),
-        .branch_type   (idex_branch_type),
         .use_imm       (idex_use_imm),
         .dtype         (idex_dtype),
         .mem_write     (idex_mem_write),
@@ -246,32 +256,64 @@ module core_top (
         .rs2_data      (idex_rs2_data),
         .rs3_data      (idex_rs3_data),
         .imm_ext       (idex_imm_ext),
-        .pc_in         (idex_pc),
         // Outputs
         .result        (ex_result),
-        .branch_taken  (ex_branch_taken),
-        .branch_target (ex_branch_target),
-        // DMEM interface
+        // DMEM interface (active in EX3)
         .dmem_addr     (dmem_addr),
         .dmem_wr_data  (dmem_wr_data),
-        .dmem_wr_en    (dmem_wr_en),
-        // FMA busy
-        .ex_busy       (ex_busy)
+        .dmem_wr_en    (dmem_wr_en)
     );
 
     //
-    // EX/WB Pipeline Register
+    // EX1/EX2 Pipeline Register (control signals only — ALU data pipelined internally)
+    //===========================
+    pipeline_reg_ex u_ex1ex2 (
+        .clk            (clk),
+        .rst            (rst),
+        .flush          (1'b0),
+        // Inputs from ID/EX (latched at end of EX1)
+        .reg_write_in   (idex_reg_write),
+        .mem_read_in    (idex_mem_read),
+        .rd_in          (idex_rd),
+        .is_halt_in     (idex_is_halt),
+        // Outputs to EX2
+        .reg_write_out  (ex1ex2_reg_write),
+        .mem_read_out   (ex1ex2_mem_read),
+        .rd_out         (ex1ex2_rd),
+        .is_halt_out    (ex1ex2_is_halt)
+    );
+
+    //
+    // EX2/EX3 Pipeline Register (reuses pipeline_reg_ex module)
+    //===========================
+    pipeline_reg_ex u_ex2ex3 (
+        .clk            (clk),
+        .rst            (rst),
+        .flush          (1'b0),
+        // Inputs from EX1/EX2 register
+        .reg_write_in   (ex1ex2_reg_write),
+        .mem_read_in    (ex1ex2_mem_read),
+        .rd_in          (ex1ex2_rd),
+        .is_halt_in     (ex1ex2_is_halt),
+        // Outputs to EX3
+        .reg_write_out  (ex2ex3_reg_write),
+        .mem_read_out   (ex2ex3_mem_read),
+        .rd_out         (ex2ex3_rd),
+        .is_halt_out    (ex2ex3_is_halt)
+    );
+
+    //
+    // EX3/WB Pipeline Register
     //===========================
     pipeline_reg_exwb u_exwb (
         .clk            (clk),
         .rst            (rst),
-        .stall          (ex_busy),
-        // Inputs from execute
-        .reg_write_in   (idex_reg_write),
-        .mem_read_in    (idex_mem_read),
-        .rd_in          (idex_rd),
+        // Inputs from EX3 (control from EX2/EX3 reg, data from execute_stage)
+        .reg_write_in   (ex2ex3_reg_write),
+        .mem_read_in    (ex2ex3_mem_read),
+        .rd_in          (ex2ex3_rd),
         .alu_result_in  (ex_result),
-        .is_halt_in     (idex_is_halt),
+        .is_halt_in     (ex2ex3_is_halt),
         // Outputs to writeback
         .reg_write_out  (exwb_reg_write),
         .mem_read_out   (exwb_mem_read),
@@ -304,17 +346,20 @@ module core_top (
         .de_rs2        (dec_rs2_addr),
         .de_rs3        (dec_rs3_addr),
         .de_is_fma     (dec_is_fma),
-        // Execute-stage destination
-        .ex_rd         (idex_rd),
-        .ex_reg_write  (idex_reg_write),
-        .ex_mem_read   (idex_mem_read),
-        // Writeback-stage destination
+        // EX1 stage destination (from ID/EX)
+        .ex1_rd        (idex_rd),
+        .ex1_reg_write (idex_reg_write),
+        // EX2 stage destination (from EX1/EX2)
+        .ex2_rd        (ex1ex2_rd),
+        .ex2_reg_write (ex1ex2_reg_write),
+        // EX3 stage destination (from EX2/EX3)
+        .ex3_rd        (ex2ex3_rd),
+        .ex3_reg_write (ex2ex3_reg_write),
+        // WB stage destination (from EX3/WB)
         .wb_rd         (exwb_rd),
         .wb_reg_write  (exwb_reg_write),
-        // Branch
-        .branch_taken  (ex_branch_taken),
-        // FMA busy
-        .ex_busy       (ex_busy),
+        // Branch (resolved in decode)
+        .branch_taken  (dec_branch_taken),
         // Outputs
         .stall         (stall),
         .flush         (flush)

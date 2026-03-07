@@ -1,7 +1,7 @@
 Release 10.1.03 par K.39 (lin64)
 Copyright (c) 1995-2008 Xilinx, Inc.  All rights reserved.
 
-fedora::  Wed Mar 04 07:58:06 2026
+fedora::  Thu Mar 05 12:09:16 2026
 
 par -intstyle ise -xe n -ol high -w nf2_top.ncd nf2_top_par.ncd 
 
@@ -30,7 +30,7 @@ Device Utilization Summary:
 
    Number of MULT18X18s                     12 out of 232     5%
    Number of RAMB16s                        95 out of 232    40%
-   Number of SLICEs                      15567 out of 23616  65%
+   Number of SLICEs                      15463 out of 23616  65%
 
 
 Overall effort level (-ol):   High 
@@ -41,34 +41,34 @@ Finished initial Timing Analysis.  REAL time: 19 secs
 
 Starting Router
 
-Phase 1: 130814 unrouted;       REAL time: 24 secs 
+Phase 1: 134089 unrouted;       REAL time: 24 secs 
 
-Phase 2: 110474 unrouted;       REAL time: 29 secs 
+Phase 2: 113448 unrouted;       REAL time: 29 secs 
 
-Phase 3: 31407 unrouted;       REAL time: 37 secs 
+Phase 3: 34619 unrouted;       REAL time: 37 secs 
 
-Phase 4: 31407 unrouted; (3213108)      REAL time: 38 secs 
+Phase 4: 34619 unrouted; (2443004)      REAL time: 37 secs 
 
-Phase 5: 40375 unrouted; (1958602)      REAL time: 54 secs 
+Phase 5: 40905 unrouted; (869372)      REAL time: 53 secs 
 
-Phase 6: 40980 unrouted; (1770739)      REAL time: 58 secs 
+Phase 6: 41913 unrouted; (883812)      REAL time: 58 secs 
 
-WARNING:Route:441 - The router has detected a very high timing score (1770739) for this design. It is extremely unlikely
+WARNING:Route:441 - The router has detected a very high timing score (883812) for this design. It is extremely unlikely
    the router will be able to meet your timing requirements. To prevent excessive run time the router will change
    strategy. The router will now work to completely route this design but not to improve timing. This behavior will
    allow you to use the Static Timing Report and FPGA Editor to isolate the paths with timing problems. The cause of
    this behavior is either overly difficult constraints, or issues with the implementation or synthesis of logic in the
    critical timing path. If you would prefer the router continue trying to meet timing and you are willing to accept a
    long run time set the option "-xe c" to override the present behavior.
-Phase 7: 0 unrouted; (1770739)      REAL time: 1 mins 7 secs 
+Phase 7: 0 unrouted; (883812)      REAL time: 1 mins 8 secs 
 
-Phase 8: 0 unrouted; (4133090)      REAL time: 1 mins 12 secs 
+Phase 8: 0 unrouted; (2583924)      REAL time: 1 mins 13 secs 
 
-Phase 9: 0 unrouted; (3837499)      REAL time: 1 mins 28 secs 
+Phase 9: 0 unrouted; (2384006)      REAL time: 1 mins 28 secs 
 
 
-Total REAL time to Router completion: 1 mins 31 secs 
-Total CPU time to Router completion: 1 mins 22 secs 
+Total REAL time to Router completion: 1 mins 32 secs 
+Total CPU time to Router completion: 1 mins 24 secs 
 
 Partition Implementation Status
 -------------------------------
@@ -86,19 +86,19 @@ Generating Clock Report
 +---------------------+--------------+------+------+------------+-------------+
 |        Clock Net    |   Resource   |Locked|Fanout|Net Skew(ns)|Max Delay(ns)|
 +---------------------+--------------+------+------+------------+-------------+
-|    tx_rgmii_clk_int |     BUFGMUX2S|Yes   |  600 |  0.495     |  1.537      |
+|  rx_rgmii_1_clk_int |     BUFGMUX6S|Yes   |  215 |  0.239     |  1.532      |
 +---------------------+--------------+------+------+------------+-------------+
-|        core_clk_int |     BUFGMUX1P|Yes   | 9901 |  0.521     |  1.550      |
+|        core_clk_int |     BUFGMUX1P|Yes   |10383 |  0.521     |  1.550      |
 +---------------------+--------------+------+------+------------+-------------+
-|        cpci_clk_int |     BUFGMUX0S|Yes   |  376 |  0.502     |  1.551      |
+|        cpci_clk_int |     BUFGMUX0S|Yes   |  377 |  0.497     |  1.551      |
 +---------------------+--------------+------+------+------------+-------------+
-|  rx_rgmii_0_clk_int |     BUFGMUX4S|Yes   |  224 |  0.478     |  1.508      |
+|    tx_rgmii_clk_int |     BUFGMUX2S|Yes   |  607 |  0.360     |  1.547      |
 +---------------------+--------------+------+------+------------+-------------+
-|  rx_rgmii_1_clk_int |     BUFGMUX6S|Yes   |  218 |  0.236     |  1.529      |
+|  rx_rgmii_2_clk_int |     BUFGMUX5S|Yes   |  215 |  0.314     |  1.538      |
 +---------------------+--------------+------+------+------------+-------------+
-|  rx_rgmii_2_clk_int |     BUFGMUX5S|Yes   |  226 |  0.377     |  1.551      |
+|  rx_rgmii_0_clk_int |     BUFGMUX4S|Yes   |  217 |  0.446     |  1.508      |
 +---------------------+--------------+------+------+------------+-------------+
-|  rx_rgmii_3_clk_int |     BUFGMUX7S|Yes   |  217 |  0.425     |  1.474      |
+|  rx_rgmii_3_clk_int |     BUFGMUX7S|Yes   |  209 |  0.298     |  1.541      |
 +---------------------+--------------+------+------+------------+-------------+
 |  tx_rgmii_clk90_int |     BUFGMUX3P|Yes   |    8 |  0.136     |  1.517      |
 +---------------------+--------------+------+------+------------+-------------+
@@ -108,7 +108,7 @@ only delays for the net. Note this is different from Clock Skew which
 is reported in TRCE timing report. Clock Skew is the difference between
 the minimum and maximum path delays which includes logic delays.
 
-Timing Score: 3837499
+Timing Score: 2384006
 
 WARNING:Par:62 - Your design did not meet timing.  The following are some suggestions to assist you to meet timing in
    your design.
@@ -130,16 +130,16 @@ Asterisk (*) preceding a constraint indicates it was not met.
   Constraint                                |  Check  | Worst Case |  Best Case | Timing |   Timing   
                                             |         |    Slack   | Achievable | Errors |    Score   
 ------------------------------------------------------------------------------------------------------
-* TS_core_clk_int = PERIOD TIMEGRP "core_cl | SETUP   |   -13.428ns|    21.428ns|    2222|     3816266
-  k_int" 8 ns HIGH 50%                      | HOLD    |     0.224ns|            |       0|           0
+* TS_core_clk_int = PERIOD TIMEGRP "core_cl | SETUP   |    -6.106ns|    14.106ns|    1664|     2371548
+  k_int" 8 ns HIGH 50%                      | HOLD    |     0.221ns|            |       0|           0
 ------------------------------------------------------------------------------------------------------
-* TS_rx_clk = PERIOD TIMEGRP "rx_clock" 8 n | SETUP   |    -1.084ns|     9.084ns|      41|       16077
-  s HIGH 50%                                | HOLD    |     0.271ns|            |       0|           0
+* TS_tx_clk_gmii = PERIOD TIMEGRP "tx_clock | SETUP   |    -0.690ns|     8.690ns|      33|       11392
+  _gmii" 8 ns HIGH 50%                      | HOLD    |     0.476ns|            |       0|           0
 ------------------------------------------------------------------------------------------------------
-* TS_tx_clk_gmii = PERIOD TIMEGRP "tx_clock | SETUP   |    -0.594ns|     8.594ns|      23|        5156
-  _gmii" 8 ns HIGH 50%                      | HOLD    |     0.466ns|            |       0|           0
+* TS_rx_clk = PERIOD TIMEGRP "rx_clock" 8 n | SETUP   |    -0.328ns|     8.328ns|       9|        1066
+  s HIGH 50%                                | HOLD    |     0.227ns|            |       0|           0
 ------------------------------------------------------------------------------------------------------
-  TS_rgmii_falling_to_rising = MAXDELAY FRO | SETUP   |     0.367ns|     2.833ns|       0|           0
+  TS_rgmii_falling_to_rising = MAXDELAY FRO | SETUP   |     0.720ns|     2.480ns|       0|           0
   M TIMEGRP "rgmii_falling" TO TIMEGRP      |         |            |            |        |            
       "rgmii_rising" 3.2 ns                 |         |            |            |        |            
 ------------------------------------------------------------------------------------------------------
@@ -187,8 +187,8 @@ Asterisk (*) preceding a constraint indicates it was not met.
   TIMEGRP "CPCI_DMA_INOUT" OFFSET = OUT 7 n | MAXDELAY|     2.311ns|     4.689ns|       0|           0
   s AFTER COMP "cpci_clk"                   |         |            |            |        |            
 ------------------------------------------------------------------------------------------------------
-  TS_cpci_clk = PERIOD TIMEGRP "cpci_clk" 1 | SETUP   |     3.210ns|    12.790ns|       0|           0
-  6 ns HIGH 50%                             | HOLD    |     0.473ns|            |       0|           0
+  TS_cpci_clk = PERIOD TIMEGRP "cpci_clk" 1 | SETUP   |     2.684ns|    13.316ns|       0|           0
+  6 ns HIGH 50%                             | HOLD    |     0.466ns|            |       0|           0
 ------------------------------------------------------------------------------------------------------
   TIMEGRP "CPCI_RDY" OFFSET = OUT 8 ns AFTE | MAXDELAY|     3.350ns|     4.650ns|       0|           0
   R COMP "cpci_clk"                         |         |            |            |        |            
@@ -209,13 +209,13 @@ Generating Pad Report.
 All signals are completely routed.
 
 Total REAL time to PAR completion: 1 mins 38 secs 
-Total CPU time to PAR completion: 1 mins 27 secs 
+Total CPU time to PAR completion: 1 mins 29 secs 
 
-Peak Memory Usage:  1329 MB
+Peak Memory Usage:  1371 MB
 
 Placer: Placement generated during map.
 Routing: Completed - No errors found.
-Timing: Completed - 2286 errors found.
+Timing: Completed - 1706 errors found.
 
 Number of error messages: 0
 Number of warning messages: 2
