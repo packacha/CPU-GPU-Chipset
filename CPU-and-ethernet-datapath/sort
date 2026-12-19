@@ -1,0 +1,104 @@
+Machine Code Address                          Instruction
+0x00000143  // [0x0000] .word 323
+0x0000007B  // [0x0004] .word 123
+0xFFFFFE39  // [0x0008] .word -455
+0x00000002  // [0x000C] .word 2
+0x00000062  // [0x0010] .word 98
+0x0000007D  // [0x0014] .word 125
+0x0000000A  // [0x0018] .word 10
+0x00000041  // [0x001C] .word 65
+0xFFFFFFC8  // [0x0020] .word -56
+0x00000000  // [0x0024] .word 0
+0xE24DD008  // [0x0028] sub      sp, sp, #8
+0xE58DB000  // [0x002C] str      fp, [sp, #0]
+0xE58DE004  // [0x0030] str      lr, [sp, #4]
+0xE28DB004  // [0x0034] add fp, sp, #4
+0xE24DD038  // [0x0038] sub sp, sp, #56
+0xE59F3154  // [0x003C] ldr r3, .L8
+0xE24BC038  // [0x0040] sub ip, fp, #56
+0xE1A0E003  // [0x0044] mov lr, r3
+0xE59E0000  // [0x0048] ldr      r0, [lr, #0]
+0xE59E1004  // [0x004C] ldr      r1, [lr, #4]
+0xE59E2008  // [0x0050] ldr      r2, [lr, #8]
+0xE59E300C  // [0x0054] ldr      r3, [lr, #12]
+0xE28EE010  // [0x0058] add      lr, lr, #16
+0xE58C0000  // [0x005C] str      r0, [ip, #0]
+0xE58C1004  // [0x0060] str      r1, [ip, #4]
+0xE58C2008  // [0x0064] str      r2, [ip, #8]
+0xE58C300C  // [0x0068] str      r3, [ip, #12]
+0xE28CC010  // [0x006C] add      ip, ip, #16
+0xE59E0000  // [0x0070] ldr      r0, [lr, #0]
+0xE59E1004  // [0x0074] ldr      r1, [lr, #4]
+0xE59E2008  // [0x0078] ldr      r2, [lr, #8]
+0xE59E300C  // [0x007C] ldr      r3, [lr, #12]
+0xE28EE010  // [0x0080] add      lr, lr, #16
+0xE58C0000  // [0x0084] str      r0, [ip, #0]
+0xE58C1004  // [0x0088] str      r1, [ip, #4]
+0xE58C2008  // [0x008C] str      r2, [ip, #8]
+0xE58C300C  // [0x0090] str      r3, [ip, #12]
+0xE28CC010  // [0x0094] add      ip, ip, #16
+0xE59E0000  // [0x0098] ldr      r0, [lr, #0]
+0xE59E1004  // [0x009C] ldr      r1, [lr, #4]
+0xE58C0000  // [0x00A0] str      r0, [ip, #0]
+0xE58C1004  // [0x00A4] str      r1, [ip, #4]
+0xE3A03000  // [0x00A8] mov r3, #0
+0xE50B3008  // [0x00AC] str r3, [fp, #-8]
+0xEA00002E  // [0x00B0] b .L2
+0xE51B3008  // [0x00B4] ldr r3, [fp, #-8]
+0xE2833001  // [0x00B8] add r3, r3, #1
+0xE50B300C  // [0x00BC] str r3, [fp, #-12]
+0xEA000024  // [0x00C0] b .L3
+0xE51B300C  // [0x00C4] ldr r3, [fp, #-12]
+0xE1A03103  // [0x00C8] lsl r3, r3, #2
+0xE2433004  // [0x00CC] sub r3, r3, #4
+0xE083300B  // [0x00D0] add r3, r3, fp
+0xE5132034  // [0x00D4] ldr r2, [r3, #-52]
+0xE51B3008  // [0x00D8] ldr r3, [fp, #-8]
+0xE1A03103  // [0x00DC] lsl r3, r3, #2
+0xE2433004  // [0x00E0] sub r3, r3, #4
+0xE083300B  // [0x00E4] add r3, r3, fp
+0xE5133034  // [0x00E8] ldr r3, [r3, #-52]
+0xE1520003  // [0x00EC] cmp r2, r3
+0xAA000015  // [0x00F0] bge .L4
+0xE51B300C  // [0x00F4] ldr r3, [fp, #-12]
+0xE1A03103  // [0x00F8] lsl r3, r3, #2
+0xE2433004  // [0x00FC] sub r3, r3, #4
+0xE083300B  // [0x0100] add r3, r3, fp
+0xE5133034  // [0x0104] ldr r3, [r3, #-52]
+0xE50B3010  // [0x0108] str r3, [fp, #-16]
+0xE51B3008  // [0x010C] ldr r3, [fp, #-8]
+0xE1A03103  // [0x0110] lsl r3, r3, #2
+0xE2433004  // [0x0114] sub r3, r3, #4
+0xE083300B  // [0x0118] add r3, r3, fp
+0xE5132034  // [0x011C] ldr r2, [r3, #-52]
+0xE51B300C  // [0x0120] ldr r3, [fp, #-12]
+0xE1A03103  // [0x0124] lsl r3, r3, #2
+0xE2433004  // [0x0128] sub r3, r3, #4
+0xE083300B  // [0x012C] add r3, r3, fp
+0xE5032034  // [0x0130] str r2, [r3, #-52]
+0xE51B3008  // [0x0134] ldr r3, [fp, #-8]
+0xE1A03103  // [0x0138] lsl r3, r3, #2
+0xE2433004  // [0x013C] sub r3, r3, #4
+0xE083300B  // [0x0140] add r3, r3, fp
+0xE51B2010  // [0x0144] ldr r2, [fp, #-16]
+0xE5032034  // [0x0148] str r2, [r3, #-52]
+0xE51B300C  // [0x014C] ldr r3, [fp, #-12]
+0xE2833001  // [0x0150] add r3, r3, #1
+0xE50B300C  // [0x0154] str r3, [fp, #-12]
+0xE51B300C  // [0x0158] ldr r3, [fp, #-12]
+0xE3530009  // [0x015C] cmp r3, #9
+0xDAFFFFD7  // [0x0160] ble .L5
+0xE51B3008  // [0x0164] ldr r3, [fp, #-8]
+0xE2833001  // [0x0168] add r3, r3, #1
+0xE50B3008  // [0x016C] str r3, [fp, #-8]
+0xE51B3008  // [0x0170] ldr r3, [fp, #-8]
+0xE3530009  // [0x0174] cmp r3, #9
+0xDAFFFFCD  // [0x0178] ble .L6
+0xE3A03000  // [0x017C] mov r3, #0
+0xE1A00003  // [0x0180] mov r0, r3
+0xE24BD004  // [0x0184] sub sp, fp, #4
+0xE59DB000  // [0x0188] ldr      fp, [sp, #0]
+0xE59DE004  // [0x018C] ldr      lr, [sp, #4]
+0xE28DD008  // [0x0190] add      sp, sp, #8
+0xE12FFF1E  // [0x0194] bx lr
+0x00000000  // [0x0198] .word .LC0  <address TBD>
