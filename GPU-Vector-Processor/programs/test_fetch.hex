@@ -1,0 +1,10 @@
+// test_fetch.hex — 8 distinct instructions for fetch-path verification
+// Each has a unique hex pattern for easy visual identification
+D880000A    // Addr 0: MOVI R1, 0x0A
+D9000014    // Addr 1: MOVI R2, 0x14
+00000000    // Addr 2: NOP
+0A090000    // Addr 3: ADD  R4, R1, R2, S16
+D98000FF    // Addr 4: MOVI R3, 0xFF
+12988000    // Addr 5: SUB  R5, R3, R1, S16
+C3280000    // Addr 6: RELU R6, R5, S16
+F8000000    // Addr 7: HALT

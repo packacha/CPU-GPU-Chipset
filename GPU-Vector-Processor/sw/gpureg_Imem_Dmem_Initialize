@@ -1,0 +1,531 @@
+#!/usr/bin/perl -w
+use strict;
+
+# ============================================================================
+# gpureg — GPU register interface for NetFPGA NF2.1
+#
+# Address derivation (from auto-generated registers.v):
+#   GPU_BLOCK_ADDR     = 11'h001
+#   GPU_REG_ADDR_WIDTH = 12
+#   UDP base           = 0x0200_0000
+#   GPU block base     = UDP_base + (GPU_BLOCK_ADDR << (REG_ADDR_WIDTH + 2))
+#                      = 0x0200_0000 + (0x001 << 14) = 0x0200_4000
+#
+# Local register map (12-bit offset within GPU block):
+#   0x000       CTRL     [W] bit[0] = gpu_reset (1=hold, 0=run)
+#   0x001       STATUS   [R] bit[0] = kernel_done
+#   0x400-0x7FF IMEM     1024 x 32-bit words
+#   0x800-0xFFF DMEM     1024 x 64-bit words (2 x 32-bit halves)
+#                        even addr = lower 32, odd addr = upper 32
+#                        Write sequence: write lower FIRST, then upper triggers
+# ============================================================================
+
+# --- Register addresses (byte addresses for regread/regwrite) ---
+my $GPU_BASE        = 0x2004000;
+my $GPU_CTRL_REG    = 0x2004000;   # local 0x000
+my $GPU_STATUS_REG  = 0x2004004;   # local 0x001
+my $GPU_IMEM_BASE   = 0x2005000;   # local 0x400
+my $GPU_DMEM_BASE   = 0x2006000;   # local 0x800
+
+# --- Low-level register access (calls NF2 regread/regwrite CLI) ---
+sub regwrite {
+    my ($addr, $value) = @_;
+    my $cmd = sprintf("regwrite 0x%07x 0x%08x", $addr, $value);
+    `$cmd`;
+}
+
+sub regread {
+    my ($addr) = @_;
+    my $cmd = sprintf("regread 0x%07x", $addr);
+    my @out = `$cmd`;
+    my $result = $out[0] || "";
+    if ($result =~ /Reg\s+\S+\s+\(\d+\):\s+(0x[0-9a-fA-F]+)/) {
+        return hex($1);
+    }
+    return 0;
+}
+
+# --- GPU control ---
+sub gpu_reset {
+    regwrite($GPU_CTRL_REG, 0x1);   # Assert reset
+}
+
+sub gpu_run {
+    regwrite($GPU_CTRL_REG, 0x0);   # Release reset → GPU starts executing
+}
+
+sub gpu_status {
+    return regread($GPU_STATUS_REG);
+}
+
+# --- IMEM access ---
+sub imem_write {
+    my ($word_addr, $data32) = @_;
+    my $byte_addr = $GPU_IMEM_BASE + $word_addr * 4;
+    regwrite($byte_addr, $data32);
+}
+
+sub imem_read {
+    my ($word_addr) = @_;
+    my $byte_addr = $GPU_IMEM_BASE + $word_addr * 4;
+    return regread($byte_addr);
+}
+
+# --- DMEM access (64-bit via two 32-bit halves) ---
+sub dmem_write64 {
+    my ($word_addr, $hi32, $lo32) = @_;
+    my $base = $GPU_DMEM_BASE + $word_addr * 8;
+    regwrite($base,     $lo32);   # Lower half first (holding register)
+    regwrite($base + 4, $hi32);   # Upper half triggers 64-bit write
+}
+
+sub dmem_read64 {
+    my ($word_addr) = @_;
+    my $base = $GPU_DMEM_BASE + $word_addr * 8;
+    my $lo = regread($base);
+    my $hi = regread($base + 4);
+    return ($hi, $lo);
+}
+
+# ============================================================================
+# Test programs (machine code)
+# ============================================================================
+
+# vec_add_i16: R3 = R1 + R2 (4-lane int16)
+#   LD R1, 0(R0)       → 0x80800000
+#   LD R2, 1(R0)       → 0x81000001
+#   ADD R3, R1, R2     → 0x09890000
+#   ST R3, 2(R0)       → 0x89800002
+#   HALT               → 0xF8000000
+my @PROG_VEC_ADD = (0x80800000, 0x81000001, 0x09890000, 0x89800002, 0xF8000000);
+
+# bf16_fma: R4 = R1*R2+R3 (4-lane BF16 FMA)
+#   LD R1, 0(R0)       → 0x80800000
+#   LD R2, 1(R0)       → 0x81000001
+#   LD R3, 2(R0)       → 0x81800002
+#   FMA R4,R1,R2,R3    → 0x22094300
+#   ST R4, 3(R0)       → 0x8A000003
+#   HALT               → 0xF8000000
+my @PROG_BF16_FMA = (0x80800000, 0x81000001, 0x81800002, 0x22094300, 0x8A000003, 0xF8000000);
+
+# relu_i16: R2 = max(0, R1) (4-lane int16)
+#   LD R1, 0(R0)       → 0x80800000
+#   RELU R2, R1 (S16)  → 0xC1080000
+#   ST R2, 1(R0)       → 0x89000001
+#   HALT               → 0xF8000000
+my @PROG_RELU = (0x80800000, 0xC1080000, 0x89000001, 0xF8000000);
+
+# vec_sub_i16: R3 = R1 - R2 (4-lane int16)
+#   LD R1, 0(R0)       → 0x80800000
+#   LD R2, 1(R0)       → 0x81000001
+#   SUB R3, R1, R2     → 0x11890000
+#   ST R3, 2(R0)       → 0x89800002
+#   HALT               → 0xF8000000
+my @PROG_VEC_SUB = (0x80800000, 0x81000001, 0x11890000, 0x89800002, 0xF8000000);
+
+# bf16_add: R3 = R1 + R2 (4-lane BF16 ADD — stress test for critical path)
+#   LD R1, 0(R0)       → 0x80800000
+#   LD R2, 1(R0)       → 0x81000001
+#   ADD R3, R1, R2 BF16→ 0x09894000
+#   ST R3, 2(R0)       → 0x89800002
+#   HALT               → 0xF8000000
+my @PROG_BF16_ADD = (0x80800000, 0x81000001, 0x09894000, 0x89800002, 0xF8000000);
+
+# bf16_mul: R3 = R1 * R2 (4-lane BF16 MUL)
+#   LD R1, 0(R0)       → 0x80800000
+#   LD R2, 1(R0)       → 0x81000001
+#   MUL R3, R1, R2 BF16→ 0x19894000
+#   ST R3, 2(R0)       → 0x89800002
+#   HALT               → 0xF8000000
+my @PROG_BF16_MUL = (0x80800000, 0x81000001, 0x19894000, 0x89800002, 0xF8000000);
+
+# ============================================================================
+# Commands
+# ============================================================================
+
+sub cmd_reset {
+    gpu_reset();
+    print "GPU reset asserted.\n";
+}
+
+sub cmd_run {
+    gpu_run();
+    print "GPU reset released — running.\n";
+}
+
+sub cmd_status {
+    my $s = gpu_status();
+    printf("GPU STATUS = 0x%08x  (kernel_done = %d)\n", $s, $s & 1);
+}
+
+sub cmd_load_prog {
+    my ($name) = @_;
+    my @prog;
+    if    ($name eq "vec_add")  { @prog = @PROG_VEC_ADD; }
+    elsif ($name eq "vec_sub")  { @prog = @PROG_VEC_SUB; }
+    elsif ($name eq "bf16_add") { @prog = @PROG_BF16_ADD; }
+    elsif ($name eq "bf16_mul") { @prog = @PROG_BF16_MUL; }
+    elsif ($name eq "bf16_fma") { @prog = @PROG_BF16_FMA; }
+    elsif ($name eq "relu")    { @prog = @PROG_RELU; }
+    else { die "Unknown program: $name\n"; }
+
+    gpu_reset();
+    for (my $i = 0; $i < scalar(@prog); $i++) {
+        imem_write($i, $prog[$i]);
+    }
+    printf("Loaded %d instructions for '%s' into IMEM[0..%d].\n",
+           scalar(@prog), $name, scalar(@prog)-1);
+}
+
+sub cmd_imem_read {
+    my ($start, $count) = @_;
+    $start = 0 unless defined $start;
+    $count = 16 unless defined $count;
+    printf("--- IMEM[%d..%d] ---\n", $start, $start + $count - 1);
+    for (my $i = $start; $i < $start + $count; $i++) {
+        my $val = imem_read($i);
+        printf("  IMEM[%4d] = 0x%08x\n", $i, $val);
+    }
+}
+
+sub cmd_dmem_write {
+    my ($addr, $hi_hex, $lo_hex) = @_;
+    my $hi = hex($hi_hex);
+    my $lo = hex($lo_hex);
+    dmem_write64($addr, $hi, $lo);
+    printf("DMEM[%d] = 0x%08x_%08x\n", $addr, $hi, $lo);
+}
+
+sub cmd_dmem_read {
+    my ($start, $count) = @_;
+    $start = 0 unless defined $start;
+    $count = 8 unless defined $count;
+    printf("--- DMEM[%d..%d] ---\n", $start, $start + $count - 1);
+    for (my $i = $start; $i < $start + $count; $i++) {
+        my ($hi, $lo) = dmem_read64($i);
+        printf("  DMEM[%4d] = 0x%08x_%08x\n", $i, $hi, $lo);
+    }
+}
+
+sub cmd_test_vec_add {
+    print "=== Test: vec_add_i16 (R3 = R1 + R2) ===\n\n";
+
+    # 1. Load program
+    cmd_load_prog("vec_add");
+
+    # 2. Load data: DMEM[0] = A, DMEM[1] = B
+    #    A = {10, 20, 30, 40} as int16 lanes
+    dmem_write64(0, 0x000A0014, 0x001E0028);
+    print "  DMEM[0] (A) = {10, 20, 30, 40}\n";
+    #    B = {1, 2, 3, 4}
+    dmem_write64(1, 0x00010002, 0x00030004);
+    print "  DMEM[1] (B) = {1, 2, 3, 4}\n";
+
+    # 3. Run
+    gpu_run();
+    print "  GPU running...\n";
+
+    # 4. Poll for kernel_done
+    my $timeout = 100;
+    while ($timeout > 0) {
+        my $s = gpu_status();
+        if ($s & 1) {
+            print "  kernel_done!\n";
+            last;
+        }
+        select(undef, undef, undef, 0.01);  # 10ms sleep
+        $timeout--;
+    }
+    if ($timeout <= 0) {
+        print "  TIMEOUT: kernel did not complete.\n";
+    }
+
+    # 5. Read result
+    my ($rhi, $rlo) = dmem_read64(2);
+    printf("  DMEM[2] (result) = 0x%08x_%08x\n", $rhi, $rlo);
+    printf("  Expected:          0x%08x_%08x\n", 0x000B0016, 0x0021002C);
+    if ($rhi == 0x000B0016 && $rlo == 0x0021002C) {
+        print "  *** PASS ***\n";
+    } else {
+        print "  *** FAIL ***\n";
+    }
+    print "\n";
+}
+
+sub cmd_test_bf16_fma {
+    print "=== Test: bf16_fma (R4 = R1*R2 + R3) ===\n\n";
+
+    # 1. Load program
+    cmd_load_prog("bf16_fma");
+
+    # 2. Load data
+    #    DMEM[0] = A: {1.0, 2.0, 0.5, 3.0} as BF16
+    dmem_write64(0, 0x3F804000, 0x3F004040);
+    print "  DMEM[0] (A) = {1.0, 2.0, 0.5, 3.0}\n";
+    #    DMEM[1] = B: {2.0, 3.0, 0.5, 2.0}
+    dmem_write64(1, 0x40004040, 0x3F004000);
+    print "  DMEM[1] (B) = {2.0, 3.0, 0.5, 2.0}\n";
+    #    DMEM[2] = C: {3.0, 1.0, 0.25, 0.5}
+    dmem_write64(2, 0x40403F80, 0x3E803F00);
+    print "  DMEM[2] (C) = {3.0, 1.0, 0.25, 0.5}\n";
+
+    # 3. Run
+    gpu_run();
+    print "  GPU running...\n";
+
+    # 4. Poll
+    my $timeout = 100;
+    while ($timeout > 0) {
+        my $s = gpu_status();
+        if ($s & 1) {
+            print "  kernel_done!\n";
+            last;
+        }
+        select(undef, undef, undef, 0.01);
+        $timeout--;
+    }
+    if ($timeout <= 0) {
+        print "  TIMEOUT: kernel did not complete.\n";
+    }
+
+    # 5. Read result — Expected: {5.0, 7.0, 0.5, 6.5} = 40A0_40E0_3F00_40D0
+    my ($rhi, $rlo) = dmem_read64(3);
+    printf("  DMEM[3] (result) = 0x%08x_%08x\n", $rhi, $rlo);
+    printf("  Expected:          0x%08x_%08x\n", 0x40A040E0, 0x3F0040D0);
+    if ($rhi == 0x40A040E0 && $rlo == 0x3F0040D0) {
+        print "  *** PASS ***\n";
+    } else {
+        print "  *** FAIL ***\n";
+    }
+    print "\n";
+}
+
+sub cmd_test_relu {
+    print "=== Test: relu_i16 (R2 = max(0, R1)) ===\n\n";
+
+    # 1. Load program
+    cmd_load_prog("relu");
+
+    # 2. Load data: DMEM[0] = {-3, 5, -7, 7} as int16
+    dmem_write64(0, 0xFFFD0005, 0xFFF90007);
+    print "  DMEM[0] = {-3, 5, -7, 7}\n";
+
+    # 3. Run
+    gpu_run();
+    print "  GPU running...\n";
+
+    # 4. Poll
+    my $timeout = 100;
+    while ($timeout > 0) {
+        my $s = gpu_status();
+        if ($s & 1) {
+            print "  kernel_done!\n";
+            last;
+        }
+        select(undef, undef, undef, 0.01);
+        $timeout--;
+    }
+    if ($timeout <= 0) {
+        print "  TIMEOUT: kernel did not complete.\n";
+    }
+
+    # 5. Read result — Expected: {0, 5, 0, 7} = 0000_0005_0000_0007
+    my ($rhi, $rlo) = dmem_read64(1);
+    printf("  DMEM[1] (result) = 0x%08x_%08x\n", $rhi, $rlo);
+    printf("  Expected:          0x%08x_%08x\n", 0x00000005, 0x00000007);
+    if ($rhi == 0x00000005 && $rlo == 0x00000007) {
+        print "  *** PASS ***\n";
+    } else {
+        print "  *** FAIL ***\n";
+    }
+    print "\n";
+}
+
+sub cmd_test_vec_sub {
+    print "=== Test: vec_sub_i16 (R3 = R1 - R2) ===\n\n";
+
+    # 1. Load program
+    cmd_load_prog("vec_sub");
+
+    # 2. Load data: DMEM[0] = A, DMEM[1] = B
+    #    A = {10, 20, 30, 40} as int16 lanes
+    dmem_write64(0, 0x000A0014, 0x001E0028);
+    print "  DMEM[0] (A) = {10, 20, 30, 40}\n";
+    #    B = {3, 5, 10, 15}
+    dmem_write64(1, 0x00030005, 0x000A000F);
+    print "  DMEM[1] (B) = {3, 5, 10, 15}\n";
+
+    # 3. Run
+    gpu_run();
+    print "  GPU running...\n";
+
+    # 4. Poll for kernel_done
+    my $timeout = 100;
+    while ($timeout > 0) {
+        my $s = gpu_status();
+        if ($s & 1) {
+            print "  kernel_done!\n";
+            last;
+        }
+        select(undef, undef, undef, 0.01);
+        $timeout--;
+    }
+    if ($timeout <= 0) {
+        print "  TIMEOUT: kernel did not complete.\n";
+    }
+
+    # 5. Read result — Expected: {7, 15, 20, 25} = 0007_000F_0014_0019
+    my ($rhi, $rlo) = dmem_read64(2);
+    printf("  DMEM[2] (result) = 0x%08x_%08x\n", $rhi, $rlo);
+    printf("  Expected:          0x%08x_%08x\n", 0x0007000F, 0x00140019);
+    if ($rhi == 0x0007000F && $rlo == 0x00140019) {
+        print "  *** PASS ***\n";
+    } else {
+        print "  *** FAIL ***\n";
+    }
+    print "\n";
+}
+
+sub cmd_test_bf16_add {
+    print "=== Test: bf16_add (R3 = R1 + R2, BF16) — CRITICAL PATH STRESS ===\n\n";
+
+    # 1. Load program
+    cmd_load_prog("bf16_add");
+
+    # 2. Load data
+    #    DMEM[0] = A: {1.0, 2.0, 0.5, 3.0} as BF16
+    dmem_write64(0, 0x3F804000, 0x3F004040);
+    print "  DMEM[0] (A) = {1.0, 2.0, 0.5, 3.0}\n";
+    #    DMEM[1] = B: {2.0, 3.0, 0.5, 0.25} as BF16
+    dmem_write64(1, 0x40004040, 0x3F003E80);
+    print "  DMEM[1] (B) = {2.0, 3.0, 0.5, 0.25}\n";
+
+    # 3. Run
+    gpu_run();
+    print "  GPU running...\n";
+
+    # 4. Poll
+    my $timeout = 100;
+    while ($timeout > 0) {
+        my $s = gpu_status();
+        if ($s & 1) {
+            print "  kernel_done!\n";
+            last;
+        }
+        select(undef, undef, undef, 0.01);
+        $timeout--;
+    }
+    if ($timeout <= 0) {
+        print "  TIMEOUT: kernel did not complete.\n";
+    }
+
+    # 5. Read result — Expected: {3.0, 5.0, 1.0, 3.25} = 4040_40A0_3F80_4050
+    my ($rhi, $rlo) = dmem_read64(2);
+    printf("  DMEM[2] (result) = 0x%08x_%08x\n", $rhi, $rlo);
+    printf("  Expected:          0x%08x_%08x\n", 0x404040A0, 0x3F804050);
+    if ($rhi == 0x404040A0 && $rlo == 0x3F804050) {
+        print "  *** PASS ***\n";
+    } else {
+        print "  *** FAIL ***\n";
+    }
+    print "\n";
+}
+
+sub cmd_test_bf16_mul {
+    print "=== Test: bf16_mul (R3 = R1 * R2, BF16) ===\n\n";
+
+    # 1. Load program
+    cmd_load_prog("bf16_mul");
+
+    # 2. Load data
+    #    DMEM[0] = A: {1.0, 2.0, 0.5, 3.0} as BF16
+    dmem_write64(0, 0x3F804000, 0x3F004040);
+    print "  DMEM[0] (A) = {1.0, 2.0, 0.5, 3.0}\n";
+    #    DMEM[1] = B: {2.0, 3.0, 0.5, 0.25} as BF16
+    dmem_write64(1, 0x40004040, 0x3F003E80);
+    print "  DMEM[1] (B) = {2.0, 3.0, 0.5, 0.25}\n";
+
+    # 3. Run
+    gpu_run();
+    print "  GPU running...\n";
+
+    # 4. Poll
+    my $timeout = 100;
+    while ($timeout > 0) {
+        my $s = gpu_status();
+        if ($s & 1) {
+            print "  kernel_done!\n";
+            last;
+        }
+        select(undef, undef, undef, 0.01);
+        $timeout--;
+    }
+    if ($timeout <= 0) {
+        print "  TIMEOUT: kernel did not complete.\n";
+    }
+
+    # 5. Read result — Expected: {2.0, 6.0, 0.25, 0.75} = 4000_40C0_3E80_3F40
+    my ($rhi, $rlo) = dmem_read64(2);
+    printf("  DMEM[2] (result) = 0x%08x_%08x\n", $rhi, $rlo);
+    printf("  Expected:          0x%08x_%08x\n", 0x400040C0, 0x3E803F40);
+    if ($rhi == 0x400040C0 && $rlo == 0x3E803F40) {
+        print "  *** PASS ***\n";
+    } else {
+        print "  *** FAIL ***\n";
+    }
+    print "\n";
+}
+
+# ============================================================================
+# Main — command dispatcher
+# ============================================================================
+
+sub usage {
+    print "Usage: gpureg <command> [args...]\n";
+    print "\n";
+    print "  Control:\n";
+    print "    reset                   Assert GPU reset\n";
+    print "    run                     Release GPU reset (start execution)\n";
+    print "    status                  Read GPU status (kernel_done)\n";
+    print "\n";
+    print "  Memory:\n";
+    print "    load <program>          Load program into IMEM\n";
+    print "              programs: vec_add|vec_sub|bf16_add|bf16_mul|bf16_fma|relu\n";
+    print "    imem [start] [count]    Read IMEM words (default: 0, 16)\n";
+    print "    dmem [start] [count]    Read DMEM words (default: 0, 8)\n";
+    print "    dmem_wr <addr> <hi> <lo>  Write 64-bit DMEM word (hex values)\n";
+    print "\n";
+    print "  Tests (load + data + run + verify):\n";
+    print "    test_vec_add            Int16 vector addition\n";
+    print "    test_vec_sub            Int16 vector subtraction\n";
+    print "    test_bf16_add           BF16 addition (critical path stress test)\n";
+    print "    test_bf16_mul           BF16 multiplication\n";
+    print "    test_bf16_fma           BF16 fused multiply-add\n";
+    print "    test_relu               Int16 ReLU activation\n";
+    print "    test_all                Run all tests\n";
+}
+
+my $cmd = $ARGV[0] || "";
+
+if    ($cmd eq "reset")        { cmd_reset(); }
+elsif ($cmd eq "run")          { cmd_run(); }
+elsif ($cmd eq "status")       { cmd_status(); }
+elsif ($cmd eq "load")         { cmd_load_prog($ARGV[1] || ""); }
+elsif ($cmd eq "imem")         { cmd_imem_read($ARGV[1], $ARGV[2]); }
+elsif ($cmd eq "dmem")         { cmd_dmem_read($ARGV[1], $ARGV[2]); }
+elsif ($cmd eq "dmem_wr")      { cmd_dmem_write($ARGV[1]+0, $ARGV[2], $ARGV[3]); }
+elsif ($cmd eq "test_vec_add") { cmd_test_vec_add(); }
+elsif ($cmd eq "test_vec_sub") { cmd_test_vec_sub(); }
+elsif ($cmd eq "test_bf16_add"){ cmd_test_bf16_add(); }
+elsif ($cmd eq "test_bf16_mul"){ cmd_test_bf16_mul(); }
+elsif ($cmd eq "test_bf16_fma"){ cmd_test_bf16_fma(); }
+elsif ($cmd eq "test_relu")    { cmd_test_relu(); }
+elsif ($cmd eq "test_all")     {
+    cmd_test_vec_add();
+    cmd_test_vec_sub();
+    cmd_test_bf16_add();
+    cmd_test_bf16_mul();
+    cmd_test_bf16_fma();
+    cmd_test_relu();
+}
+else { usage(); }

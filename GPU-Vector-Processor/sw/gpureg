@@ -1,0 +1,351 @@
+#!/usr/bin/perl -w
+use strict;
+use File::Basename;
+
+# ============================================================================
+# gpureg — GPU register interface for NetFPGA NF2.1
+#
+# IMEM loaded from .hex files in the same directory as this script.
+# DMEM initialized via dmem_wr commands.
+#
+# Expected files alongside this script:
+#   vec_add_i16.hex  vec_sub_i16.hex  bf16_mul.hex  bf16_fma.hex  relu_i16.hex
+#
+# Register map (byte addresses):
+#   0x2004000   CTRL     [W] bit[0] = gpu_reset (1=hold, 0=run)
+#   0x2004004   STATUS   [R] bit[0] = kernel_done
+#   0x2005000+  IMEM     1024 x 32-bit words  (word N at +N*4)
+#   0x2006000+  DMEM     1024 x 64-bit words  (word N: lo at +N*8, hi at +N*8+4)
+# ============================================================================
+
+my $SCRIPT_DIR = dirname($0);
+
+my $GPU_CTRL_REG    = 0x2004000;
+my $GPU_STATUS_REG  = 0x2004004;
+my $GPU_IMEM_BASE   = 0x2005000;
+my $GPU_DMEM_BASE   = 0x2006000;
+
+# --- Low-level register access ---
+sub regwrite {
+    my ($addr, $value) = @_;
+    my $cmd = sprintf("regwrite 0x%07x 0x%08x", $addr, $value);
+    `$cmd`;
+}
+
+sub regread {
+    my ($addr) = @_;
+    my $cmd = sprintf("regread 0x%07x", $addr);
+    my @out = `$cmd`;
+    my $result = $out[0] || "";
+    if ($result =~ /Reg\s+\S+\s+\(\d+\):\s+(0x[0-9a-fA-F]+)/) {
+        return hex($1);
+    }
+    return 0;
+}
+
+# --- GPU control ---
+sub gpu_reset  { regwrite($GPU_CTRL_REG, 0x1); }
+sub gpu_run    { regwrite($GPU_CTRL_REG, 0x0); }
+sub gpu_status { return regread($GPU_STATUS_REG); }
+
+# --- IMEM access ---
+sub imem_write {
+    my ($word_addr, $data32) = @_;
+    regwrite($GPU_IMEM_BASE + $word_addr * 4, $data32);
+}
+
+sub imem_read {
+    my ($word_addr) = @_;
+    return regread($GPU_IMEM_BASE + $word_addr * 4);
+}
+
+# --- DMEM access (64-bit via two 32-bit halves) ---
+sub dmem_write64 {
+    my ($word_addr, $hi32, $lo32) = @_;
+    my $base = $GPU_DMEM_BASE + $word_addr * 8;
+    regwrite($base,     $lo32);   # Lower half first (holding register)
+    regwrite($base + 4, $hi32);   # Upper half triggers 64-bit write
+}
+
+sub dmem_read64 {
+    my ($word_addr) = @_;
+    my $base = $GPU_DMEM_BASE + $word_addr * 8;
+    my $lo = regread($base);
+    my $hi = regread($base + 4);
+    return ($hi, $lo);
+}
+
+# --- Poll for kernel_done with timeout ---
+sub poll_done {
+    my $timeout = 200;
+    while ($timeout > 0) {
+        my $s = gpu_status();
+        if ($s & 1) { return 1; }
+        select(undef, undef, undef, 0.01);  # 10ms
+        $timeout--;
+    }
+    return 0;
+}
+
+# ============================================================================
+# Load IMEM from .hex file
+# ============================================================================
+sub load_hex {
+    my ($hex_path) = @_;
+    open(my $fh, '<', $hex_path) or die "Cannot open $hex_path: $!\n";
+    my @words;
+    while (my $line = <$fh>) {
+        $line =~ s/\/\/.*//;       # strip // comments
+        $line =~ s/[#].*//;        # strip # comments
+        $line =~ s/^\s+|\s+$//g;   # trim whitespace
+        next if $line eq '';
+        if ($line =~ /^([0-9a-fA-F]+)$/) {
+            push @words, hex($1);
+        }
+    }
+    close($fh);
+
+    gpu_reset();
+    for (my $i = 0; $i < scalar(@words); $i++) {
+        imem_write($i, $words[$i]);
+    }
+    printf("Loaded %d instructions from %s\n", scalar(@words), $hex_path);
+    return scalar(@words);
+}
+
+# Resolve a hex filename relative to the script's own directory
+sub hex_path {
+    my ($name) = @_;
+    return "$SCRIPT_DIR/$name";
+}
+
+# ============================================================================
+# Commands
+# ============================================================================
+
+sub cmd_reset {
+    gpu_reset();
+    print "GPU reset asserted.\n";
+}
+
+sub cmd_run {
+    gpu_run();
+    print "GPU running.\n";
+}
+
+sub cmd_status {
+    my $s = gpu_status();
+    printf("GPU_STATUS(0x%07x)=0x%08x  kernel_done=%d\n",
+           $GPU_STATUS_REG, $s, $s & 1);
+}
+
+sub cmd_load_hex {
+    my ($path) = @_;
+    die "Usage: gpureg load_hex <file.hex>\n" unless defined $path;
+    load_hex($path);
+}
+
+sub cmd_imem_read {
+    my ($start, $count) = @_;
+    $start = 0  unless defined $start;
+    $count = 16 unless defined $count;
+    for (my $i = $start; $i < $start + $count; $i++) {
+        my $val = imem_read($i);
+        my $addr = $GPU_IMEM_BASE + $i * 4;
+        printf("IMEM[0x%03x](0x%07x)=0x%08x\n", $i, $addr, $val);
+    }
+}
+
+sub cmd_dmem_read {
+    my ($start, $count) = @_;
+    $start = 0 unless defined $start;
+    $count = 8 unless defined $count;
+    for (my $i = $start; $i < $start + $count; $i++) {
+        my ($hi, $lo) = dmem_read64($i);
+        my $addr = $GPU_DMEM_BASE + $i * 8;
+        printf("DMEM[0x%03x](0x%07x)=0x%08x_%08x\n", $i, $addr, $hi, $lo);
+    }
+}
+
+sub cmd_dmem_write {
+    my ($addr, $hi_hex, $lo_hex) = @_;
+    die "Usage: gpureg dmem_wr <addr> <hi_hex> <lo_hex>\n"
+        unless defined $addr && defined $hi_hex && defined $lo_hex;
+    my $hi = hex($hi_hex);
+    my $lo = hex($lo_hex);
+    dmem_write64($addr + 0, $hi, $lo);
+    my $byte_addr = $GPU_DMEM_BASE + ($addr + 0) * 8;
+    printf("DMEM[0x%03x](0x%07x)=0x%08x_%08x\n", $addr + 0, $byte_addr, $hi, $lo);
+}
+
+# ============================================================================
+# exec — One command: load hex + run + poll + dump
+#   gpureg exec <file.hex>
+# ============================================================================
+sub cmd_exec {
+    my ($hex_path) = @_;
+    die "Usage: gpureg exec <file.hex>\n" unless defined $hex_path;
+
+    my $n_instr = load_hex($hex_path);
+
+    gpu_run();
+    print "GPU running...\n";
+
+    if (poll_done()) {
+        print "kernel_done=1\n";
+    } else {
+        print "TIMEOUT: kernel did not complete.\n";
+    }
+
+    print "\n";
+    cmd_imem_read(0, $n_instr);
+    print "\n";
+    cmd_dmem_read(0, 8);
+}
+
+# ============================================================================
+# Built-in tests — load .hex from same folder + DMEM data + run + verify
+# ============================================================================
+
+sub run_and_check {
+    my ($result_addr, $expect_hi, $expect_lo) = @_;
+
+    gpu_run();
+    if (!poll_done()) {
+        print "TIMEOUT: kernel did not complete.\n";
+        return 0;
+    }
+    print "kernel_done=1\n";
+
+    my ($rhi, $rlo) = dmem_read64($result_addr);
+    my $addr = $GPU_DMEM_BASE + $result_addr * 8;
+    printf("DMEM[0x%03x](0x%07x)=0x%08x_%08x\n", $result_addr, $addr, $rhi, $rlo);
+    printf("Expected:              0x%08x_%08x\n", $expect_hi, $expect_lo);
+
+    if ($rhi == $expect_hi && $rlo == $expect_lo) {
+        print "*** PASS ***\n";
+        return 1;
+    } else {
+        print "*** FAIL ***\n";
+        return 0;
+    }
+}
+
+sub test_vec_add {
+    print "=== vec_add_i16: R3 = R1 + R2 ===\n";
+    load_hex(hex_path("vec_add_i16.hex"));
+    dmem_write64(0, 0x000A0014, 0x001E0028);  # A = {10,20,30,40}
+    dmem_write64(1, 0x00010002, 0x00030004);  # B = {1,2,3,4}
+    # Expected: {11,22,33,44} = 000B0016_0021002C
+    my $r = run_and_check(2, 0x000B0016, 0x0021002C);
+    print "\n";
+    return $r;
+}
+
+sub test_vec_sub {
+    print "=== vec_sub_i16: R3 = R1 - R2 ===\n";
+    load_hex(hex_path("vec_sub_i16.hex"));
+    dmem_write64(0, 0x000A0014, 0x001E0028);  # A = {10,20,30,40}
+    dmem_write64(1, 0x00030005, 0x000A000F);  # B = {3,5,10,15}
+    # Expected: {7,15,20,25} = 0007000F_00140019
+    my $r = run_and_check(2, 0x0007000F, 0x00140019);
+    print "\n";
+    return $r;
+}
+
+sub test_bf16_mul {
+    print "=== bf16_mul: R3 = R1 * R2 (BF16) ===\n";
+    load_hex(hex_path("bf16_mul.hex"));
+    dmem_write64(0, 0x3F804000, 0x3F004040);  # A = {1.0,2.0,0.5,3.0}
+    dmem_write64(1, 0x40004040, 0x3F003E80);  # B = {2.0,3.0,0.5,0.25}
+    # Expected: {2.0,6.0,0.25,0.75} = 400040C0_3E803F40
+    my $r = run_and_check(2, 0x400040C0, 0x3E803F40);
+    print "\n";
+    return $r;
+}
+
+sub test_bf16_fma {
+    print "=== bf16_fma: R4 = R1*R2 + R3 (BF16) ===\n";
+    load_hex(hex_path("bf16_fma.hex"));
+    dmem_write64(0, 0x3F804000, 0x3F004040);  # A = {1.0,2.0,0.5,3.0}
+    dmem_write64(1, 0x40004040, 0x3F004000);  # B = {2.0,3.0,0.5,2.0}
+    dmem_write64(2, 0x40403F80, 0x3E803F00);  # C = {3.0,1.0,0.25,0.5}
+    # A*B+C = {5.0,7.0,0.5,6.5} = 40A040E0_3F0040D0
+    my $r = run_and_check(3, 0x40A040E0, 0x3F0040D0);
+    print "\n";
+    return $r;
+}
+
+sub test_relu {
+    print "=== relu_i16: R2 = max(0, R1) ===\n";
+    load_hex(hex_path("relu_i16.hex"));
+    dmem_write64(0, 0xFFFD0005, 0xFFF90007);  # {-3,5,-7,7}
+    # Expected: {0,5,0,7} = 00000005_00000007
+    my $r = run_and_check(1, 0x00000005, 0x00000007);
+    print "\n";
+    return $r;
+}
+
+# ============================================================================
+# Main — command dispatcher
+# ============================================================================
+sub usage {
+    print <<'EOF';
+Usage: gpureg <command> [args...]
+
+  Control:
+    reset                       Hold GPU in reset
+    run                         Release reset (start execution)
+    status                      Read kernel_done flag
+
+  IMEM:
+    load_hex <file.hex>         Load .hex into IMEM (resets GPU first)
+
+  DMEM:
+    dmem_wr <addr> <hi> <lo>    Write 64-bit word (hex, lower-first protocol)
+
+  Read back:
+    imem [start] [count]        Dump IMEM words (default: 0, 16)
+    dmem [start] [count]        Dump DMEM words (default: 0, 8)
+
+  One-shot execution:
+    exec <file.hex>             Load hex, run, poll done, dump IMEM+DMEM
+
+  Built-in tests (hex file + DMEM data + run + verify):
+    run_test <name>             vec_add | vec_sub | bf16_mul | bf16_fma | relu
+    test_all                    Run all 5 tests
+
+  Hex files expected in same directory as this script:
+    vec_add_i16.hex  vec_sub_i16.hex  bf16_mul.hex  bf16_fma.hex  relu_i16.hex
+EOF
+}
+
+my $cmd = $ARGV[0] || "";
+
+if    ($cmd eq "reset")       { cmd_reset(); }
+elsif ($cmd eq "run")         { cmd_run(); }
+elsif ($cmd eq "status")      { cmd_status(); }
+elsif ($cmd eq "load_hex")    { cmd_load_hex($ARGV[1]); }
+elsif ($cmd eq "imem")        { cmd_imem_read($ARGV[1], $ARGV[2]); }
+elsif ($cmd eq "dmem")        { cmd_dmem_read($ARGV[1], $ARGV[2]); }
+elsif ($cmd eq "dmem_wr")     { cmd_dmem_write($ARGV[1]+0, $ARGV[2], $ARGV[3]); }
+elsif ($cmd eq "exec")        { cmd_exec($ARGV[1]); }
+elsif ($cmd eq "run_test")    {
+    my $name = $ARGV[1] || "";
+    if    ($name eq "vec_add")  { test_vec_add(); }
+    elsif ($name eq "vec_sub")  { test_vec_sub(); }
+    elsif ($name eq "bf16_mul") { test_bf16_mul(); }
+    elsif ($name eq "bf16_fma") { test_bf16_fma(); }
+    elsif ($name eq "relu")     { test_relu(); }
+    else { die "Unknown test: $name\nAvailable: vec_add vec_sub bf16_mul bf16_fma relu\n"; }
+}
+elsif ($cmd eq "test_all") {
+    my $pass = 0;
+    $pass += test_vec_add();
+    $pass += test_vec_sub();
+    $pass += test_bf16_mul();
+    $pass += test_bf16_fma();
+    $pass += test_relu();
+    printf("=== TOTAL: %d/5 passed ===\n", $pass);
+}
+else { usage(); }
