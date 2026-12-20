@@ -1,0 +1,60 @@
+#!/usr/bin/perl -w
+use lib "/usr/local/netfpga/lib/Perl5";
+use strict;
+use warnings;
+#define CPUPIPELINE_CTRL_REG            0x2000300
+#define CPUPIPELINE_LA_ADDR_REG         0x2000304
+#define CPUPIPELINE_LA_CTRL_REG         0x2000308
+#define CPUPIPELINE_IMEM_ADDR_REG       0x200030c
+#define CPUPIPELINE_IMEM_WDATA_REG      0x2000310
+#define CPUPIPELINE_IMEM_CMD_REG        0x2000314
+#define CPUPIPELINE_DMEM_ADDR_REG       0x2000318
+#define CPUPIPELINE_DMEM_WDATA_LO_REG   0x200031c
+#define CPUPIPELINE_DMEM_WDATA_HI_REG   0x2000320
+#define CPUPIPELINE_DMEM_CMD_REG        0x2000324
+#define CPUPIPELINE_STATUS_REG          0x2000328
+#define CPUPIPELINE_IMEM_RDATA_REG      0x200032c
+#define CPUPIPELINE_DMEM_RDATA_LO_REG   0x2000330
+#define CPUPIPELINE_DMEM_RDATA_HI_REG   0x2000334
+#define CPUPIPELINE_LA_RDATA_LO_REG     0x2000338
+#define CPUPIPELINE_LA_RDATA_HI_REG     0x200033c
+
+my $CPU_CTRL = 0x2000300;
+my $LA_ADDR = 0x2000304;
+my $LA_CTRL = 0x2000308;
+my $IMEM_ADDR = 0x200030c;
+my $IMEM_WRDATA = 0x2000310;
+my $IMEM_CTRL = 0x2000314;
+my $DMEM_ADDR = 0x2000318;
+my $DMEM_WRDATA_LO = 0x200031c;
+my $DMEM_WRDATA_HI = 0x2000320;
+my $DMEM_CTRL = 0x2000324;
+my $CPU_STATUS = 0x2000328;
+my $IMEM_READ = 0x200032c;
+my $DMEM_READ_LO = 0x2000330;
+my $DMEM_READ_HI = 0x2000334;
+my $LA_READ_LO = 0x2000338;
+my $LA_READ_HI = 0x200033c;
+
+
+
+
+print "RESETTING: \n";
+print "Please Wait... \n";
+system("regwrite $CPU_CTRL 2"); #reset
+for (my $addr = 0; $addr < 256; $addr++) {
+
+    system("regwrite $DMEM_ADDR $addr 1>/dev/null 2>/dev/null");
+    system("regwrite $DMEM_WRDATA_HI 0x00000000 1>/dev/null 2>/dev/null");
+    system("regwrite $DMEM_WRDATA_LO 0x00000000 1>/dev/null 2>/dev/null");
+    system("regwrite $DMEM_CTRL 1 1>/dev/null 2>/dev/null");
+}
+for (my $addr = 0; $addr < 512; $addr++) {
+
+    system("regwrite $IMEM_ADDR $addr 1>/dev/null 2>/dev/null");
+    system("regwrite $IMEM_WRDATA 0x00000000 1>/dev/null 2>/dev/null");
+    system("regwrite $IMEM_CTRL 1 1>/dev/null 2>/dev/null");
+}
+system("regwrite $CPU_CTRL 2"); #reset
+system("regread $CPU_STATUS"); #status
+print "finished resetting \n"

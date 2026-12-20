@@ -1,0 +1,110 @@
+#!/usr/bin/perl -w
+use lib "/usr/local/netfpga/lib/Perl5";
+use strict;
+use warnings;
+use Math::BigInt;
+#define CPUPIPELINE_CTRL_REG            0x2000300
+#define CPUPIPELINE_LA_ADDR_REG         0x2000304
+#define CPUPIPELINE_LA_CTRL_REG         0x2000308
+#define CPUPIPELINE_IMEM_ADDR_REG       0x200030c
+#define CPUPIPELINE_IMEM_WDATA_REG      0x2000310
+#define CPUPIPELINE_IMEM_CMD_REG        0x2000314
+#define CPUPIPELINE_DMEM_ADDR_REG       0x2000318
+#define CPUPIPELINE_DMEM_WDATA_LO_REG   0x200031c
+#define CPUPIPELINE_DMEM_WDATA_HI_REG   0x2000320
+#define CPUPIPELINE_DMEM_CMD_REG        0x2000324
+#define CPUPIPELINE_STATUS_REG          0x2000328
+#define CPUPIPELINE_IMEM_RDATA_REG      0x200032c
+#define CPUPIPELINE_DMEM_RDATA_LO_REG   0x2000330
+#define CPUPIPELINE_DMEM_RDATA_HI_REG   0x2000334
+#define CPUPIPELINE_LA_RDATA_LO_REG     0x2000338
+#define CPUPIPELINE_LA_RDATA_HI_REG     0x200033c
+
+my $CPU_CTRL = 0x2000300;
+my $LA_ADDR = 0x2000304;
+my $LA_CTRL = 0x2000308;
+my $IMEM_ADDR = 0x200030c;
+my $IMEM_WRDATA = 0x2000310;
+my $IMEM_CTRL = 0x2000314;
+my $DMEM_ADDR = 0x2000318;
+my $DMEM_WRDATA_LO = 0x200031c;
+my $DMEM_WRDATA_HI = 0x2000320;
+my $DMEM_CTRL = 0x2000324;
+my $CPU_STATUS = 0x2000328;
+my $IMEM_READ = 0x200032c;
+my $DMEM_READ_LO = 0x2000330;
+my $DMEM_READ_HI = 0x2000334;
+my $LA_READ_LO = 0x2000338;
+my $LA_READ_HI = 0x200033c;
+
+
+
+
+print "READING LOGIC ANALYZER:\n";
+print "Please Wait...\n";
+
+my $filename = 'report_LA.txt';
+open(my $fh, '>', $filename) or die "Could not open file '$filename' $!";
+
+sub parse_regread_hex {
+    my ($txt) = @_;
+    if ($txt =~ /:\s+(0x[0-9a-fA-F]{8})\s*\(\s*\d+\s*\)/) {
+        return $1;
+    }
+    if ($txt =~ /(0x[0-9a-fA-F]{8})/) {
+        return $1;
+    }
+    return "0x00000000";
+}
+
+for (my $addr = 0; $addr < 200; $addr++) { #MAX = 2048 but takes too long
+
+    system("regwrite $LA_ADDR $addr 1>/dev/null 2>/dev/null");
+
+    my $hi_txt = `regread $LA_READ_HI 2>/dev/null`;
+    my $lo_txt = `regread $LA_READ_LO 2>/dev/null`;
+
+    my $hi_hex = parse_regread_hex($hi_txt);  # 0x........
+    my $lo_hex = parse_regread_hex($lo_txt);
+
+ # hi_hex like "0x001600c8" and lo_hex like "0x000000c8"
+(my $hi_str = $hi_hex) =~ s/^0x//i;
+(my $lo_str = $lo_hex) =~ s/^0x//i;
+
+my $hi = hex($hi_str);   # 32-bit safe
+my $lo = hex($lo_str);   # 32-bit safe
+
+# ---------- Fields in HI word ----------
+# HI bits [31:29] -> overall [63:61] spare (ignore)
+my $memT   = ($hi >> 27) & 0x3;      # HI[28:27] -> [60:59]
+my $memPC  = ($hi >> 22) & 0x1F;     # HI[26:22] -> [58:54]
+my $wbT    = ($hi >> 20) & 0x3;      # HI[21:20] -> [53:52]
+my $wbPC   = ($hi >> 15) & 0x1F;     # HI[19:15] -> [51:47]
+my $WMem   = ($hi >> 14) & 0x1;      # HI[14]    -> [46]
+my $RMem   = ($hi >> 13) & 0x1;      # HI[13]    -> [45]
+my $WBwen  = ($hi >> 12) & 0x1;      # HI[12]    -> [44]
+my $rd     = ($hi >>  8) & 0xF;      # HI[11:8]  -> [43:40]
+my $dmemA  =  $hi        & 0xFF;     # HI[7:0]   -> [39:32]
+
+# ---------- Fields in LO word ----------
+my $dmemW  = ($lo >> 16) & 0xFFFF;   # LO[31:16] -> [31:16]
+my $WB     =  $lo        & 0xFFFF;   # LO[15:0]  -> [15:0]
+
+# Tag
+my $tag = "WB";
+$tag = "LOAD"  if $RMem;
+$tag = "STORE" if $WMem;
+
+my $raw64 = sprintf("%08X%08X", $hi, $lo);
+
+printf $fh
+"LA[%04d] raw=0x%s  %-6s  memT=%d memPC=%2d  wbT=%d wbPC=%2d  WMem=%d RMem=%d WBwen=%d rd=%2d  dmemA=%3d  dmemW=%5d  WB=%5d\n",
+$addr, $raw64, $tag,
+$memT, $memPC,
+$wbT,  $wbPC,
+$WMem, $RMem, $WBwen, $rd,
+$dmemA, $dmemW, $WB;
+}
+
+close $fh;
+print "finished reading in report_LA.txt\n";

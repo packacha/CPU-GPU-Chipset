@@ -1,0 +1,88 @@
+#!/usr/bin/perl -w
+use lib "/usr/local/netfpga/lib/Perl5";
+use strict;
+use warnings;
+#define CPUPIPELINE_CTRL_REG            0x2000300
+#define CPUPIPELINE_LA_ADDR_REG         0x2000304
+#define CPUPIPELINE_LA_CTRL_REG         0x2000308
+#define CPUPIPELINE_IMEM_ADDR_REG       0x200030c
+#define CPUPIPELINE_IMEM_WDATA_REG      0x2000310
+#define CPUPIPELINE_IMEM_CMD_REG        0x2000314
+#define CPUPIPELINE_DMEM_ADDR_REG       0x2000318
+#define CPUPIPELINE_DMEM_WDATA_LO_REG   0x200031c
+#define CPUPIPELINE_DMEM_WDATA_HI_REG   0x2000320
+#define CPUPIPELINE_DMEM_CMD_REG        0x2000324
+#define CPUPIPELINE_STATUS_REG          0x2000328
+#define CPUPIPELINE_IMEM_RDATA_REG      0x200032c
+#define CPUPIPELINE_DMEM_RDATA_LO_REG   0x2000330
+#define CPUPIPELINE_DMEM_RDATA_HI_REG   0x2000334
+#define CPUPIPELINE_LA_RDATA_LO_REG     0x2000338
+#define CPUPIPELINE_LA_RDATA_HI_REG     0x200033c
+
+my $CPU_CTRL = 0x2000300;
+my $LA_ADDR = 0x2000304;
+my $LA_CTRL = 0x2000308;
+my $IMEM_ADDR = 0x200030c;
+my $IMEM_WRDATA = 0x2000310;
+my $IMEM_CTRL = 0x2000314;
+my $DMEM_ADDR = 0x2000318;
+my $DMEM_WRDATA_LO = 0x200031c;
+my $DMEM_WRDATA_HI = 0x2000320;
+my $DMEM_CTRL = 0x2000324;
+my $CPU_STATUS = 0x2000328;
+my $IMEM_READ = 0x200032c;
+my $DMEM_READ_LO = 0x2000330;
+my $DMEM_READ_HI = 0x2000334;
+my $LA_READ_LO = 0x2000338;
+my $LA_READ_HI = 0x200033c;
+
+
+
+
+print "READING DMEM: \n";
+print "Please Wait... \n";
+my $filename = 'report_dmem.txt';
+open(my $fh, '>', $filename) or die "Could not open file '$filename' $!";
+for (my $addr = 0; $addr < 256; $addr++) {
+
+    # Set address
+    #system("regwrite $DMEM_ADDR $addr  > /dev/null 2>&1");
+
+
+    # Read hi and lo
+    #my $hi_inp = `regread $DMEM_READ_HI  > /dev/null 2>&1`;
+    #my $lo_inp = `regread $DMEM_READ_LO  > /dev/null 2>&1`;
+    
+    #system("regwrite", $DMEM_ADDR, $addr);
+    system("regwrite $DMEM_ADDR $addr 1>/dev/null 2>/dev/null");
+    my $hi = `regread $DMEM_READ_HI 2>/dev/null`;
+    my $lo = `regread $DMEM_READ_LO 2>/dev/null`;
+    
+
+    # Matches: Reg 0x02000330 (33555248):   0x00000000 (0)
+    #my ($hi_hex, $hi_dec) = $hi_inp =~ /Reg\s+0x[0-9a-fA-F]+\s+\(\d+\):\s+(0x[0-9a-fA-F]+)\s+\((\d+)\)/;
+    #my ($lo_hex, $lo_dec) = $lo_inp =~ /Reg\s+0x[0-9a-fA-F]+\s+\(\d+\):\s+(0x[0-9a-fA-F]+)\s+\((\d+)\)/;
+    my $hi_hex = substr($hi, 29, 10);
+    my $hi_dec = substr($hi, 40);
+    
+    my $lo_hex = substr($lo, 29, 10);
+    my $lo_dec = substr($lo, 40);
+    
+    
+
+    #$hi_hex = "0x00000000" unless defined $hi_hex;
+    #$hi_dec = 0            unless defined $hi_dec;
+    #$lo_hex = "0x00000000" unless defined $lo_hex;
+    #$lo_dec = 0            unless defined $lo_dec;
+
+    # 64-bit printable hex (HI||LO)
+    #(my $hi = $hi_hex) =~ s/^0x//;
+    #(my $lo = $lo_hex) =~ s/^0x//;
+    #my $data64 = sprintf("%08s%08s", $hi, $lo);
+    #my $decimal = hex($data64);
+
+    #printf $fh "Addr %02X | HI= (%d) LO= (%d) COMB val=(%d) | Phys = %s%s \n", $addr, $hi_dec, $lo_dec, $decimal, $hi_hex, $lo_hex;
+    printf $fh "Addr %d | HI = %s %s 	 LO = %s %s\n", $addr, $hi_hex, $hi_dec, $lo_hex, $lo_dec;
+}
+close $fh;
+print "finished reading in report_dmem.txt \n"
