@@ -57,7 +57,7 @@ module ids_tb_selfcheck_beh;
         end
     end
 
-    ids_sim UUT (
+    ids UUT (
         .in_data(in_data),
         .in_ctrl(in_ctrl),
         .in_wr(in_wr),

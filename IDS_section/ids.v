@@ -1,6 +1,6 @@
 ///////////////////////////////////////////////////////////////////////////////
 // vim:set shiftwidth=3 softtabstop=3 expandtab:
-// Module: ids_sim.v
+// Module: ids.v
 // Project: NF2.1
 // Description: Defines a simple ids module for the user data path.  The
 // modules reads a 64-bit register that contains a pattern to match and
@@ -11,13 +11,10 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 `timescale 1ns/1ps
+`define IDS_REG_ADDR_WIDTH 4      // 16 registers is plenty (IDS uses 4)
+`define IDS_BLOCK_TAG      19'h0000d  // next block after the CPU → 0x2000340
 
-`define UDP_REG_ADDR_WIDTH 16
-`define CPCI_NF2_DATA_WIDTH 16
-`define IDS_BLOCK_TAG 1
-`define IDS_REG_ADDR_WIDTH 16
-
-module ids_sim 
+module ids 
    #(
       parameter DATA_WIDTH = 64,
       parameter CTRL_WIDTH = DATA_WIDTH/8,
