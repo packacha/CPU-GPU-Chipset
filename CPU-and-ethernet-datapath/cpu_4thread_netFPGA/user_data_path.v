@@ -224,6 +224,19 @@ module user_data_path
    wire [`CPCI_NF2_DATA_WIDTH-1:0]  ids_in_reg_data;
    wire [UDP_REG_SRC_WIDTH-1:0]     ids_in_reg_src;
 
+  //------- processor wires/regs (IDS -> processor) ------
+   wire [CTRL_WIDTH-1:0]            proc_in_ctrl;
+   wire [DATA_WIDTH-1:0]            proc_in_data;
+   wire                             proc_in_wr;
+   wire                             proc_in_rdy;
+ 
+   wire                             proc_in_reg_req;
+   wire                             proc_in_reg_ack;
+   wire                             proc_in_reg_rd_wr_L;
+   wire [`UDP_REG_ADDR_WIDTH-1:0]   proc_in_reg_addr;
+   wire [`CPCI_NF2_DATA_WIDTH-1:0]  proc_in_reg_data;
+   wire [UDP_REG_SRC_WIDTH-1:0]     proc_in_reg_src;
+
    //------- output queues wires/regs ------
    wire [CTRL_WIDTH-1:0]            oq_in_ctrl;
    wire [DATA_WIDTH-1:0]            oq_in_data;
@@ -360,6 +373,40 @@ module user_data_path
      .clk                  (clk),
      .reset                (reset));
 
+   ids
+     #(.DATA_WIDTH(DATA_WIDTH),
+       .CTRL_WIDTH(CTRL_WIDTH),
+       .UDP_REG_SRC_WIDTH (UDP_REG_SRC_WIDTH))
+   ids
+     (.out_data            (proc_in_data),
+      .out_ctrl            (proc_in_ctrl),
+      .out_wr              (proc_in_wr),
+      .out_rdy             (proc_in_rdy),
+ 
+      .in_data             (ids_in_data),
+      .in_ctrl             (ids_in_ctrl),
+      .in_wr               (ids_in_wr),
+      .in_rdy              (ids_in_rdy),
+ 
+      // --- Register interface
+      .reg_req_in          (ids_in_reg_req),
+      .reg_ack_in          (ids_in_reg_ack),
+      .reg_rd_wr_L_in      (ids_in_reg_rd_wr_L),
+      .reg_addr_in         (ids_in_reg_addr),
+      .reg_data_in         (ids_in_reg_data),
+      .reg_src_in          (ids_in_reg_src),
+ 
+      .reg_req_out         (proc_in_reg_req),
+      .reg_ack_out         (proc_in_reg_ack),
+      .reg_rd_wr_L_out     (proc_in_reg_rd_wr_L),
+      .reg_addr_out        (proc_in_reg_addr),
+      .reg_data_out        (proc_in_reg_data),
+      .reg_src_out         (proc_in_reg_src),
+ 
+      // --- Misc
+      .clk                 (clk),
+      .reset               (reset));
+ 
    processor #(
       .DATA_WIDTH(DATA_WIDTH),
       .CTRL_WIDTH(CTRL_WIDTH),
@@ -373,20 +420,20 @@ module user_data_path
       .out_ctrl                          (oq_in_ctrl),
       .out_wr                            (oq_in_wr),
       .out_rdy                           (oq_in_rdy),
-
-      .in_data                           (ids_in_data),
-      .in_ctrl                           (ids_in_ctrl),
-      .in_wr                             (ids_in_wr),
-      .in_rdy                            (ids_in_rdy),
-
+ 
+      .in_data                           (proc_in_data),
+      .in_ctrl                           (proc_in_ctrl),
+      .in_wr                             (proc_in_wr),
+      .in_rdy                            (proc_in_rdy),
+ 
       // --- Register interface
-      .reg_req_in                        (ids_in_reg_req),
-      .reg_ack_in                        (ids_in_reg_ack),
-      .reg_rd_wr_L_in                    (ids_in_reg_rd_wr_L),
-      .reg_addr_in                       (ids_in_reg_addr),
-      .reg_data_in                       (ids_in_reg_data),
-      .reg_src_in                        (ids_in_reg_src),
-
+      .reg_req_in                        (proc_in_reg_req),
+      .reg_ack_in                        (proc_in_reg_ack),
+      .reg_rd_wr_L_in                    (proc_in_reg_rd_wr_L),
+      .reg_addr_in                       (proc_in_reg_addr),
+      .reg_data_in                       (proc_in_reg_data),
+      .reg_src_in                        (proc_in_reg_src),
+ 
       .reg_req_out                       (oq_in_reg_req),
       .reg_ack_out                       (oq_in_reg_ack),
       .reg_rd_wr_L_out                   (oq_in_reg_rd_wr_L),
@@ -394,7 +441,7 @@ module user_data_path
       .reg_data_out                      (oq_in_reg_data),
       .reg_src_out                       (oq_in_reg_src),
       
-
+ 
       // --- Misc
       .clk                               (clk),
       .reset                             (reset)
