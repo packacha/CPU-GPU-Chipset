@@ -123,3 +123,4 @@ Team: the GPU coprocessor, its toolchain and the Lab 8 chipset integration were 
 - **Skip idle or halted threads**, so a single program isn't limited to one instruction every 4 cycles. This needs forwarding and hazard logic that the round-robin scheme currently avoids.
 - **Have the CPU inspect packet headers itself**, instead of passing packets through, so it can make simple forwarding decisions without the GPU.
 - **Close the standalone CPU build at 125 MHz after place-and-route**, not just in the synthesis estimate.
+- **Better file and workflow organization**, this was my first large scale project from scratch. Looking back this project is very messy, especially as I wasn't used to github or version control. 
